@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.60.1](https://github.com/wemwi/skill-library/compare/v6.60.0...v6.60.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **global-workflow:** Skill-Mount nicht mehr per Claude in Chrome (2.10.1) ([#387](https://github.com/wemwi/skill-library/issues/387)) ([624c531](https://github.com/wemwi/skill-library/commit/624c531f66648e293f8c51085af7a64e7d23363e))
+
 ## [6.60.0](https://github.com/wemwi/skill-library/compare/v6.59.1...v6.60.0) (2026-11-20)
 
 
