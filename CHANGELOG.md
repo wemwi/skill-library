@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.61.0](https://github.com/wemwi/skill-library/compare/v6.60.1...v6.61.0) (2026-11-30)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Operations und Vertriebler in der Sales App, [Create] City (1.58.0) ([#389](https://github.com/wemwi/skill-library/issues/389)) ([cd90010](https://github.com/wemwi/skill-library/commit/cd90010bc2f7943f2fb40bfe5b09c44751e3ea1f))
+
 ## [6.60.1](https://github.com/wemwi/skill-library/compare/v6.60.0...v6.60.1) (2026-11-28)
 
 
