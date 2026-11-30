@@ -1,7 +1,7 @@
 # Nachrichtenkatalog
 
-> **Runde 26** · **Stand 2026-08-18** · alle Familien auf R26-Wortlaut. ⚙️ System + 🛑 Störungen aus `POS-Meldungen_System-Stoerungen_R26-final.md`, 📥 Vorgänge + 👉 Aufgaben aus `POS-Meldungen_Liste_Format-A.md`. **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Noch offen im Wortlaut: `invoice.reminder_filed` (Richtung).
-> **Achtung — dem Hub VORAUS:** dieser Satz wurde im Wortlaut-Durchgang festgelegt und ist die neue Text-SSoT. Der Hub (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“) ist **noch nicht angeglichen** — die Angleichung läuft als Import-JSON. Bis dahin gilt: **diese Datei ist die Wahrheit, der Hub zieht nach**, nicht umgekehrt.
+> **Stand 2026-11-30** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstante `MAP`): Jeder Schlüssel der Landkarte steht hier mit demselben Wortlaut. Grundlage war Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.**
+> **Quelle des Wortlauts ist die Landkarte live.** Neue oder geänderte Texte gehen per Import-JSON in „Map event“ und im selben Zug hierher. Weichen beide ab, gewinnt die Landkarte, und diese Datei wird nachgezogen.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
 **Register je Meldung:** `text` → Operations (Admin in der Sales App, seit 29.11.2026; vorher Telegram-Chat „Operations“) · `vtext` → Vertriebler (Sales App; bis 30.11.2026 zusätzlich Telegram) · `ctext` → City (Telegram-Stadtkanal). Fehlt ein Register, gibt es dorthin keine Meldung. Die Topic-Nummern in den Überschriften sind nur noch Doku: Das Thema in der App folgt aus dem Schlüssel (→ [[notify]]). Token-Regeln (`{abs}`, `{Vorname}`, `{Maps-URL}`, `{Saldoabruf}`, `{leer …}`/`{gesetzt …}`) siehe [[notify]].
@@ -114,31 +114,30 @@ Auslöser: Lieferschein {Lieferschein}
 ```
 
 ### `salesperson.onboarded`
+*Nur Vertriebler, nur in der Sales App (kein Operations-Text). Wortlaut an die Landkarte angeglichen 30.11.2026: Begrüßung in der App statt im Telegram-Chat, Rechnung und neue Stores über „+“ in der App, kein Formularlink mehr.*
 **Vertriebler**
 ```
 👋 Willkommen bei selectedleafs, {Vorname}
-
-<i>Dieser Chat hält dich ab sofort auf dem Laufenden. Wenn du Fragen hast, melde dich direkt bei Joscha.</i>
+<i>Hier siehst du ab sofort alles zu deinen Stores.</i>
 
 Deine Konditionen
 • {Provision} % Provision auf jeden bezahlten Store-Umsatz
-• fairer {Kostenanteil}-Kostensplit, abgezogen bei Lieferung
+• fairer {Kostenanteil} %-Kostensplit, abgezogen bei Lieferung
 
 Deine Auszahlung
 • jederzeit ab min. {Schwelle} offenem Saldo
-• Rechnung ausschließlich an invoice@selectedleafs.com
+• Rechnung in der App über „+“ einreichen oder per Mail an invoice@selectedleafs.com
 
 Deine einzige Pflicht
 • mindestens eine Bestandsprüfung alle {Intervall} Tage
 
-Dein Store-Formular
-• <a href="{Formularlink}">neuen Partnerstore anlegen</a>
-• nur über diesen Link — er trägt deinen Namen
+Neue Stores legst du in der App über „+“ an.
 
-Schön, dass du dabei bist.
+Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
 ```
 
 ### `delivery.booked`
+*Wortlaut an die Landkarte angeglichen 30.11.2026: Zeile „ℹ️ Inklusive Inventar.“ (`{gesetzt Inventar}`) wie bei `delivery.note_booked`.*
 **Operations**
 ```
 📦 Kommissionsware übergeben
@@ -148,6 +147,7 @@ Nettoverkaufswert: {Nettoverkaufswert}
 Gesamtkosten: {Kosten}
 
 {leer Unterschrieben}⚠️ Protokoll ohne Unterschrift.
+{gesetzt Inventar}ℹ️ Inklusive Inventar.
 
 <i>Geliefert am {Datum}</i>
 ```
@@ -546,12 +546,15 @@ Danke für deine Arbeit! :)
 <a href="{Maps-URL}">Google Maps öffnen</a>
 ```
 
-### `city.strain_new` · City (ein Post je neuer Sorte)
+### `city.strain_new` · City (ein Post je Lieferung mit neuen Sorten)
+*Wortlaut an die Landkarte angeglichen 30.11.2026. Ein Sammelpost je Lieferung (Entscheidung 18.09.2026, live gelesen 30.11.2026): `{Titel}` („Neue Sorte verfügbar“ bei einer, sonst „Neue Sorten verfügbar“) und `{Sorten}` (eine Zeile „• Name (Vein)“ je Sorte) kommen als ctx aus der Rückgabe von `[Sync] Airtable to Shopify` (`new_strains_ctx`), der Delivery-Worker ruft einmal (Filter „New strains“).*
 ```
-🌿 Neue Sorte verfügbar
+🌿 {Titel}
 <i>{Store} · {Stadtteil}</i>
 
-{Sorte} ({Vein}) ab sofort vor Ort erhältlich
+{Sorten}
+
+Ab sofort vor Ort erhältlich.
 
 <a href="{Maps-URL}">Google Maps öffnen</a>
 ```
@@ -617,8 +620,9 @@ Danke für deine Arbeit! :)
 • Kunde in JTL öffnen
 • Zahlung als bezahlt buchen
 
-<i>Bezahlt am {Datum}</i>
+<i>Bezahlt am {Zahldatum}</i>
 ```
+*Wortlaut an die Landkarte angeglichen 30.11.2026: `{Zahldatum}` statt `{Datum}`, kommt im ctx von `invoice.paid` (`task_key`, → [[notify]]).*
 
 ### `task.jtl_refund` · NEU 08.11.2026
 **Operations**
@@ -748,13 +752,13 @@ Geändert: Produkte {b} · Varianten {d} · Preise {e}
 ```
 
 ### `sync.inventory` · Runde 26: 10.08.-Streichung zurückgenommen
-*Template = R26-final (aggregat). ACHTUNG: der 18.08. gebaute Emitter 6805674 klingelt **pro Store** mit `{Store}` (nicht `{Stores}`) — Shape-Konflikt vor dem Hub-Reimport klären.*
+*Wortlaut an die Landkarte angeglichen 30.11.2026: je Store ein Aufruf mit `{Store}` (wie der Emitter `[Sync] Airtable to Shopify` sendet), nicht das Aggregat `{Stores}` aus R26-final.*
 **Operations**
 ```
 ⚙️ Bestand aktualisiert
 <i>Airtable → Shopify</i>
 
-{Stores} Stores · {Varianten} Varianten
+{Store} · {Varianten} Varianten geändert
 ```
 
 ### `sync.webhooks` · im Katalog nachgetragen 30.11.2026
@@ -838,14 +842,15 @@ Grund: {Fehler}
 ```
 
 ### `error.payment_unmatched` · NEU (Key wurde geklingelt, Template fehlte)
+*Wortlaut an die Landkarte angeglichen 30.11.2026.*
 ```
 🛑 Zahlung ohne Treffer
 <i>{Rechnungsnummer}</i>
 
 Grund: keine Rechnung mit dieser Nummer in Airtable
-Folge: Zahlungsstatus nicht gesetzt — der Umsatz bleibt offen
+Folge: Zahlungsstatus nicht gesetzt
 
-👉 Prüfen, ob {Rechnungsnummer} als Umsatz existiert
+👉 Prüfen, ob {Rechnungsnummer} in Airtable existiert
 ```
 
 ### `error.return_failed` · NEU 05.11.2026

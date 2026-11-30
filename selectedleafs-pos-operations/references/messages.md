@@ -2,7 +2,7 @@
 
 > Zeigt pro Anlass, **was in welchen Channel gepostet wird** — mit **ausgefüllten Beispielwerten** statt Token. Alle Familien auf **Runde 26 (Stand 2026-08-18)**. Infozeilen sind in den Live-Templates durchgängig kursiv (Q1); hier plain gerendert.
 >
-> Die **Wortlaut-Templates** (mit Token) sind die Text-SSoT in [[catalog]]; die **Mechanik** (Renderer, Token-Regeln, Channels) steht in [[notify]]. Hier steht keine Wahrheit, sondern die *Ansicht*. **Achtung:** Katalog Runde 25 ist dem Hub-Modul 2 voraus — die Angleichung läuft als Import-JSON.
+> Die **Wortlaut-Templates** (mit Token) sind die Text-SSoT in [[catalog]]; die **Mechanik** (Renderer, Token-Regeln, Channels) steht in [[notify]]. Hier steht keine Wahrheit, sondern die *Ansicht*. Katalog und Landkarte des Hubs sind seit 30.11.2026 angeglichen; die Statusangaben unten (`gebaut · … ausstehend`) stammen teils aus der Bauzeit und sind nicht alle nachgezogen, im Zweifel gilt das Live-Szenario.
 
 **Beispieldaten:** Vertriebler `Max Berger` · Store `Kiosk Nordstern` (JTL-Kundennummer `10132`) · Stadtteil `Linden` · `30449 Hannover` · `Limmerstraße 12` · Lieferung `UL-10042-1` · Rechnung `RG-10128-1` (12.08.2026, fällig 26.08.2026) · Nettoverkaufswert `248,50 €` · Gesamtkosten `96,00 €` · Kostenanteil `28,80 €` · `60 Einheiten` · Bestandsdifferenz `12 Einheiten` / `41,00 €` · Nettoumsatz `312,40 €` · Provision `46,86 €` · Ertrag `78,10 €` · offener Saldo `134,20 €` · Auszahlung `150,00 €`.
 
@@ -119,8 +119,7 @@ Max Berger · Hannover
 **Vertriebler**
 ```
 👋 Willkommen bei selectedleafs, Max
-
-Dieser Chat hält dich ab sofort auf dem Laufenden. Wenn du Fragen hast, melde dich direkt bei Joscha.
+Hier siehst du ab sofort alles zu deinen Stores.
 
 Deine Konditionen
 • 15 % Provision auf jeden bezahlten Store-Umsatz
@@ -128,16 +127,14 @@ Deine Konditionen
 
 Deine Auszahlung
 • jederzeit ab min. 250 € offenem Saldo
-• Rechnung ausschließlich an invoice@selectedleafs.com
+• Rechnung in der App über „+“ einreichen oder per Mail an invoice@selectedleafs.com
 
 Deine einzige Pflicht
 • mindestens eine Bestandsprüfung alle 30 Tage
 
-Dein Store-Formular
-• neuen Partnerstore anlegen → https://…
-• nur über diesen Link — er trägt deinen Namen
+Neue Stores legst du in der App über „+“ an.
 
-Schön, dass du dabei bist.
+Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
 ```
 
 ### 📦 `delivery.booked` — Lieferung · `live`
@@ -172,12 +169,15 @@ Indo Fusion (White), Suma Rush (White), Borneo Lift (Green)
 
 Google Maps öffnen → https://maps.google.com/…
 ```
-**City** — neue Sorte (`city.strain_new`, je Sorte ein Post)
+**City** — neue Sorten (`city.strain_new`, ein Sammelpost je Lieferung)
 ```
-🌿 Neue Sorte verfügbar
+🌿 Neue Sorten verfügbar
 Kiosk Nordstern · Linden
 
-Java Spark (White) ab sofort vor Ort erhältlich
+• Java Spark (White)
+• Bali Oasis (Green)
+
+Ab sofort vor Ort erhältlich.
 
 Google Maps öffnen → https://maps.google.com/…
 ```
@@ -197,6 +197,28 @@ Geliefert am 12.08.2026
 **Vertriebler** — wie `delivery.booked` („📦 Lieferung erfasst")
 **City** — wie `delivery.booked` (über `[Sync] Airtable to Shopify`, restock)
 **Begleitend** → beim ersten Lieferschein 🔁 `store.model_changed` · **kein** 👉 `task.jtl_stock` (JTL liefert aus dem eigenen Lager)
+
+### 🪧 `delivery.equipment` — Inventar-Lieferung · `live`
+*Reine Ausstattung (Display, Vitrine). `{Inventar}` kommt als ctx vom Liefer-Worker, eine Zeile je Artikel.*
+**Operations** — 📥 Vorgänge
+```
+🪧 Inventar übergeben
+Max Berger bei Kiosk Nordstern
+
+1x Vitrine
+Gesamtkosten: 96,00 €
+
+Geliefert am 12.08.2026
+```
+**Vertriebler**
+```
+📦 Lieferung erfasst
+Kiosk Nordstern · Inventar
+
+Dein Kostenanteil: 28,80 €
+
+Geliefert am 12.08.2026
+```
 
 ### 📥 `delivery.returned` — Rückholung · `live`
 **Operations** — 📥 Vorgänge · 586
@@ -305,6 +327,22 @@ Kiosk Nordstern · Linden
 Routenplanung öffnen → https://maps.google.com/…
 
 Letzte Prüfung: 12.08.2026
+```
+**City** — —
+
+### ⚠️ `inventory.critical` — Bestand kritisch · `live`
+*Auslöser `[Maintain] Critical Stock Check` (tägl. 08:00): Die Sales App nennt Stores, deren engste Sorte neu unter 2 Wochen reicht. Nur Vertriebler, kein Operations-Text. Vertrag siehe [[scenarios]].*
+**Operations** — —
+**Vertriebler**
+```
+⚠️ Bestand kritisch
+Kiosk Nordstern · Linden
+
+Engster Bestand: Indo Fusion 25 g, reicht noch unter 1 Woche.
+Dazu 2 weitere unter 2 Wochen.
+
+👉 Zeit zum Auffüllen
+Routenplanung öffnen → https://maps.google.com/…
 ```
 **City** — —
 
@@ -682,12 +720,21 @@ Google Places → Shopify
 ```
 
 ### ⚙️ `sync.inventory` — Bestand-Sync · `gebaut · Hub-Reimport ausstehend`
-*Runde 26: 10.08.-Streichung zurückgenommen. **Shape-Konflikt:** Template (R26-final) ist aggregat `{Stores}`, der 18.08. gebaute Emitter 6805674 klingelt aber **pro Store** mit `{Store}` — vor dem Reimport klären.*
+*Runde 26: 10.08.-Streichung zurückgenommen. Je Store ein Aufruf mit `{Store}` (Landkarte live, 30.11.2026).*
 ```
 ⚙️ Bestand aktualisiert
 Airtable → Shopify
 
-2 Stores · 4 Varianten
+Kiosk Nordstern · 4 Varianten geändert
+```
+
+### ⚙️ `sync.webhooks` — Webhook-Wartung · `live`
+*Auslöser `[Maintain] Airtable Webhooks` (tägl. 04:30), nur wenn ein Hook neu registriert oder erstmalig angelegt wurde; eine reine Verlängerung bleibt still.*
+```
+⚙️ Webhooks geprüft
+Make → Airtable
+
+6 Hooks · 0 neu registriert · 1 erstmalig
 ```
 
 *`system.heartbeat` bleibt gestrichen. Abbrüche → `error.sync_aborted`.*
@@ -695,7 +742,7 @@ Airtable → Shopify
 ---
 
 ## 🛑 Störungen · 584
-*Alle im Topic 🛑 Störungen · 584. Werte als ctx aus dem abbrechenden Lauf. Runde 26: 2–3-Wort-Betreff, kursive Infozeile (2 label-freie Fakten), 👉-Aktionszeile als eigener Absatz. **7 Keys** — `error.reminder_unreadable` gestrichen, `error.payment_unmatched` neu. Templates final, Hub-Reimport steht aus.*
+*Alle im Topic 🛑 Störungen · 584. Werte als ctx aus dem abbrechenden Lauf. Runde 26: 2–3-Wort-Betreff, kursive Infozeile (2 label-freie Fakten), 👉-Aktionszeile als eigener Absatz. **9 Keys** (Stand 30.11.2026, in Runde 26 waren es 7) — `error.reminder_unreadable` gestrichen, `error.payment_unmatched` neu. Templates final, Hub-Reimport steht aus.*
 
 ### 🛑 `error.reminder_unmatched` · `live`
 ```
@@ -767,9 +814,9 @@ Grund: Steuernummer fehlt am Vertriebler
 RG-10128-1
 
 Grund: keine Rechnung mit dieser Nummer in Airtable
-Folge: Zahlungsstatus nicht gesetzt — der Umsatz bleibt offen
+Folge: Zahlungsstatus nicht gesetzt
 
-👉 Prüfen, ob RG-10128-1 als Umsatz existiert
+👉 Prüfen, ob RG-10128-1 in Airtable existiert
 ```
 
 ### 🛑 `error.return_failed` · `live` · NEU
@@ -783,6 +830,17 @@ Positionen: 9 erwartet / 7 aufgeloest
 Folge: keine Buchung, kein Offboarding
 
 👉 Hinweis im Beleg prüfen
+```
+
+### 🛑 `error.refund_blocked` · `live`
+*`[Process] Lexware Voucher (Refund · Store)` (Verdikt `block`, z. B. Kontakt passt nicht zum Store oder Menge über dem Bestand) und `[Dispatch] Lexware Voucher` (Rechnung mit `RK-`-Nummer). Nichts gebucht.*
+```
+🛑 Gutschrift nicht gebucht
+RK-10021-1 · Buchungsprüfung
+
+Grund: Lexware-Kontakt passt nicht zum Store
+
+👉 Beleg prüfen
 ```
 
 ---
