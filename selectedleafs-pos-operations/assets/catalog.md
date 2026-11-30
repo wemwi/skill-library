@@ -4,7 +4,7 @@
 > **Achtung — dem Hub VORAUS:** dieser Satz wurde im Wortlaut-Durchgang festgelegt und ist die neue Text-SSoT. Der Hub (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“) ist **noch nicht angeglichen** — die Angleichung läuft als Import-JSON. Bis dahin gilt: **diese Datei ist die Wahrheit, der Hub zieht nach**, nicht umgekehrt.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
-**Register je Meldung:** `text` → Operations · `vtext` → Vertriebler · `ctext` → City. Fehlt ein Register, gibt es dorthin keine Meldung. Token-Regeln (`{abs}`, `{Vorname}`, `{Maps-URL}`, `{Saldoabruf}`, `{leer …}`/`{gesetzt …}`) siehe [[notify]].
+**Register je Meldung:** `text` → Operations (Admin in der Sales App, seit 29.11.2026; vorher Telegram-Chat „Operations“) · `vtext` → Vertriebler (Sales App; bis 30.11.2026 zusätzlich Telegram) · `ctext` → City (Telegram-Stadtkanal). Fehlt ein Register, gibt es dorthin keine Meldung. Die Topic-Nummern in den Überschriften sind nur noch Doku: Das Thema in der App folgt aus dem Schlüssel (→ [[notify]]). Token-Regeln (`{abs}`, `{Vorname}`, `{Maps-URL}`, `{Saldoabruf}`, `{leer …}`/`{gesetzt …}`) siehe [[notify]].
 **Runde-26-Änderungen:** Q1 (Infozeile durchgängig kursiv) · Mahnleiter-Verben `{Mahnstufe}` erstellt/versendet (reminder_filed + dunning_filed) · store.created „Akquiriert **von**" · inventory.checked „**Gesamtdifferenz**" · invoice.created-vtext „🧾 Neuer Umsatz / … **Ansprechpartner vor Ort**" · invoice.paid ohne `({Zahlungsverlauf})` + Ops-⚠️ „Zahlung nach Mahnung" (`{gesetzt Gemahnt}`) · JTL-Tasks tragen den Identifikator in der Infozeile · neuer Key `task.jtl_payment` · System kompakt (Richtung als Infozeile), `sync.stores`+`sync.inventory` reaktiviert · Störungen neu geschnitten, `error.reminder_unreadable` raus, `error.payment_unmatched` neu · `task.digest`/`task.telegram_missing` raus.
 
 **Grammatik dieser Runde (fest):** Betreff = reines Ereignis (Emoji + Ereignis) — **kein Store-Name, keine Beleg-ID, kein Zustandswort**; Referenzen (Store, RG-Nr.) in die Infozeile. **Ops- und Sales-Label getrennt** (Ops = Ereignis-Substantiv, Sales = „… erfasst"). **RG-Nr. in die Infozeile**, Datum in die Belegzeile. **⚠️ auf jeder Vorbehaltszeile**, in Ops und Sales gleich, konditional. Reine Floskeln raus (Ausnahme: warmer Halbsatz an Meilensteinen — Onboarding, Auszahlung). Sales-Body trägt **einen** fetten Anker-Wert, Ops bleibt mager.
@@ -187,6 +187,30 @@ Dein Kostenanteil: <b>{Kostenanteil}</b>
 <i>Geliefert am {Datum}</i>
 ```
 
+### `delivery.equipment` · im Katalog nachgetragen 30.11.2026
+*Reine Inventar-Lieferung (nur POS Display, Vitrine). `{Inventar}` kommt als ctx vom Emitter, eine Zeile je Artikel („1x Vitrine“). Wortlaut aus der Landkarte („Map event“), live 30.11.2026.*
+**Operations**
+```
+🪧 Inventar übergeben
+<i>{Vertriebler} bei {Store}</i>
+
+{Inventar}
+Gesamtkosten: {Kosten}
+
+{leer Unterschrieben}⚠️ Protokoll ohne Unterschrift.
+
+<i>Geliefert am {Datum}</i>
+```
+**Vertriebler**
+```
+📦 Lieferung erfasst
+<i>{Store} · Inventar</i>
+
+Dein Kostenanteil: <b>{Kostenanteil}</b>
+
+<i>Geliefert am {Datum}</i>
+```
+
 ### `delivery.returned`
 **Operations**
 ```
@@ -287,6 +311,20 @@ Zuletzt geprüft am {Datum}
 <a href="{Maps-URL}">Routenplanung öffnen</a>
 
 <i>Letzte Prüfung: {Datum}</i>
+```
+
+### `inventory.critical` · im Katalog nachgetragen 30.11.2026
+*`[Maintain] Critical Stock Check`, täglich: Die Sales App nennt Stores, deren engste Sorte neu unter 2 Wochen reicht. id = Store, Empfänger `Stores.Betreut von`, nur Vertriebler-Text (kein Operations-Text). `tokens`: Sorte, Reichweite („unter 1 Woche“ oder „ca. 1 Woche“, wie in der App), Weitere (leer = keine weitere Sorte unter 2 Wochen). Wortlaut aus der Landkarte, live 30.11.2026.*
+**Vertriebler**
+```
+⚠️ Bestand kritisch
+<i>{Store} · {Stadtteil}</i>
+
+Engster Bestand: {Sorte}, reicht noch {Reichweite}.
+{gesetzt Weitere}Dazu {Weitere} weitere unter 2 Wochen.
+
+👉 Zeit zum Auffüllen
+<a href="{Maps-URL}">Routenplanung öffnen</a>
 ```
 
 ### `invoice.created`
@@ -686,7 +724,7 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 ```
 
 ## ⚙️ System · Topic 583
-*Titel „X aktualisiert" · kursive Infozeile = Richtung (ein Fakt) · **kein Datum** (Telegram stempelt die Sendezeit). Zähler-Token ctx.*
+*Titel „X aktualisiert" · kursive Infozeile = Richtung (ein Fakt) · **kein Datum** (die App führt die Eingangszeit, vorher stempelte Telegram die Sendezeit). Zähler-Token ctx.*
 
 ### `sync.products` · feuert nur bei materieller Änderung
 *15.11.2026: an die Vorlage im Hub angeglichen, Anlegen und Ändern getrennt (`a` bis `f` aus „Build report“).*
@@ -717,6 +755,16 @@ Geändert: Produkte {b} · Varianten {d} · Preise {e}
 <i>Airtable → Shopify</i>
 
 {Stores} Stores · {Varianten} Varianten
+```
+
+### `sync.webhooks` · im Katalog nachgetragen 30.11.2026
+*`[Maintain] Airtable Webhooks`, nur wenn ein Hook neu registriert oder erstmalig angelegt wurde (reine Verlängerung bleibt still). Zähler-Token ctx: Geprüft, Neu, Angelegt. Wortlaut aus der Landkarte, live 30.11.2026.*
+**Operations**
+```
+⚙️ Webhooks geprüft
+<i>Make → Airtable</i>
+
+{Geprüft} Hooks · {Neu} neu registriert · {Angelegt} erstmalig
 ```
 
 *`system.heartbeat` bleibt gestrichen. Abbrüche laufen über `error.sync_aborted`.*
@@ -825,7 +873,7 @@ Grund: {Grund}
 ```
 
 ### Rohtexte des Hubs bei einem Fehler im Aufruf · im Thema Störungen seit 12.11.2026
-*Keine Vorlagen der Landkarte: Sie stehen im Code von „Map event“. Nichts wird verworfen, ein falscher Schlüssel ist eine Störung. Der Wortlaut ist unverändert.*
+*Keine Vorlagen der Landkarte: Sie stehen im Code von „Map event“. Nichts wird verworfen, ein falscher Schlüssel ist eine Störung. Der Wortlaut ist unverändert. Seit 29.11.2026 gehen beide als `key: "error.hub"` an Operations in der Sales App; die Werte aus dem Aufruf sind HTML-escaped, der Text ist auf 3000 Zeichen gekürzt (→ [[notify]]).*
 
 #### Unbekannter `key`
 *Die Zeile `tokens:` erscheint nur, wenn der Aufruf `tokens` mitbringt.*

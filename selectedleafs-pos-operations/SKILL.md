@@ -7,7 +7,7 @@ description: >-
   auch bei reinen Fragen. Trigger: Umsätze, Lieferungen, Bestandsprüfungen, Vertriebler,
   Provision, Gutschriften, Leistungsdatum, Belegeingang, Lexware-Sync.
 metadata:
-  version: "1.57.0"
+  version: "1.58.0"
 ---
 
 # selectedleafs · POS Operations
@@ -34,7 +34,7 @@ Ein Beleg wandert von der Post bis zum Saldo durch sechs Systeme. Jedes hat **ei
 | **Shopify** | Store-/Produkt-Layer (`liftr_store`-Metaobjekt) | Store-/Produktstamm |
 | **Airtable** `appiIkOaz1ID1FjfE` | **Single Source of Truth** | — (Formeln rechnen hier) |
 | **Make** (Team 2174024) | **Orchestrierung** | **nur Rohdaten + Links**, nie berechnete Geldwerte |
-| **Telegram** | Ausgabe an Operations / Vertriebler / Öffentlichkeit | — (Ausgabe) |
+| **Sales App** / **Telegram** | Ausgabe: Operations (Admin) und Vertriebler in der Sales App (seit 29./30.11.2026), Öffentlichkeit in den Telegram-Stadtkanälen | — (Ausgabe; was die App in Airtable schreibt: `references/airtable/<tabelle>.md`, „🟢 App-Zugriff“) |
 
 Merksatz: **Airtable ist die Wahrheit, Make ist der Schreiber, die Formeln sind der Rechner.** Wer diese Trennung verletzt (Make schreibt einen Geldwert), bricht das Modell. → `references/model.md`
 
@@ -46,7 +46,7 @@ Der Grund, warum Historie verlässlich bleibt. **Strukturell nicht erzwungen** �
 
 1. **Versionen sind append-only.** `Konditionen` und `Kalkulationen` werden nie editiert, nur neu versioniert (`Gültig ab`). Wer eine alte Version ändert, verschiebt rückwirkend Geld — spurlos.
 2. **Ereigniszeilen sind INSERT-only.** Make fügt in `Lieferungen`/`Bestandsprüfungen`/`Umsätze`/`Gutschriften`/`Auszahlungen` nur ein, ändert nie. **Definierte Sonderfälle:** die `[Process] Lexware Voucher`-Worker setzen `Status` (und `Bruttobetrag`), bei einem Storno gibt `(Invoice · Store)` zusätzlich die Protokoll- und Lieferschein-Belege frei (`Umsätze.Belege`, seit 19.11.2026); `[Process] Lexware Payment (Invoice · Store)` setzt `Status` und `Gezahlt brutto`, `(Invoice · Salesperson)` setzt `Auszahlungen.Bezahlt` und `Status` (Teilzahlung oder In Bearbeitung); `[Process] JTL Voucher (Reminder)` setzt `Umsätze.Status`; `[Process] Lexware Voucher (Refund · Store)` setzt `Gutschriften.Status`; die Korrektur einer Bestandsprüfung legt fehlende Positionen an und setzt `Status`, `Hinweis` und `Korrekturen buchen` (`[Process] Manual Action (Inventory Correction)`, seit 06.11.2026); scheitert dessen Aufruf, hängt `[Dispatch] Manual Action` eine Zeile an `Hinweis` und nimmt `Korrekturen buchen` zurück (seit 11.11.2026). **Einzige Lösch-Ausnahme:** `[Process] Upload Voucher (Leftovers)` löscht unfertige Zeilen (Status In Bearbeitung) in `Lieferungen` und `Bestandsprüfungen` samt Positionen und Korrekturen, nur am selben Beleg und nur vor dessen Neulauf (seit 10.11.2026); `[Process] JTL Voucher (Leftovers)` tut dasselbe nur für `Lieferungen` und `Lieferpositionen` (seit 14.11.2026).
-3. **Make-/Formel-Felder sind unantastbar.** Was Make auflöst oder per Name matcht, gehört Make/den Formeln, nicht der Hand. **Umgekehrt gehören in `Bestandsprüfungskorrekturen` die Zahlen der Hand:** Make legt die Zeilen im Prüflauf an, Joscha ergänzt `SOLL`/`IST` und setzt als Einziger `Status = Verworfen`.
+3. **Make-/Formel-Felder sind unantastbar.** Was Make auflöst oder per Name matcht, gehört Make/den Formeln, nicht der Hand. **Umgekehrt gehören in `Bestandsprüfungskorrekturen` die Zahlen der Hand:** Make legt die Zeilen im Prüflauf an, Joscha ergänzt `SOLL`/`IST` und setzt als Einziger `Status = Verworfen` (in Airtable oder seit 28.11.2026 im Admin-Bereich der Sales App: Dort ist die App die Hand).
 
 → `references/operations.md` (Wächter-Views, ein Bearbeiter, keine Testbase)
 
@@ -105,7 +105,7 @@ Alle Make-Szenarien tragen ein **Rollen-Präfix** (nach der Aufgabe, nicht nach 
 | die Base liest/änderst, ein Feld/eine Formel anfasst | `references/model.md` + die passende `references/airtable/<tabelle>.md` |
 | ein Feld/eine Option **umbenennst** | `references/model.md` §2 — trägt das Feld `🟣 make.com (KEY · …)`, bricht Umbenennen den Match still |
 | ein Szenario baust/mappst/debuggst | `references/scenarios.md` (Vertrag) + Live-Szenario per Make-MCP (`scenarios_get(<id>)`) |
-| eine Telegram-Meldung baust/prüfst | `references/notify.md` (Grammatik) + `assets/catalog.md` (Texte) + `references/messages.md` (ausgefüllte Übersicht) |
+| eine Meldung (Sales App oder Stadtkanal) baust/prüfst | `references/notify.md` (Grammatik) + `assets/catalog.md` (Texte) + `references/messages.md` (ausgefüllte Übersicht) |
 | an Airtable-/Make-MCP-Eigenheiten scheiterst | `references/tools.md` |
 | eine Laufansicht oder unvollständige Ausführung von Make im Browser liest | `references/tools.md` (Abschnitt „Laufansichten im Browser lesen“) + `scripts/make-run-view.js` |
 | Idempotenz, Fehlerpfad, Registry, Wächter brauchst | `references/operations.md` |
@@ -135,7 +135,7 @@ Alle Make-Szenarien tragen ein **Rollen-Präfix** (nach der Aufgabe, nicht nach 
 
 ## Verzeichnis
 
-**`references/`** — `model.md` (Datenmodell, Geld, Versionierung, Datum, Steuer) · `scenarios.md` (Szenario-Verträge + Topologie) · `notify.md` (Telegram-Grammatik, drei Channels, Renderer-Kontrakt, City-Anker) · `messages.md` (ausgefüllte Nachrichten-Übersicht — Ansicht; Text-SSoT bleibt `assets/catalog.md`) · `tools.md` (Airtable-/Make-MCP-Fallen; Generisches → `global-make-conventions`) · `operations.md` (Idempotenz, Fehlerkonvention, Registry, Wächter-Views) · **`airtable/<tabelle>.md`** (je Tabelle: Zweck · Beziehungen · tragende Felder + datierter Feld-Block).
+**`references/`** — `model.md` (Datenmodell, Geld, Versionierung, Datum, Steuer) · `scenarios.md` (Szenario-Verträge + Topologie) · `notify.md` (Hub, drei Register, Weg in die Sales App, Renderer-Kontrakt, City-Anker) · `messages.md` (ausgefüllte Nachrichten-Übersicht — Ansicht; Text-SSoT bleibt `assets/catalog.md`) · `tools.md` (Airtable-/Make-MCP-Fallen; Generisches → `global-make-conventions`) · `operations.md` (Idempotenz, Fehlerkonvention, Registry, Wächter-Views) · **`airtable/<tabelle>.md`** (je Tabelle: Zweck · Beziehungen · tragende Felder + datierter Feld-Block).
 
 **`assets/`** — `catalog.md` (Nachrichtenkatalog) · `diagrams/` (`er.html`, `topology.html` — datierte Review-Artefakte) · `examples/` (echte Belege). Szenario-Innereien werden **live** per Make-MCP gelesen (`scenarios_get`) statt als Dump vorgehalten.
 

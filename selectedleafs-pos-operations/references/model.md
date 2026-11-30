@@ -49,7 +49,7 @@ Bewusst in der Beschreibung, nicht im Namen — ein Glyph im Namen bräche den M
 
 **Was der Marker NICHT trägt: die Richtung.** Ob Make ein Feld liest oder schreibt, ändert an der Handlung nichts, die der Marker auslöst — Namen einfrieren gilt so oder so. Die Richtung steht vollständig in `airtable/<tabelle>.md`, je Tabelle mit Zählung und Feldliste.
 
-**Der 🟢-Marker** (seit 03.11.2026) kennzeichnet Felder, an denen die Sales App hängt. `🟢 App (KEY · Name)`: Die App bindet über den Feldnamen. `🟢 App (KEY · Options)`: Die App vergleicht oder schreibt Optionsnamen, beides einfrieren. Trägt ein Feld beide Marker, steht 🟣 in der ersten Zeile. Die vollständige Liste der App-Felder steht in `src/config/airtable.ts` (Repo `selectedleafs-app`); Löschen oder Umtypisieren bricht die App.
+**Der 🟢-Marker** (seit 03.11.2026) kennzeichnet Felder, an denen die Sales App hängt. `🟢 App (KEY · Name)`: Die App bindet über den Feldnamen. `🟢 App (KEY · Options)`: Die App vergleicht oder schreibt Optionsnamen, beides einfrieren. Trägt ein Feld beide Marker, steht 🟣 in der ersten Zeile. Die vollständige Liste der App-Felder steht in `src/config/airtable.ts` (Repo `selectedleafs-app`); Löschen oder Umtypisieren bricht die App. Was die App liest und schreibt, führen die Tabellen-Docs im Abschnitt „🟢 App-Zugriff“ (seit 28.11.2026 schreibt der Admin-Bereich auch Stammdaten und Korrekturen).
 
 **Die Base trägt ausschließlich diese Marker** (🟣 und 🟢). Keine Tabellenbeschreibungen, keine Zusatztexte, auch nicht hinter einem Marker — alles Erklärende lebt im Skill, wo es versioniert ist und im Review auffällt.
 
@@ -76,7 +76,7 @@ Feld-Detail (fld-ID, Szenarien, Bruchmodus) je Tabelle in `airtable/<tabelle>.md
 
 Die Karte ist **vollständig**: alle 17 Szenarien des Teams 2174024 wurden am 2026-08-21 per Make-MCP `scenarios_get` gegen die Live-Blueprints gescannt. Ergebnis: 156 der 250 Felder werden von Make berührt — 26 namens-gekoppelt (Marker am Feld), 130 rein fld-ID-fest (Zählung auf Tabellenebene, kein Marker). 94 Felder haben **keinen** Make-Bezug und sind frei.
 
-Drei Tabellen sind **rein lesend** — Make schreibt dort nie: `Konditionen`, `Städte`, `Steuersätze`. `Lieferpositionen`, `Umsatzpositionen` (INSERT-only) und `Produkte` schreibt Make und liest sie in einzelnen Szenarien (`[Process] Upload Voucher (Inventory)`, `[Sync] Shopify to Airtable`).
+Zwei Tabellen sind **rein lesend** — Make schreibt dort nie: `Konditionen`, `Steuersätze`. In `Städte` schreibt seit 27.11.2026 `[Create] City` (nur `Shopify GID` und `Hinweis`, → [[staedte]]). `Lieferpositionen`, `Umsatzpositionen` (INSERT-only) und `Produkte` schreibt Make und liest sie in einzelnen Szenarien (`[Process] Upload Voucher (Inventory)`, `[Sync] Shopify to Airtable`).
 
 Bruchmodi: Name/Option geändert = **still** · Feld gelöscht oder umtypisiert = **laut** (422) · Bedeutung gewandert = **unsichtbar**. Der Marker deckt den ersten Fall ab. Für den zweiten gibt es kein Signal in der Base — wer ein Feld löschen oder umtypisieren will, prüft `airtable/<tabelle>.md`, Sektion „🟣 Make-Zugriff".
 

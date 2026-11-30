@@ -6,7 +6,7 @@
 
 **Beispieldaten:** Vertriebler `Max Berger` · Store `Kiosk Nordstern` (JTL-Kundennummer `10132`) · Stadtteil `Linden` · `30449 Hannover` · `Limmerstraße 12` · Lieferung `UL-10042-1` · Rechnung `RG-10128-1` (12.08.2026, fällig 26.08.2026) · Nettoverkaufswert `248,50 €` · Gesamtkosten `96,00 €` · Kostenanteil `28,80 €` · `60 Einheiten` · Bestandsdifferenz `12 Einheiten` / `41,00 €` · Nettoumsatz `312,40 €` · Provision `46,86 €` · Ertrag `78,10 €` · offener Saldo `134,20 €` · Auszahlung `150,00 €`.
 
-**Register:** **Operations** (Team-Forum, Topic) · **Vertriebler** (persönlicher Sales-Channel) · **City** (öffentlicher Stadt-Channel).
+**Register:** **Operations** (Admin in der Sales App, Thema aus dem Schlüssel; bis 29.11.2026 Telegram-Forum mit Topic) · **Vertriebler** (Sales App; bis 30.11.2026 auch persönlicher Telegram-Kanal) · **City** (öffentlicher Telegram-Stadtkanal). Die Topic-Nummern unten sind nur noch Doku.
 
 **Status:** `live` = Emitter postet · `gebaut · … ausstehend` = Emitter/Klingel gebaut, Reimport in Make (bzw. Import des neuen Szenarios) noch offen · `geplant` = hängt an einem noch zu bauenden Trigger · `offen` = Meldung definiert, Emitter/Trigger fehlt · `gestrichen` = nicht aktiv.
 

@@ -22,7 +22,7 @@ Eine Zeile = eine **offene Kratom-Zählzeile** einer Bestandsprüfung, die noch 
 ## Ablauf
 
 1. Prüflauf (`[Process] Upload Voucher (Inventory)`; die Fakten liefert `[Resolve] Inventory Protocol`, entschieden wird seit 19.11.2026 in „Decide lines“): jede offene Kratom-Zeile → Status Offen. Nur bei sauberem Verdikt, nie bei Beleg-Problem. „Rechnung fehlt“ mit sicher gelesenem IST ≤ SOLL laut Zählung wird seit 19.11.2026 direkt gebucht, ohne Korrektur.
-2. Joscha ergänzt `IST` (oder `SOLL`), setzt `Verworfen` oder lässt die Zeile stehen, und setzt an der Prüfung `Korrekturen buchen`.
+2. Joscha ergänzt `IST` (oder `SOLL`), setzt `Verworfen` oder lässt die Zeile stehen, und setzt an der Prüfung `Korrekturen buchen` — in Airtable oder seit 28.11.2026 im Admin-Bereich der Sales App (dort ist die App die Hand, → 🟢 App-Zugriff).
 3. `[Process] Manual Action (Inventory Correction)`: gebucht → Gebucht; sonst Abgelehnt mit Grund; IST leer → unverändert. **Mehrbestand** (IST > SOLL) wird gebucht, wenn der Store die Sorte im Bestand hat und der Überschuss ≤ `Bestände.Verkauft` − `Gutgeschrieben`; Differenz negativ, der Hinweis an der Prüfung nennt die Gutschrift: „Gutschrift in JTL über: <Sorte> <N> Stück, …“. Keine Zeile mehr Offen/Abgelehnt → Prüfung Abgeschlossen. Regeln im Vertrag → [[scenarios]].
 
 ## Fallstricke
@@ -63,3 +63,13 @@ Make schreibt **7** Felder und liest **5**. Eines davon matcht Make über den Op
 **Make liest:** `Artikelnummer` · `IST` · `Position` · `SOLL` (8413130 „Load corrections“, cellFormat json)
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
+
+## 🟢 App-Zugriff (Stand 2026-11-30 · Marker live gelesen)
+
+- **`SOLL`** · **`IST`** — 🟢 `App (KEY · Name)` · number (Marker seit 28.11.2026; 🟣 tragen sie nicht, Make nutzt die Feld-ID)
+- **`Status`** — 🟣 `make.com (KEY · Options)` und 🟢 `App (KEY · Options)` · singleSelect · `fldTBI0hFpwJyIBQf`
+
+**App schreibt** (Admin-Bereich, seit 28.11.2026; die Hand ist dort die App): `SOLL` und `IST` (ganze Zahl ab 0) und `Status` = Verworfen, nur an Zeilen mit Status Offen, Abgelehnt oder leer und nicht, während Make bucht. Verworfen schreibt die App über die Options-ID, nicht über den Namen: Eine Umbenennung bricht dann nicht das Schreiben, das Lesen aber laut. Offen, Gebucht, Abgelehnt schreibt weiter nur Make.  
+**App liest:** alle acht Felder.
+
+Löschen oder Umtypisieren bricht die App.
