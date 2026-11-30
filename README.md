@@ -33,7 +33,7 @@ Enthaltenes Inventar:
 | `selectedleafs-brand` | Style-Kit der selectedleafs-Marke (Farben, Typo, Mockups, Icons). |
 | `selectedleafs-city-content` | Content-Strategie für lokale City Landing Pages. |
 | `selectedleafs-figma` | Regeln für alle selectedleafs-Figma-Dateien (Variablen, Modi, Audit, MCP-Lehren, Icons). |
-| `selectedleafs-pos-operations` | Konsolidierter Runtime-Skill der POS-Operations-Agenten: Restock, Inventory, Invoice (Provisionsabrechnung), Telegram-Handwerk, Werte-Verzeichnis. |
+| `selectedleafs-pos-operations` | Mentales Modell und Betriebsmethoden der POS-Operations auf Make + Airtable: Datenmodell und Tabellen, Szenario-Verträge, Meldungen an die Sales App und die Telegram-Stadtkanäle. |
 | `tailwind-4-docs` | Tailwind CSS v4 Doku-Snapshot + Migrations-Workflow. |
 
 Versionen stehen bewusst nicht hier — sie leben im jeweiligen SKILL.md
