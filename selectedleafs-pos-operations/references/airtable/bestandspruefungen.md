@@ -25,7 +25,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 - **`Poster im Schaufenster`** (Checkbox) — Zeile „Poster“ im freien Bestandsprotokoll (Zahl oder Haken = ja). Der Prüflauf setzt es aus der Lesung von `[Resolve] Inventory Protocol`; kein Artikel, keine Position.
 - **`Bestandsprüfungskorrekturen`** (Link, Rückfeld) — offene Zählzeilen dieser Prüfung als Datensätze → [[bestandspruefungskorrekturen]]. Ersetzt seit 06.11.2026 das Textfeld `Nachtrag` (nach der Übernahme gelöscht).
 - **`Offene Korrekturen`** (Anzahl mit Filter Status Offen oder Abgelehnt) · **`Unklar`** (Formel: „4 Zeilen unklar“ / „1 Zeile unklar“ / leer) — speist die Zeile „⚠️ {Unklar}“ in `inventory.checked` und `inventory.corrected`.
-- **`Korrekturen buchen`** (Checkbox, bis 06.11.2026 `Nachtrag buchen`, gleiches Feld) — Joscha setzt sie, `[Process] Manual Action (Inventory Correction)` bucht und nimmt sie zurück. Erneut setzen = erneut versuchen (gebuchte Sorten werden abgelehnt, Gebucht/Verworfen nicht angefasst).
+- **`Korrekturen buchen`** (Checkbox, bis 06.11.2026 `Nachtrag buchen`, gleiches Feld) — Joscha setzt sie (in Airtable oder seit 28.11.2026 im Admin-Bereich der Sales App), `[Process] Manual Action (Inventory Correction)` bucht und nimmt sie zurück. Erneut setzen = erneut versuchen (gebuchte Sorten werden abgelehnt, Gebucht/Verworfen nicht angefasst).
 - `Datum` (Lookup ← Beleg, EU) · `Store ID` (Lookup ← Stores.ID) · `Positionen` (Count) · `Hinweis`.
 
 ## Fallstricke
@@ -83,3 +83,13 @@ Make schreibt **9** Felder und liest **11** (Nachtrag 2026-11-02: `Poster im Sch
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
 
 *Ohne jeden Make-Zugriff: 1 von 17 Feldern.*
+
+## 🟢 App-Zugriff (Stand 2026-11-30 · Marker live gelesen)
+
+- **`Korrekturen buchen`** — 🟢 `App (KEY · Name)` · checkbox · `fldztnClGsTLhYU7t` (Marker seit 28.11.2026)
+- **`Status`** — 🟣 `make.com (KEY · Options)` und 🟢 `App (KEY · Options)` · singleSelect · `fldVx19XWUNiag4yJ` (die App vergleicht die Optionsnamen)
+
+**App schreibt** (Admin-Bereich, seit 28.11.2026): `Korrekturen buchen` = an, frisch gelesen und nur, wenn der Haken noch nicht steht, die Prüfung auf Teilgebucht, Abgeschlossen oder Ungültig steht und es etwas zu buchen gibt (ein IST eingetragen oder eine Zeile verworfen). Das löst `[Dispatch] Manual Action` aus wie ein Haken von Hand; zurück nimmt ihn nur Make.  
+**App liest:** `ID`, `Datum`, `Status`, `Store`, `Vertriebler`, `Beleg`, `Bestandsprüfungspositionen`, `Hinweis`, `Bestandsprüfungskorrekturen`, `Unklar`.
+
+Löschen oder Umtypisieren bricht die App.

@@ -16,7 +16,7 @@ Versionierte **Provision** und **Kostenanteil** (in %), **nach Steuerstatus getr
 ## Tragende Felder
 
 - **`Gültig ab`** (Datum, EU) — **Versionswahl:** die jüngste Version mit `Gültig ab ≤ Leistungsdatum` gewinnt.
-- **`Gültig für`** (Select: **Kleinunternehmer** / **Regelbesteuerung**) — **Scope:** die Auswahl wird zusätzlich über den Steuerstatus des Vertrieblers (`Vertriebler.Besteuerung`) gefiltert. Ein Vertriebler zieht nur die Version seines Status.
+- **`Gültig für`** (Select: **Kleinunternehmer** / **Regelbesteuerung**) — **Scope:** die Auswahl wird zusätzlich über den Steuerstatus des Vertrieblers zum Leistungsdatum gefiltert. Ein Vertriebler zieht nur die Version seines Status. `[Resolve] Condition` leitet den Status je Beleg nur aus `Vertriebler.Regelbesteuerung ab` ab (leer = Kleinunternehmer, Leistungsdatum am oder nach dem Datum = Regelbesteuerung), nicht aus `Vertriebler.Besteuerung` (live 30.11.2026). `Vertriebler.Besteuerung` nutzt nur `[Create] Salesperson` für die Kondition der Begrüßung.
 - **`Provision`** (%) / **`Kostenanteil`** (%) — die versionierten Sätze; speisen `Umsätze.Provision` bzw. `Lieferungen.Kostenanteil`.
 - **`MwSt.`** (Lookup ← Steuersatz) — 0 % bei Kleinunternehmer.
 
@@ -24,6 +24,7 @@ Versionierte **Provision** und **Kostenanteil** (in %), **nach Steuerstatus getr
 
 - **Nie eine bestehende Version editieren** (Freeze-Invariante) — verschiebt Geld rückwirkend. Immer neu mit neuem `Gültig ab`.
 - Die Auswahl braucht **beide** Achsen: `Gültig ab ≤ Leistungsdatum` **und** `Gültig für = Besteuerung`. Fehlt die passende Kombination, greift die Konditionen-Wahl ins Leere (→ 👉 task.terms_missing).
+- **Zwei Versionen mit demselben `Gültig ab`** an der Spitze oder **mehr als 100 Konditionen** (eine Seite) → `[Resolve] Condition` blockt jeden betroffenen Beleg.
 
 ## Feld-Block (Stand 2026-08-15 · `list_tables_for_base`)
 
@@ -52,7 +53,7 @@ Make **liest** hier 5 Felder und schreibt nie in diese Tabelle. 2 davon matcht M
   eff-dated Konditionswahl. Szenarien: 6633991, 6821121.  
   ⚠ Umbenennen bricht den Match still (kein Fehler, kein Log).
 - **`Gültig für`** — 🟣 `make.com (KEY · Options)` · singleSelect · `fldJmJuFo4eDbNvP3`  
-  Besteuerung als String. Szenarien: 6633991, 6821121.  
+  Besteuerung als String. Szenarien: 6633991, 6821121; 8473477 (`[Resolve] Condition`) liest `ID`, `Gültig ab`, `Gültig für` über die Feld-ID und vergleicht die Optionsnamen im Code „Resolve condition“ (live 30.11.2026).  
   ⚠ Feldname **und** Optionsnamen sind eingefroren — beides bricht den Match still.
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
@@ -62,3 +63,10 @@ Make **liest** hier 5 Felder und schreibt nie in diese Tabelle. 2 davon matcht M
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
 
 *Ohne jeden Make-Zugriff: 4 von 9 Feldern.*
+
+## 🟢 App-Zugriff (Stand 2026-11-30 · Marker live gelesen)
+
+- **`Gültig ab`** — 🟣 `make.com (KEY · Name)` und 🟢 `App (KEY · Name)` · `fldLCQhky7QB1uZ20`
+- **`Gültig für`** — 🟣 `make.com (KEY · Options)` und 🟢 `App (KEY · Options)` · `fldJmJuFo4eDbNvP3`
+
+**App liest** beide frisch und ohne Cache für „Besteuerung ändern“ (Admin-Bereich, seit 28.11.2026): Hinweis „Kondition für Regelbesteuerung fehlt.“, nach den Regeln von `[Resolve] Condition` nachgebaut (→ [[scenarios]], Kopien in der Sales App). **Die App schreibt hier nie.**

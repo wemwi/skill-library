@@ -19,7 +19,7 @@ Drei Bausteine, situationsabhängig:
 - **`builtin:Break`** mit **Retry** — Zustellung wiederholen (alle Posts des Hubs, seit 11.11.2026 auch City: **3 Versuche im Abstand von 15 Minuten**), danach in die **DLQ** parken. Szenarien laufen mit `dlq:true`, `maxErrors:3`. Parken kann nur ein Szenario, das nicht mit Warten gerufen wird (`global-make-conventions` B8).
 - **`builtin:Ignore`** — bewusst **fallenlassen**, wo ein Ausfall folgenlos ist („Keep original“ in `[Archive] Voucher`: scheitert die Komprimierung, bleibt das Original am Beleg).
 
-**Problem-Route:** harte Störungen enden als **`error.*`-Notify** im 🛑-Topic **584** (`error.sync_aborted`, `error.store_failed`, `error.lexware_orphan` …). Prinzip: **still abbrechen + melden**, nie halb schreiben und schweigen. Der **unbekannte Notify-Key** und ein nicht zuordenbares `task_key` gehen roh in dasselbe Topic (nichts verwerfen; seit 12.11.2026, vorher ein eigenes Thema, das Telegram ablehnte).
+**Problem-Route:** harte Störungen enden als **`error.*`-Notify** im Thema 🛑 Störungen der Sales App (seit 29.11.2026; vorher Telegram-Topic 584) (`error.sync_aborted`, `error.store_failed`, `error.lexware_orphan` …). Prinzip: **still abbrechen + melden**, nie halb schreiben und schweigen. Der **unbekannte Notify-Key** und ein nicht zuordenbares `task_key` gehen roh als `error.hub` in dasselbe Thema (nichts verwerfen; seit 12.11.2026, → [[notify]]).
 
 ### Upload-Belegeingang: ein Neuanstoß-Weg, der Beleg (seit 10.11.2026)
 
@@ -56,7 +56,7 @@ Drei Bausteine, situationsabhängig:
 
 Airtable-Webhooks **verfallen** und müssen erneuert werden. **`[Maintain] Airtable Webhooks` (6830404, tägl. 04:30)** hält die Registry frisch. Ein abgelaufener Webhook = ein Trigger, der still nicht mehr feuert.
 
-Die Registrierungs-Liste steht im Modul „Code: Soll-Ist-Abgleich“ (nirgends sonst). Stand 06.11.2026 vier Hooks, alle auf einem View-Scope mit `changeTypes ['add']`: **Stores Inbox** · **Vertriebler Inbox** · **Belegeingang** · **Inventory amendment** (View „Korrektur (make.com)“ auf `Bestandsprüfungen`, beobachtet `Korrekturen buchen`). Beim letzten nimmt Make das gelauschte Feld selbst zurück — begründete Ausnahme zur Regel „kein gelauschtes Feld zurückschreiben“: der Record verlässt dabei die View, und `remove` ist nicht abonniert. Neuer Hook = Eintrag in der Liste, Webhook-Adresse trägt Joscha selbst ein (Zugangsschlüssel, nie durch den Chat).
+Die Registrierungs-Liste steht im Modul „Compare target and actual“ (nirgends sonst). Stand 27.11.2026 sechs Hooks (live gelesen 30.11.2026), alle auf einem View-Scope mit `changeTypes ['add']`: **Stores Inbox** · **Vertriebler Inbox** · **Belegeingang Upload** · **Belegeingang JTL** · **Inventory amendment** (View „Korrektur (make.com)“ auf `Bestandsprüfungen`, beobachtet `Korrekturen buchen`) · **Städte Inbox** (View „Inbox (make.com)“ auf `Städte`, beobachtet `Name`, für `[Create] City`). Die Adresse je Hook steht im Data Store „POS Operations“, Eintrag `webhooks`; jeder Schlüssel ist Pflichtfeld der Datenstruktur „Webhooks“ (Gruppe Airtable), fehlt einer, bricht der Lauf ab. Beim letzten nimmt Make das gelauschte Feld selbst zurück — begründete Ausnahme zur Regel „kein gelauschtes Feld zurückschreiben“: der Record verlässt dabei die View, und `remove` ist nicht abonniert. Neuer Hook = Eintrag in der Liste, Webhook-Adresse trägt Joscha selbst ein (Zugangsschlüssel, nie durch den Chat).
 
 ## Tragende Views (Wächter)
 
@@ -64,6 +64,7 @@ Views sind **load-bearing**, nicht Kosmetik:
 
 - Die **Belege-Views** „Inbox (make.com)“ und „Inbox JTL (make.com)“ treiben die Gateway-Trigger von `[Dispatch] Upload Voucher` und `[Dispatch] JTL Voucher`.
 - Die View **„Wartet auf Kundennummer“** auf `Belege` (Filter: `Hinweis` = „Wartet auf Kundennummer“, nach Alter sortiert; seit 07.11.2026) ist der **Wächter** für geparkte Sales-App-Belege eines Stores ohne `Stores.ID`. Freigabe macht die Airtable-Automation **„Belege freigeben, wenn Kundennummer da“** (Stores, Auslöser `ID` nicht leer, Skript leert den Hinweis, ältester zuerst). Ein Beleg, der hier länger als 3 Tage steht, gehört in die Make-Überwachung (Meldung ab 3 Tagen): JTL-Kunde fehlt noch oder der Store wurde abgebrochen.
+- Die View **„Inbox (make.com)“** auf `Städte` (Filter: `Shopify GID` leer und `Hinweis` leer; seit 27.11.2026) treibt `[Create] City`.
 - Die View **„Korrektur (make.com)“** auf `Bestandsprüfungen` (Filter: `Korrekturen buchen` ist an) treibt `[Process] Manual Action (Inventory Correction)`; dessen Modul „Load checks to correct“ liest sie zusätzlich per View-ID.
 - Die **gefilterte View** ist der Circuit-Breaker der Idempotenz (nur „offene"/„neue" Datensätze werden vom Lauf gesehen).
 - **Umbenennen/Umfiltern bricht den Trigger still** — Views wie Produktionscode behandeln.
