@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.61.1](https://github.com/wemwi/skill-library/compare/v6.61.0...v6.61.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Katalog an die Landkarte angeglichen, Critical Stock Check (1.58.1) ([#391](https://github.com/wemwi/skill-library/issues/391)) ([96a8eff](https://github.com/wemwi/skill-library/commit/96a8eff9f3303e958a2fafd581f7ddbc5305702c))
+
 ## [6.61.0](https://github.com/wemwi/skill-library/compare/v6.60.1...v6.61.0) (2026-11-30)
 
 
