@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.62.0](https://github.com/wemwi/skill-library/compare/v6.61.1...v6.62.0) (2026-12-01)
+
+
+### Features
+
+* **global-make-conventions:** Wache hinter jeder Suche, Fehlerweg auch im Fehlerweg ([#393](https://github.com/wemwi/skill-library/issues/393)) ([6cbe858](https://github.com/wemwi/skill-library/commit/6cbe858397937570530724d9a159ec118f677f2e))
+
 ## [6.61.1](https://github.com/wemwi/skill-library/compare/v6.61.0...v6.61.1) (2026-11-30)
 
 
