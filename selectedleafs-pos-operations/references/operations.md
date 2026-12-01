@@ -31,7 +31,8 @@ Drei Bausteine, situationsabhängig:
 | Aufräumen, Worker oder Start des Mahnlaufs scheitert | wie oben | `Belege.Hinweis` leeren, `Belege.Belegtyp` auf Unbekannt |
 | Fehler im Mahnlauf selbst (ohne Warten gerufen) | unvollständige Ausführung in `(Reminder)` | in Make fortsetzen |
 | Rechnungssuche nach der Buchung scheitert (`[Resolve] Open Invoices` oder Start des Rechnungs-Workers, seit 11.11.2026) | still übergangen, keine Meldung, kein Hinweis; der Beleg bleibt gebucht | Rechnung mit „… nicht verknüpft:“ neu anstoßen (`resource_id` = Lexware ID) |
-| Fehler im Dispatcher selbst | unvollständige Ausführung im Dispatcher, der Eingang wartet, Make wiederholt | in Make fortsetzen |
+| Fehler im Dispatcher selbst (seit 01.12.2026) | Suche scheitert: Störung, Lauf endet (`Stop`), kein Hinweis. Belegtyp stempeln scheitert: Hinweis „Mahnlauf nicht gestartet“ bzw. „Buchung abgebrochen (Stamp date + type)“, Störung, nächster Beleg. Hinweis des Kopf-Lesers nicht geschrieben: nur Störung, der Beleg bleibt in der Inbox. Nichts parkt | Suche: Hinweis eines wartenden Belegs setzen und wieder leeren; sonst wie oben über den Beleg |
+| Meldung ohne Beleg (leere Inbox) | Normalfall, z. B. mehrere Meldungen je Beleg: Filter „Has document“ beendet den Lauf still nach der Suche | keiner |
 
 - **Zurücksetzen** heißt immer dasselbe: Hinweis leeren und Belegtyp auf Unbekannt. Die View „Inbox (make.com)“ verlangt beides.
 - **Nie „erneut hochladen“:** Ein zweiter Beleg desselben Dokuments bucht daneben oder endet als Duplikat.
@@ -47,7 +48,7 @@ Drei Bausteine, situationsabhängig:
 |---|---|---|
 | Fehler im Worker vor dem Abschluss | Zeile „KORREKTUR <Datum>: abgebrochen (…)“ in `Bestandsprüfungen.Hinweis`, Haken `Korrekturen buchen` zurück, Störung `error.sync_aborted`, nächste Prüfung | Haken neu setzen |
 | Fehler im Rechnungs-Neuanstoß (Korrektur schon abgeschlossen) | Zeile „KORREKTUR <Datum>: durchgelaufen, Rechnungen nicht neu angestoßen (…)“, Störung | Rechnungen mit „Bestandsprüfung nicht verknüpft“ neu anstoßen (`resource_id` = Lexware ID), ein neuer Haken holt das nicht nach |
-| Fehler im Dispatcher selbst | unvollständige Ausführung im Dispatcher, weitere Korrekturen warten | in Make fortsetzen |
+| Fehler im Dispatcher selbst (seit 01.12.2026) | Suche scheitert: Störung, Lauf endet (`Stop`). Prüfung lesen oder Meldung bauen im Fehlerweg scheitert: Störung, nächste Prüfung. Leeres Suchergebnis: Filter „Has check“ beendet den Lauf still. Nichts parkt | Haken entfernen und wieder setzen |
 
 - Eine halb gebuchte Korrektur setzt ohne Doppelbuchung fort (Status je Korrekturzeile, je Prüfung und Sorte höchstens eine Position) → [[scenarios]].
 - **Keine Direktstarts** des Korrektur-Workers.
