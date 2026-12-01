@@ -100,6 +100,51 @@ Lese-Aufruf parkte um 10:01 einen Lauf; alle Ereignisse bis 10:55 warteten,
 ein Beleg wurde nicht gebucht. Am selben Tag hielt ein Probelauf auf einen
 gelöschten Entwurf (404, geparkt) den sequenziellen Worker an.
 
+## Fehler im Fehlerweg parkt
+
+Ein Modul im Fehlerweg ohne eigenen Fehlerweg parkt, wenn es scheitert: Make
+legt das Bundle als unvollständige Ausführung ab („Bundle was COMMITTed to the
+IEQ“), auch wenn der eigentliche Fehler schon behandelt war. In einem
+sequenziellen Szenario steht damit der ganze Eingang.
+
+- **Jedes Modul, das scheitern kann, hat einen Fehlerweg**, auch im Fehlerweg:
+  Hinweis-Schreiber gehen ohne Hinweis weiter (`Resume`, „Continue without
+  Hinweis“), die Störungsmeldung danach läuft trotzdem; Meldungen enden in
+  `Skip notify error`. Ausgenommen ist nur die Ablaufsteuerung (Router, If-else,
+  Merge, Iterator, Variablen setzen, die Direktiven selbst).
+- **Vorlage:** `[Create] City` (selectedleafs, 27.11.2026): jedes Modul mit
+  „Write error to Hinweis“ + „Continue without Hinweis“, `error.sync_aborted` +
+  `Skip notify error`, `Stop`.
+
+**Beleg (30.11.2026):** Im sequenziellen `[Dispatch] Upload Voucher` scheiterte
+der Aufruf des Kopf-Lesers, der Fehlerweg „Note failed call“ wollte den Hinweis
+an einen Beleg ohne Record-ID schreiben (422) und hatte selbst keinen
+Fehlerweg. Der Lauf parkte, der Belegeingang stand über 24 Stunden.
+
+## Leeres Suchergebnis: Make reicht ein Bundle weiter
+
+Findet eine Suche (`airtable:ActionSearchRecords`) nichts, gibt Make ein leeres
+Bundle weiter (`__IMTLENGTH__` 0, sonst kein Feld). Die Module dahinter laufen
+mit leeren Werten weiter, Filter werden ausgewertet. Ein Filter, der auf einen
+leeren Wert hin „passt“ (z. B. „Dateiname beginnt nicht mit …“), lässt es
+durch.
+
+- **Wache direkt hinter jeder Suche, deren Treffer weiterlaufen:** ein Filter
+  auf die Record-ID (`{{N.id}}`, Operator „exists“), am ersten Modul oder am
+  Router dahinter. Nicht darauf verlassen, dass ein späteres Modul zufällig
+  filtert: Diese Wache geht beim nächsten Umbau verloren.
+- **Bei Webhook-Verteilern ist das leere Ergebnis der Normalfall:** Eine
+  Meldung löst einen Lauf aus, der die ganze Inbox liest. Kommen mehrere
+  Meldungen je Datensatz oder mehrere Datensätze kurz nacheinander, bucht der
+  erste Lauf alles und die übrigen finden nichts. Nach einer Sperre stauen sich
+  Meldungen; ohne Wache parkt der Verteiler bei jeder davon erneut.
+
+**Belege:** Lauf vom 09.11.2026 (`__IMTLENGTH__` 0, gestoppt nur vom Filter
+eines späteren Moduls), 30.11.2026 und 01.12.2026 (leeres Bundle erreichte
+„Read header“, Aufruf mit fehlendem Pflicht-Eingang `document_url`). Seit der
+Wache „Has document“ (01.12.2026) enden solche Läufe nach der Suche mit zwei
+Operationen.
+
 ## DLQ heilt nicht von selbst
 
 Ein Eintrag in Incomplete Executions bleibt liegen, bis er aktiv per

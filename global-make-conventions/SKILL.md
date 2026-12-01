@@ -7,7 +7,7 @@ description: >-
   wenn ein Make-Szenario entworfen, gebaut, geprüft oder auditiert wird. Ergänzt
   make-scenario-building (das WIE) um das WELCHE.
 metadata:
-  version: "1.11.0"
+  version: "1.12.0"
 ---
 
 # global-make-conventions
@@ -125,6 +125,8 @@ Referenz.
 - **MUST** Ein Szenario, das mit Warten gerufen wird („Wait for the scenario to finish“ an), legt keine unvollständige Ausführung an: Der Fehler geht an den Aufrufer zurück, Make wiederholt dort nichts von selbst. Der Fehlerweg für ein solches Szenario gehört deshalb an das Call-Modul des Aufrufers. Check: jeder Call mit Warten auf ein Szenario mit Write-Seiteneffekten hat im Aufrufer eine Fehlerroute, die den Fehler sichtbar macht.
 - **SHOULD** `Retry + park` und `Park run` stehen nur dort, wo Make parken kann: im auslösenden Szenario und in Szenarien, die ohne Warten gerufen werden. Check: kein Break-Handler als einzige Absicherung in einem Szenario, das nur mit Warten gerufen wird.
 - **MUST** Ein sequenzielles Szenario („Process data in order“ an) mit `Store incomplete executions` parkt nur, wo das Anhalten gewollt ist: Eine offene unvollständige Ausführung hält alle folgenden Läufe an (`iswaiting`), bis sie gelöst ist, auch während der Wiederholungen eines `Retry + park`. Worker laufen deshalb nicht sequenziell, die Reihenfolge sichert der Dispatcher; ein sequenzielles Szenario meldet einen Fehler und endet (`Stop`), statt zu parken. Ausnahme nur, wenn Reihenfolge wichtiger ist als Durchsatz, in der Szenario-Beschreibung genannt. Check: kein Szenario mit `sequential: true` und einem `builtin:Break` mit `retry: true` ohne diese Begründung.
+- **MUST** In einem sequenziellen Szenario mit `Store incomplete executions` hat jedes Modul, das scheitern kann, einen Fehlerweg, auch die Module im Fehlerweg selbst: Ein Fehler im Fehlerweg parkt das Bundle (Beleg 30.11.2026). Check: außer Ablaufsteuerung (Router, If-else, Merge, Iterator, Variablen, Direktiven) kein Modul ohne `onerror`.
+- **MUST** Hinter jeder Suche, deren Treffer weiterlaufen, steht eine Wache auf die Record-ID: Make reicht bei null Treffern ein leeres Bundle weiter (Belege 09.11., 30.11., 01.12.2026). Check: das erste Modul oder der Router hinter jeder `ActionSearchRecords` trägt einen Filter `{{N.id}}` „exists“.
 - **SHOULD** ein DLQ/Incomplete-Executions-Eintrag wird aktiv abgearbeitet — er heilt nicht von selbst.
 
 ### B9 — Datenlayer (Airtable) *(gekapselt — nur bei Airtable-Backend relevant)* (`references/data-layer.md`)
