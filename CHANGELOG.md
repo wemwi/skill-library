@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.63.0](https://github.com/wemwi/skill-library/compare/v6.62.0...v6.63.0) (2026-12-03)
+
+
+### Features
+
+* **selectedleafs-figma:** Changelog-Länge messbar, Lehre zum Modus-Umzug (1.1.0) ([#396](https://github.com/wemwi/skill-library/issues/396)) ([12941c4](https://github.com/wemwi/skill-library/commit/12941c4755652928497cc6457bc9b4de0b402340))
+
 ## [6.62.0](https://github.com/wemwi/skill-library/compare/v6.61.1...v6.62.0) (2026-12-01)
 
 
