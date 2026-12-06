@@ -692,6 +692,16 @@ RG-10128-1 · Unbekannt
 Beleg vom 12.08.2026
 ```
 
+### 👉 `task.voucher_unclear` · `live` (seit 06.12.2026)
+```
+👉 Beleg prüfen
+BLG-00241 · Bestandsprotokoll
+
+• Grund: Kein normalisiertes Belegdatum gelesen. Datum im Kopf nicht sicher lesbar: "4.12.26 1500".
+• In der Verwaltung prüfen; »Neu zuordnen« liest den Beleg neu
+```
+*Beleg aus JTL (ohne Upload zu): statt der Verwaltung „• Hinweis in Airtable leeren, dann wird der Beleg neu gelesen“. Ohne gelesenes Datum fällt die Zeile „Beleg vom …“ weg.*
+
 *Runde 26 / Stand 2026-08-22: **es gibt keinen Digest und es wird keinen geben.** `task.digest` ist aus dem Hub entfernt, der 07:00-Lauf ist gestrichen (→ [[scenarios]], am Live-Hub gemessen). `task.invoice_unlinked` und `task.beleg_no_pdf` waren reine Digest-Zeilen und sind damit **tot** — kein Sender, kein Text, keine Zeile in der Landkarte, und das bleibt so (Entscheidung Joscha). Kommentare, die sie „bis der Digest steht" reservieren, sind Reste eines verworfenen Plans.*
 
 ---

@@ -727,6 +727,20 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 <i>Beleg vom {Datum}</i>
 ```
 
+### `task.voucher_unclear` · seit 06.12.2026
+*Kopf-Leser lehnt einen Beleg ab, dessen Belegart er erkannt hat (Datum, Store, Notiz); ohne Belegart bleibt es `task.doctype_unclear`. `{Hinweis}` = Belege.Hinweis, den „Note on document“ vorher schreibt; `{Belegart}`, `{Datum}` aus ctx. Die Handlungszeile hängt an Belege.Upload zu: aus der App über die Verwaltung, aus JTL über den Hinweis.*
+**Operations**
+```
+👉 Beleg prüfen
+<i>{ID} · {Belegart}</i>
+
+• Grund: {Hinweis}
+{gesetzt Upload zu}• In der Verwaltung prüfen; »Neu zuordnen« liest den Beleg neu
+{leer Upload zu}• Hinweis in Airtable leeren, dann wird der Beleg neu gelesen
+
+<i>Beleg vom {Datum}</i>
+```
+
 ## ⚙️ System · Topic 583
 *Titel „X aktualisiert" · kursive Infozeile = Richtung (ein Fakt) · **kein Datum** (die App führt die Eingangszeit, vorher stempelte Telegram die Sendezeit). Zähler-Token ctx.*
 
