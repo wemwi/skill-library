@@ -700,7 +700,7 @@ BLG-00241 · Bestandsprotokoll
 • Grund: Kein normalisiertes Belegdatum gelesen. Datum im Kopf nicht sicher lesbar: "4.12.26 1500".
 • In der Verwaltung prüfen; »Neu zuordnen« liest den Beleg neu
 ```
-*Beleg aus JTL (ohne Upload zu): statt der Verwaltung „• Hinweis in Airtable leeren, dann wird der Beleg neu gelesen“. Ohne gelesenes Datum fällt die Zeile „Beleg vom …“ weg.*
+*Beleg aus JTL (ohne Upload zu): statt der Verwaltung „• Hinweis in Airtable leeren, dann wird der Beleg neu gelesen“. Ohne gelesenes Datum fällt die Zeile „Beleg vom …“ weg. Seitenlage nicht sicher erkannt (seit 06.12.2026, „Page issue task“): Grund „Seitenlage nicht geprüft: Seite 1 unsicher · Neu anstoßen: Hinweis leeren.“, ohne Belegart und Datum.*
 
 *Runde 26 / Stand 2026-08-22: **es gibt keinen Digest und es wird keinen geben.** `task.digest` ist aus dem Hub entfernt, der 07:00-Lauf ist gestrichen (→ [[scenarios]], am Live-Hub gemessen). `task.invoice_unlinked` und `task.beleg_no_pdf` waren reine Digest-Zeilen und sind damit **tot** — kein Sender, kein Text, keine Zeile in der Landkarte, und das bleibt so (Entscheidung Joscha). Kommentare, die sie „bis der Digest steht" reservieren, sind Reste eines verworfenen Plans.*
 

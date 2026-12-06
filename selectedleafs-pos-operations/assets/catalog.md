@@ -728,7 +728,7 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 ```
 
 ### `task.voucher_unclear` · seit 06.12.2026
-*Kopf-Leser lehnt einen Beleg ab, dessen Belegart er erkannt hat (Datum, Store, Notiz); ohne Belegart bleibt es `task.doctype_unclear`. `{Hinweis}` = Belege.Hinweis, den „Note on document“ vorher schreibt; `{Belegart}`, `{Datum}` aus ctx. Die Handlungszeile hängt an Belege.Upload zu: aus der App über die Verwaltung, aus JTL über den Hinweis.*
+*Kopf-Leser lehnt einen Beleg ab, dessen Belegart er erkannt hat (Datum, Store, Notiz); ohne Belegart bleibt es `task.doctype_unclear`. `{Hinweis}` = Belege.Hinweis, den „Note on document“ vorher schreibt; `{Belegart}`, `{Datum}` aus ctx. Die Handlungszeile hängt an Belege.Upload zu: aus der App über die Verwaltung, aus JTL über den Hinweis. Zweiter Sender seit 06.12.2026: „Page issue task“ in beiden Verteilern, wenn die Seitenlage nicht sicher erkannt ist; ctx leer (Belegart und Datum fallen weg), `{Hinweis}` = „Seitenlage nicht geprüft: …“.*
 **Operations**
 ```
 👉 Beleg prüfen
