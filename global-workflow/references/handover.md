@@ -1,7 +1,8 @@
 # Handover — Session-Übergabe
 
-Vorlage für die Übergabe an eine **frische Session**, die diesen Chat nie gesehen hat. Vier Ziele, gleiches Skelett:
-- **Agent** — vom entscheidenden Chat selbst gestartet, der Normalfall für Entschiedenes und Umkehrbares (global-workflow §7); das Skelett ist sein Auftrag, braucht `## Bei Blocker` und eine maschinell prüfbare DoD
+Vorlage für die Übergabe an eine **frische Session**, die diesen Chat nie gesehen hat. Fünf Ziele, gleiches Skelett:
+- **Thread** — im Projekt mit Koordinator der Normalfall (global-workflow §7); das Skelett ist sein Auftrag, so kurz wie möglich, weil Projektanweisungen, Projekt-Memory und Projektdateien schon da sind
+- **Agent** — ohne Koordinator vom entscheidenden Chat selbst gestartet, der Normalfall für Entschiedenes und Umkehrbares (global-workflow §7); das Skelett ist sein Auftrag, braucht `## Bei Blocker` und eine maschinell prüfbare DoD
 - **Claude Code** — ausgelöst durch einen 🧰-Werkzeugwechsel (global-workflow §4, §7)
 - **frischer Chat** — ausgelöst durch einen 🔄-Kontextwechsel (global-workflow §7, „ein Task, ein Chat")
 - **unbeaufsichtigter Lauf** — Umsetzung ohne Joscha (global-workflow §10), auch als Prompt eines einmaligen geplanten Tasks bei späterem Start (global-workflow §7); braucht zusätzlich `## Bei Blocker` und `## Für Joscha (manuell)`
@@ -24,7 +25,7 @@ Ein Handover ist das **Gegenteil einer Zusammenfassung.** Eine Zusammenfassung k
 Die Felder WAS/WO/REGELN/OUTPUT sind die Prompt-Vollständigkeit aus global-workflow §1. **Entschieden** und **Bereits erledigt** sind die zwei handover-spezifischen Felder, die den eigentlichen Wert ausmachen.
 
 ```
-# Handover → [Agent | Claude Code | frischer Chat | unbeaufsichtigt]
+# Handover → [Thread | Agent | Claude Code | frischer Chat | unbeaufsichtigt]
 
 ## Auftrag (WAS)
 [Ein Satz: was gebaut/geändert wird]
@@ -32,6 +33,7 @@ Die Felder WAS/WO/REGELN/OUTPUT sind die Prompt-Vollständigkeit aus global-work
 ## Repo & Dateien (WO)
 Repo: …   Branch: …
 Betroffen: [exakte Pfade — keine „die Datei von vorhin"]
+Bau-Code: [Repo, für Make wemwi/make-library — nie Projektdateien]
 
 ## Entschieden (nicht neu abwägen)
 [Outcomes aus diesem Chat: Architektur, Patterns, Namen, Versionsentscheidung]
