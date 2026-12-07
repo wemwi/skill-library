@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.65.0](https://github.com/wemwi/skill-library/compare/v6.64.0...v6.65.0) (2026-12-07)
+
+
+### Features
+
+* **global-make-conventions:** Bezeichnungsprüfung in make-library als verbindliche Maschinenform (1.13.0) ([#404](https://github.com/wemwi/skill-library/issues/404)) ([596a07f](https://github.com/wemwi/skill-library/commit/596a07faf55bca7ac193fa629cbbbfc27448008a))
+
 ## [6.64.0](https://github.com/wemwi/skill-library/compare/v6.63.0...v6.64.0) (2026-12-07)
 
 
