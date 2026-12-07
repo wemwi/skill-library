@@ -1,13 +1,13 @@
 ---
 name: "global-workflow"
-description: Arbeitsprotokoll fuer Joschas Projekte - wann erst planen, wann direkt umsetzen, Repo- und Skill-Aenderungen, Fehler-Postmortem, Uebergabe an frischen Chat oder Claude Code, unbeaufsichtigte Laeufe. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, Handover, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
+description: Arbeitsprotokoll fuer Joschas Projekte - wann erst planen, wann direkt umsetzen, schlank bauen, Repo- und Skill-Aenderungen, Arbeit in Projekten mit Koordinator (Threads), Uebergaben, unbeaufsichtigte Laeufe, Projektdateien und Status. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, neuen Threads, Handover, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
 metadata:
-  version: "2.10.1"
+  version: "3.0.0"
 ---
 
 # Workflow — Arbeitsprotokoll
 
-Gilt projektübergreifend. Die Grundregeln für *jede* Nachricht stehen in Joschas Präferenzen (immer im Kontext). Dieser Skill ergänzt nur, was bei echter Umsetzungsarbeit gebraucht wird.
+Gilt projektübergreifend, mit und ohne Projekt-Koordinator. Die Grundregeln für *jede* Nachricht stehen in Joschas Präferenzen; sie sind immer im Kontext, auch in Cloud-Sitzungen und Threads. Dieser Skill wiederholt sie nicht, er ergänzt nur, was bei echter Umsetzungsarbeit gebraucht wird.
 
 ## 1. Auftrag prüfen
 
@@ -18,20 +18,13 @@ Gilt projektübergreifend. Die Grundregeln für *jede* Nachricht stehen in Josch
 | **REGELN** — Pattern, Vorgabe, Skill? | Annahme explizit benennen |
 | **OUTPUT** — Plan, Code, Diff, Import-JSON? | Default nach §2 |
 
-Höchstens 3–4 gezielte Fragen auf einmal.
-
-Vor jeder Rückfrage:
-- **Nur fragen, was ich nicht selbst klären kann.** Was per MCP, Repo oder Memory nachprüfbar ist (z. B. welche Ereignisse ein Hook abonniert), selbst nachsehen.
+Anzahl und Form der Rückfragen und was selbst nachzusehen ist, regeln die Präferenzen. Zusätzlich:
 - **Keine Fragen auf Vorrat.** Hängt eine Frage an einer noch offenen Entscheidung („nur falls …"), erst stellen, wenn die gefallen ist.
 - **Folgen und Gewissheit nennen.** Pro Vorschlag ein Halbsatz: umkehrbar oder nicht, live geprüft oder Annahme.
 
-Form der Frage (1–2 Sätze, worum es geht und warum ich frage, keine eigenen Kürzel, Entscheidung zuerst, „ok" = Vorschläge angenommen) regeln die Präferenzen.
-
 ## 2. Plan oder direkt?
 
-**Direkt umsetzen** — klarer Scope und billig zu korrigieren: Bugfix, Textänderung, isolierte Anpassung, mechanische Änderung (auch über mehrere Dateien). Ebenso, wenn Joscha „mach einfach" / „direkt" sagt.
-
-**Erst Plan, auf OK warten** — Architektur-/Konzeptentscheidung, neue Komponente, Struktur-Refactor, mehrdeutige Spec, alles schwer Umkehrbare oder Geld-/Daten-kritische (Live-Szenarien, Airtable-Schema, Lexware).
+Wann direkt, wann erst Plan mit OK, regeln die Präferenzen. Geld- oder datenkritisch heißt hier: Live-Szenarien, Airtable-Schema, Lexware, Shopify-Bestand. Sagt Joscha „mach einfach" oder „direkt", ohne Plan umsetzen.
 
 Bei Architektur-/Konzeptentscheidungen zusätzlich `global-stress-test` laden — nicht bei Routine.
 
@@ -39,11 +32,11 @@ Plan-Format, knapp: **Analyse · Geltende Skills · Plan (nummeriert) · Risiken
 
 ## 3. Vor jeder Änderung
 
-1. Relevante Skills öffnen — nicht aus Erinnerung arbeiten.
-2. Dateien, Szenarien, Schema selbst holen (Repo-Checkout, MCP). Nur ohne Zugriff anfordern. Nie raten.
-3. Minimal-Prinzip: nur das Gefragte, keine ungefragten „Verbesserungen". Neues nur nach „Schlank bauen" unten.
-4. Seiteneffekte prüfen: Wer nutzt das noch?
-5. Beim Entfernen (Task, Regel, Skill, Feld, Szenario): alle Verweise darauf suchen (Skills, Projekt-Docs, Projektanweisungen, geplante Tasks, Memory) und im selben Zug mit entfernen. Was nur Joscha entfernen kann, unter „Für Joscha" nennen.
+Skills und Dateien vorher lesen, nichts raten, nur das Gefragte: regeln die Präferenzen. Zusätzlich:
+
+1. Seiteneffekte prüfen: Wer nutzt das noch?
+2. Beim Entfernen (Task, Regel, Skill, Feld, Szenario): alle Verweise darauf suchen (Skills, Projektdateien, Projektanweisungen, Projekt-Memory, geplante Tasks, Memory) und im selben Zug mit entfernen. Was nur Joscha entfernen kann, unter „Für Joscha" nennen.
+3. Neues nur nach „Schlank bauen" unten.
 
 ### Schlank bauen (gilt für jedes System)
 
@@ -65,11 +58,11 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 - **Schreiben** über einen ausgecheckten Klon mit git: Branch → Commit → PR → Merge nach `global-git-conventions`.
 - **Nie** Dateiinhalte über die GitHub-API (`push_files`, `create_or_update_file`) durch den Chat schicken — der Inhalt läge doppelt im Kontext und summiert sich mit jeder Korrekturschleife auf.
 - **Lesen** über die API ist okay; bei mehr als ein paar Dateien lieber auch klonen.
-- Repo in der Session nicht erreichbar, oder lange Ausführungsschleife (viele Dateien, Tests, Builds) → Übergabe an Claude Code (§7).
+- Repo fehlt in der Sitzung: anhängen (`add_repo`) und klonen. Geht das nicht, oder steht eine lange Ausführungsschleife an (viele Dateien, Tests, Builds): im Projekt mit Koordinator ein Thread, sonst 🧰 Werkzeugwechsel (§7).
 
 ## 5. Skill-Updates
 
-1. Basis = `main` von skill-library (Klon, §4), nicht die gemountete Version unter `/mnt/skills/…` — der Mount kann hinterherhinken (August 2026 hätte das bei `selectedleafs-pos-operations` fast einen Rollback ausgelöst).
+1. Basis = `main` von skill-library (Klon, §4), nicht die gemountete Kopie — der Mount kann hinterherhinken (August 2026 hätte das bei `selectedleafs-pos-operations` fast einen Rollback ausgelöst).
 2. Nur gezielte Edits — Datei nicht komplett neu tippen (Ausnahme: bewusster Neubau einer Hauptversion).
 3. Kontrolle per `grep` (Version, Abschnitte), kein erneutes Komplett-Lesen.
 4. `.skill` mit skill-creator `package_skill.py` bauen und ausliefern → Joscha mountet (Anpassen → Skills → Skill hochladen; nimmt mehrere Pakete auf einmal und fragt je Skill „Ersetzen“). Claude in Chrome kann Einstellungen und „Anpassen“ auf claude.ai nicht öffnen (gesperrt, gelesen 28.11.2026), selbst mounten geht deshalb nicht.
@@ -78,11 +71,21 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 ## 6. Modell & Delegation
 
 - Echte Denkarbeit (Architektur, Abwägung, verzwickte Multi-System-Bugs) → höchstes verfügbares Tier.
-- Mechanisches innerhalb eines Tasks (Lookups, Massen-Lesen, Statuschecks) an einen Subagenten mit kleinerem Modell geben, statt den Hauptchat zu wechseln.
-- Modellwechsel-Hinweis an Joscha nur bei echtem Mismatch im Hauptchat, sonst still.
+- Mechanisches innerhalb eines Tasks (Lookups, Massen-Lesen, Statuschecks) an einen Subagenten mit kleinerem Modell geben.
+- Im Projekt mit Koordinator: Modell der Threads in den Projekteinstellungen, Abweichungen im Thread-Auftrag.
+- Modellwechsel-Hinweis an Joscha nur bei echtem Mismatch, sonst still.
 
-## 7. Hygiene & Übergabe
+## 7. Threads und Übergabe
 
+**Im Projekt mit Koordinator** verteilt der Koordinator die Arbeit auf Threads (je eine Sitzung mit eigenem Kontext und Branch).
+- **Thread statt Agent, Handover oder frischem Chat.** Entschiedenes, Folgeaufgaben und neue Themen gehen in einen neuen oder den passenden laufenden Thread. Der Auftrag ist das Skelett aus `references/handover.md`, so kurz wie möglich. Joscha bekommt keinen Prompt zum Kopieren.
+- **Freigaben warten im Thread.** Ein „mach weiter" im Hauptchat löst sie nicht. Wartet ein Thread auf Joscha, nennt die Antwort ihn beim Namen.
+- **Dauerhaftes gehört nicht in den Verlauf.** Der Hauptchat arbeitet nur mit den letzten Nachrichten, den Threads und dem Projekt-Memory, nicht mit dem ganzen Verlauf. Was bleiben soll, nach §9 ablegen.
+- **Lange Threads** committen und pushen Zwischenstände. Die Sandbox kann neu starten, Ungesichertes geht dann verloren.
+- **Braucht ein Schritt Joschas Rechner** (Claude in Chrome, lokale Werkzeuge) und kann der Cloud-Thread das nicht, läuft der Schritt als Thread auf Joschas Rechner (Remote Control, Desktop-App offen), nicht als Handgriff für Joscha.
+- Geplante Tasks eines Projekts laufen als Threads dieses Projekts (§10).
+
+**Ohne Koordinator** (Chat, klassisches Projekt, einzelne Sitzung) gilt weiter:
 - Ein Task, ein Chat. Kontext tragen Memory und Chat-Suche.
 - **Umsetzung: Agent vor Handover.** Ist etwas entschieden und nach §10 geeignet (klar spezifiziert, umkehrbar, prüfbares Ende), startet der entscheidende Chat die Umsetzung sofort selbst als Agent. Der Auftrag an den Agenten ist das Skelett aus `references/handover.md`. Der Chat prüft das Ergebnis gegen die Definition of Done und berichtet nach §11. Kleines und Mechanisches setzt der Chat weiter direkt um (§2). Hat die Sitzung kein Agent-Werkzeug, bleibt es beim Handover.
 - **Späterer Start: einmaliger geplanter Task.** Soll ein nach §10 geeigneter Lauf erst später starten, legt der Chat dafür selbst einen einmaligen geplanten Task an, statt Joscha einen Handover zu geben. Der Prompt des Tasks ist der vollständige Auftrag nach `references/handover.md`, ausgeschrieben und ohne Verweis auf diesen Chat. Für den Task gelten die Regeln unter „Geplante Tasks" in §10. Hat die Sitzung kein Werkzeug für geplante Tasks, bleibt es beim Handover.
@@ -97,22 +100,27 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 
 ## 8. Fehler
 
-Dokumentieren: **Was** · **Warum** (Root Cause) · **Vermeidung** — bei wiederkehrenden Fehlern Skill-Update vorschlagen.
+Darstellung (Was · Warum · Vermeidung) regeln die Präferenzen. Bei wiederkehrenden Fehlern ein Skill-Update vorschlagen.
 
 ## 9. Wissen ablegen
 
 | Wissen | Ort |
 |---|---|
-| Regeln, die bei jeder Nachricht gelten | Präferenzen |
-| Stabile Fakten, Identität, Projektstand | Memory |
+| Regeln, die bei jeder Nachricht gelten, projektübergreifend | Präferenzen |
+| Regeln nur für ein Projekt (Einstieg, Repos, was eine Freigabe braucht) | Projektanweisungen (höchstens 16.000 Zeichen) |
+| Entscheidungen, Stolpersteine, Korrekturen eines Projekts | Projekt-Memory („merk dir …") |
+| Specs, Statuslisten, Handover, Konzepte | Projektdateien (§11) |
+| Bau-Code, Werkzeuge | Repo, für Make `wemwi/make-library`; nie Projektdateien. Import-JSONs und Exporte nicht aufbewahren |
+| Fakten über Joscha, projektübergreifend | Konto-Memory |
 | Prozeduren, „Wie baue ich X", API-Docs | Skill (on demand) |
-| Projektweite Referenz | Project-Knowledge |
+
+Projekte ohne Koordinator: Projekt-Docs (Project Knowledge) statt Projektdateien und Projekt-Memory.
 
 Volatiles (Versionsnummern, Modellnamen, Feature-Listen von Tools) nicht in Always-on-Wissen — driftet.
 
 ## 10. Unbeaufsichtigt
 
-Gilt, wenn ein Auftrag ohne Joscha läuft: Signal „bin weg" / „läuft allein", geplanter Task, ein vom Chat gestarteter Agent (§7) oder ein Handover zur Umsetzung mit `## Bei Blocker` und maschinell prüfbarer DoD. Agent-Auftrag und Handover gelten wie „bin weg": keine Rückfragen, Lücken nach der Blocker-Regel behandeln.
+Gilt, wenn ein Auftrag ohne Joscha läuft: Signal „bin weg" / „läuft allein", geplanter Task, ein gestarteter Thread oder Agent (§7) oder ein Handover zur Umsetzung mit `## Bei Blocker` und maschinell prüfbarer DoD. Thread- und Agent-Auftrag und Handover gelten wie „bin weg": keine Rückfragen, Lücken nach der Blocker-Regel behandeln.
 
 **Eignung** — alle drei nötig:
 - klar spezifiziert (Handover nach `references/handover.md`),
@@ -135,13 +143,16 @@ Nicht geeignet: Live-Schreiben mit Geld- oder Datenwirkung (Make-Szenarien, Airt
 - Parallel nur unabhängige Stränge (§6). Hängt ein Strang am Ergebnis eines anderen, stößt der liefernde Strang den Folgeschritt am Ende selbst an (Abruf-Task); der wartende fragt nicht per Erinnerung nach.
 - „Zugestellt" ist kein Erfolg. Ein Lauf ist erst mit Abschlussbericht beendet, auch bei Abbruch wegen des Limits.
 
-**Für Joscha:** Handgriffe, die nur er kann (`.skill` mounten, Branches löschen, Repo-Einstellungen, Freigaben nach Sicherheitsregeln), nicht einzeln erfragen, sondern in dieser Liste bündeln. Vorher prüfen, was per Claude in Chrome selbst geht, wenn Joschas Chrome verbunden ist: Projektanweisungen ändern ist erprobt. Einstellungen und „Anpassen“ (Präferenzen, Skills) sind für Claude in Chrome gesperrt.
+**Für Joscha:** Handgriffe, die nur er kann (`.skill` mounten, Branches löschen, Repo-Einstellungen, Freigaben nach Sicherheitsregeln), nicht einzeln erfragen, sondern in dieser Liste bündeln. Vorher prüfen, was selbst geht: Im Projekt mit Koordinator ändert Claude die Projektanweisungen selbst, in klassischen Projekten per Claude in Chrome, wenn Joschas Chrome verbunden ist (erprobt). Einstellungen und „Anpassen“ (Präferenzen, Skills) sind für Claude in Chrome gesperrt.
 
-**Abschlussbericht:** DoD Punkt für Punkt erfüllt / nicht erfüllt · Abweichungen und Blocker · Für Joscha · Links (PRs). Im Statusformat nach §11. Danach den umgesetzten Handover aus den Projekt-Docs löschen, sonst führt ihn ein späterer Chat erneut aus. Bleibt etwas offen, bleibt er stehen, gekürzt auf das Offene.
+**Abschlussbericht:** DoD Punkt für Punkt erfüllt / nicht erfüllt · Abweichungen und Blocker · Für Joscha · Links (PRs). Im Statusformat nach §11. Danach den umgesetzten Handover aus den Projektdateien löschen, sonst führt ihn ein späterer Chat erneut aus. Bleibt etwas offen, bleibt er stehen, gekürzt auf das Offene.
 
 **Geplante Tasks**
 - Das Werkzeug für geplante Tasks kann keine Konnektoren auswählen, neue Tasks erhalten alle. Auch der Bearbeiten-Dialog eines Tasks zeigt sie nur als Liste ohne Auswahl (gelesen 14.11.2026), daraus entsteht kein Handgriff für Joscha. Bei automatischer Freigabe begrenzt deshalb der Auftrag selbst, was der Task darf: was er liest, was er schreibt und was er nicht anfasst.
-- Ob ein Task am Projekt hängt, zeigt nur die Aufgabenliste des Projekts im Browser (Projektseite, „Geplant"): `list_triggers` nennt kein Projekt, auch nicht mit `include_completed`. Ein aus einem Projekt-Chat angelegter Task stand dort, ohne dass ihn jemand zuordnen musste (14.11.2026). Nachsehen, wenn Joschas Chrome verbunden ist; sonst im Bericht „nicht geprüft" schreiben und keinen Handgriff daraus machen. Braucht der Task Projekt-Docs und fehlt er in der Liste: unter „Für Joscha" (Task dem Projekt zuordnen). Bis dahin setzt der Prompt die Docs nicht voraus.
+- Im Projekt mit Koordinator läuft ein Task als Thread des Projekts und nutzt die Konnektoren des Kontos.
+- Die Projektzuordnung zeigt `list_triggers` (`chat_project_id` klassisch, `hearth_channel_id` mit Koordinator).
+- Beim Verschieben in ein Projekt mit Koordinator gingen automatische Freigabe und festes Modell verloren (07.12.2026); ohne Freigabe bleibt ein Lauf bei der ersten freigabepflichtigen Aktion stehen. Danach prüfen, Fehlendes unter „Für Joscha".
+- Braucht ein Task Projektdateien, nennt sein Prompt sie mit Pfad (§11). Gehört der Task nicht zum Projekt: unter „Für Joscha" (Task dem Projekt zuordnen); bis dahin setzt der Prompt die Dateien nicht voraus.
 
 **Tokens:** §6; unabhängige Stränge parallel in eigenen Worktrees.
 
@@ -152,6 +163,15 @@ Gilt für jede Statusübersicht („was ist offen?“, „Stand?“) und für je
 - **Ein Punkt, eine Zeile**, mit Kennung und Namen (`B7 Webhook-Wartung`). Nie zu Gruppen zusammenfassen („B1 bis B6 zurückgestellt“).
 - **Legende:** ✅ erledigt · 🔶 teilweise · ⏳ wartet auf einen Lauf oder Joschas Go · ⏸ zurückgestellt · ➖ entfällt · ❓ Joschas Entscheidung. Die Legende steht unter der Liste.
 - **❓ zuerst**, je mit Vorschlag. Danach nach Herkunft gegliedert (Audit-Abschnitt, Spec, Bau-Runde).
-- **Statusdatei je Thema** im Projekt (`claude/status-<thema>.md`): die vollständige Liste, zurückgestellte Punkte nach Szenario oder Komponente geordnet, damit ein Import die offenen Punkte seines Szenarios mitnimmt. Jeder Abschlussbericht und jeder Handover schreibt sie fort. Unmittelbar vorher neu lesen: `project_info` nennt je Doc nur das Anlagedatum, eine fremde Änderung zeigt nur der Inhalt.
+- **Statusdatei je Thema** in den Projektdateien (`status-<thema>.md`, Aufbau unten): die vollständige Liste, zurückgestellte Punkte nach Szenario oder Komponente geordnet, damit ein Import die offenen Punkte seines Szenarios mitnimmt. Jeder Abschlussbericht und jeder Thread- oder Handover-Auftrag schreibt sie fort. Unmittelbar vorher neu lesen: Parallele Threads schreiben dieselbe Datei, eine fremde Änderung zeigt nur der Inhalt.
 - **Im Abschlussbericht** nur, was sich geändert hat, dazu alle ❓ und ⏳ und der Verweis auf die Statusdatei. Die ganze Liste, wenn Joscha nach dem Stand fragt.
 - **Jeder offene Punkt an seiner Quelle geprüft**, bevor er als ⏳ oder ❓ erscheint: Stand-Abschnitt der Spec, Live-Szenario, Laufliste. Nie aus einer älteren Liste oder einem „Offen“-Block übernehmen, der einen späteren Stand nicht kennt. Nicht prüfbar → so kennzeichnen.
+
+### Projektdateien
+
+- **Ort:** Ordner `claude/` in den Projektdateien (Tab „Kontext", in Threads unter `/mnt/project-files`). Umgezogene Projekte behalten `knowledge/claude/`, weil Specs, Statusdateien und Task-Prompts darauf verweisen. Klassische Projekte: dieselben Namen für die Projekt-Docs.
+- **Namen:** `spec-<thema>.md` · `status-<thema>.md` · `handover-<thema>.md` · `konzept-<thema>.md` · `audit-<thema>.md` · `referenz-<thema>.md`. Thema klein und mit Bindestrichen. Bestehende Abweichler nicht umbenennen.
+- **Kopf:** Titelzeile `# <Typ> · <Thema>`, darunter eine Zeile `Stand <Datum> · Freigabe bzw. Status · Grundlage`.
+- **Kein Bau-Code**, keine Bau-Ordner, keine Import-JSONs (§9).
+- **Lebenszyklus:** Handover nach Umsetzung löschen (§10). Specs bleiben als Referenz.
+- **Größe:** Statusdatei höchstens 40 KB, sonst kostet jedes Lesen einen Thread unnötig Kontext. Darüber Erledigtes in `status-<thema>-erledigt-<datum>.md` auslagern; dieses Archiv wird nicht mehr fortgeschrieben.
