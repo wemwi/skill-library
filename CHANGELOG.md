@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.66.0](https://github.com/wemwi/skill-library/compare/v6.65.0...v6.66.0) (2026-12-07)
+
+
+### Features
+
+* **global-workflow:** nur noch Projekte mit Koordinator (3.1.0) ([#408](https://github.com/wemwi/skill-library/issues/408)) ([87905f5](https://github.com/wemwi/skill-library/commit/87905f5751dc26183245630f62d19071eabb107a))
+
 ## [6.65.0](https://github.com/wemwi/skill-library/compare/v6.64.0...v6.65.0) (2026-12-07)
 
 
