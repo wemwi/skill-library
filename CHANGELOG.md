@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.67.0](https://github.com/wemwi/skill-library/compare/v6.66.3...v6.67.0) (2026-12-07)
+
+
+### Features
+
+* **global-workflow:** Skill-Änderungen als Karte ausliefern (3.2.0) ([#416](https://github.com/wemwi/skill-library/issues/416)) ([4a893fa](https://github.com/wemwi/skill-library/commit/4a893fa1ab24ba30b946a3ddb82aa304611e3f26))
+
 ## [6.66.3](https://github.com/wemwi/skill-library/compare/v6.66.2...v6.66.3) (2026-12-07)
 
 
