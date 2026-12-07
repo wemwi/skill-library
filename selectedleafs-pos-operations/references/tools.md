@@ -86,7 +86,7 @@ Welche Module in einem Lauf liefen und was ein Fehler sagt, zeigt nur die Laufan
 
 - **Projekt-Docs lesen:** `project_read` gibt ein Doc als Text in den Chat, nicht als Datei. Prüfwerkzeuge aus dem Projekt und die Statusdatei schreibt der Chat deshalb neu auf die Platte. Unterläufe haben das Projekt-Werkzeug nicht.
 - **Projekt-Docs schreiben:** `project_write` nimmt mit `local_path` eine Datei aus dem Arbeitsordner, ohne dass ihr Inhalt durch den Chat geht. Es verlangt, dass der Chat das Doc in dieser Unterhaltung gelesen oder selbst geschrieben hat; nach einem gekürzten Verlauf zählt die frühere Lesung nicht mehr, dann neu lesen (15.11.2026). `project_write` gibt als `version` die SHA-256 des Inhalts zurück, das Lesen eines Docs gibt keine. Zwei unabhängige Abschriften eines Docs lassen sich damit gegeneinander prüfen.
-- **Alte Szenarionamen suchen:** Die Suche braucht neben der Liste der alten Namen die Regel „heutiger Name mit Zusatz in Klammern“; so fand sie `[Sync] JTL to Airtable (Delivery Note)` (Projekt „selectedleafs.com · Technik“, `claude/audit-bezeichnungen/search.js`).
+- **Alte Szenarionamen suchen:** Die Suche braucht neben der Liste der alten Namen die Regel „heutiger Name mit Zusatz in Klammern“; so fand sie `[Sync] JTL to Airtable (Delivery Note)` (Repo `wemwi/make-library`, `lib/selectedleafs/audit/search.js`).
 - **Geplante Tasks:** `list_triggers` liefert den Aufgabentext unter `derived_state.prompt`, `update_trigger` ersetzt ihn als Ganzes. Geprüft wird über Abschriften durch Unterläufe vor und nach der Änderung und `diff`.
 
 ## Namen & Werte, an denen Make zeichengenau hängt
