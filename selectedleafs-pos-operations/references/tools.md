@@ -82,10 +82,9 @@ Welche Module in einem Lauf liefen und was ein Fehler sagt, zeigt nur die Laufan
 - **Gilt für jeden, der liest:** Chat, Unterlauf, geplanter Task. Der Auftrag an einen Unterlauf oder Task nennt diese Regel ausdrücklich.
 - **Kommt doch ein Token in den Chat:** nicht wiederholen, nirgends ablegen, Joscha sofort nennen, welche Verbindung betroffen ist. Der Token wird neu ausgestellt (`global-credentials`). Am 14.11.2026 trugen den Token des Bots „Operations“ zwei Stellen, beide brauchen dann den neuen: die Make-Verbindung „Telegram Bot · Operations“ (seit 30.11.2026 gelöscht) und der Worker `telegram-operations-mcp` (Konnektor „Telegram“, Secret `TELEGRAM_BOT_TOKEN`).
 
-## Projekt-Docs und geplante Tasks
+## Projektdateien und geplante Tasks
 
-- **Projekt-Docs lesen:** `project_read` gibt ein Doc als Text in den Chat, nicht als Datei. Prüfwerkzeuge aus dem Projekt und die Statusdatei schreibt der Chat deshalb neu auf die Platte. Unterläufe haben das Projekt-Werkzeug nicht.
-- **Projekt-Docs schreiben:** `project_write` nimmt mit `local_path` eine Datei aus dem Arbeitsordner, ohne dass ihr Inhalt durch den Chat geht. Es verlangt, dass der Chat das Doc in dieser Unterhaltung gelesen oder selbst geschrieben hat; nach einem gekürzten Verlauf zählt die frühere Lesung nicht mehr, dann neu lesen (15.11.2026). `project_write` gibt als `version` die SHA-256 des Inhalts zurück, das Lesen eines Docs gibt keine. Zwei unabhängige Abschriften eines Docs lassen sich damit gegeneinander prüfen.
+- **Projektdateien:** Specs und Statusdateien liegen im Projekt „selectedleafs.com · Technik" unter Kontext → `knowledge/claude/`, im Thread unter `/mnt/project-files`. Aufbau und Regeln: `global-workflow` §11. Prüfwerkzeuge liegen im Repo `wemwi/make-library`, nicht in den Projektdateien.
 - **Alte Szenarionamen suchen:** Die Suche braucht neben der Liste der alten Namen die Regel „heutiger Name mit Zusatz in Klammern“; so fand sie `[Sync] JTL to Airtable (Delivery Note)` (Repo `wemwi/make-library`, `lib/selectedleafs/audit/search.js`).
 - **Geplante Tasks:** `list_triggers` liefert den Aufgabentext unter `derived_state.prompt`, `update_trigger` ersetzt ihn als Ganzes. Geprüft wird über Abschriften durch Unterläufe vor und nach der Änderung und `diff`.
 
