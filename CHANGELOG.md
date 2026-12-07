@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.64.0](https://github.com/wemwi/skill-library/compare/v6.63.0...v6.64.0) (2026-12-07)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Lexware nur über den Pförtner ([#401](https://github.com/wemwi/skill-library/issues/401)) ([6fc700d](https://github.com/wemwi/skill-library/commit/6fc700deb66d85a1feb47c60d40679aa1d8e4ca8))
+
 ## [6.63.0](https://github.com/wemwi/skill-library/compare/v6.62.0...v6.63.0) (2026-12-03)
 
 
