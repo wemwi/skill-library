@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.66.1](https://github.com/wemwi/skill-library/compare/v6.66.0...v6.66.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Projektdateien statt Projekt-Docs (1.62.3) ([#411](https://github.com/wemwi/skill-library/issues/411)) ([e8a8313](https://github.com/wemwi/skill-library/commit/e8a8313d34ae40be525f65cd491b0ffb19746b6e))
+
 ## [6.66.0](https://github.com/wemwi/skill-library/compare/v6.65.0...v6.66.0) (2026-12-07)
 
 
