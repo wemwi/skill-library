@@ -21,7 +21,7 @@ mit **`Session terminated`**.
 Stateless löst das, weil über Requests hinweg keine Session gehalten werden muss.
 
 Wenn `Session terminated` trotz `sessionIdGenerator: undefined` auftritt, ist die
-zweite Ursache eine klebende MCP-Session im langen Debug-Thread → im frischen Chat
+zweite Ursache eine klebende MCP-Session im langen Debug-Thread → in einem neuen Thread
 testen. Siehe `diagnostics.md`.
 
 ## Kontext
