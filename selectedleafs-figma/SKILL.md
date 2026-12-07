@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # selectedleafs-figma
@@ -72,7 +72,7 @@ Drei Ebenen:
 - SemVer je Datei: **MAJOR** = Umbenennen, Entfernen, Struktur (Konsumenten ziehen nach) · **MINOR** = additiv · **PATCH** = Korrektur.
 - **Eine Version pro Datei und Tag**, auch bei mehreren Arbeitsschritten. Summary höchstens drei Zeilen der Changelog-Tabelle, das sind rund 55 Zeichen; nur was sich für Nutzer der Datei ändert; neueste Version oben.
 - Nach jedem Eintrag messen: kein `Changelog Entry` höher als 176 px (drei Zeilen). Ist er höher, den Text kürzen.
-- Veröffentlichen und Update annehmen macht Joscha von Hand.
+- Veröffentlichen und Update annehmen macht Joscha von Hand. Als Aufgabe nur nennen, wenn eine andere Datei die geänderten Bausteine bindet (Core, Product). Änderungen in Print, Shop und Sales App wirken in der eigenen Datei sofort; dort nie zum Veröffentlichen auffordern.
 
 ## Checkliste vor dem Bauen
 
