@@ -7,7 +7,7 @@ description: >-
   wenn ein Make-Szenario entworfen, gebaut, geprüft oder auditiert wird. Ergänzt
   make-scenario-building (das WIE) um das WELCHE.
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # global-make-conventions
@@ -86,6 +86,7 @@ Referenz.
 - **SHOULD** Ordnerstruktur in Make spiegelt Projekt/Teilsystem, nicht Chronologie.
 - **SHOULD** Das führende Verb eines Szenario-Namens darf als `[Rolle]`-Präfix in eckige Klammern gezogen werden, um Szenarien im UI nach Rolle zu gruppieren — aber nur aus einer geschlossenen, **einachsigen** (Rolle, nicht Trigger/Kadenz), projektweit einmal definierten Menge; das Präfix *ersetzt* das Verb, es tritt nicht neben eins (`[Sync] Inventory to Shopify`, nicht `[Scheduled] Sync …`). Ein Präfix wird erst eingeführt, wenn ein Szenario dieser Rolle live existiert; das konkrete Set gehört in den `<projekt>-operations-*`-Skill. Check: kein Präfix-Set mit mehr als einer Achse (ein Trigger-/Kadenz-Präfix wie `[Scheduled]` neben Rollen-Präfixen ist ein Befund), jedes verwendete Präfix ist im Projekt-Skill definiert und hat ≥1 lebendes Mitglied.
 - **SHOULD** Die Szenario-Beschreibung (`description`) trägt den Trigger-Kontrakt in einer Zeile — wer/was triggert, welche Inputs, was zurückgegeben wird —, nicht die Wiederholung des Namens. Check: bei `Call a scenario`-Zielen (on-demand) ist die Beschreibung nicht leer, dort ist der Kontrakt die einzige Inline-Doku.
+- **MUST** Die Bezeichnungsprüfung `lib/labels.js` im Repo `wemwi/make-library` ist die verbindliche Maschinenform der Regeln dieses Abschnitts; jeder Bau eines Import-JSON lässt sie laufen. Eine Regeländerung zieht beide Stellen im selben Zug nach: diesen Skill (samt `references/naming.md`) und `lib/labels.js` mit Test. Check: Regel und Prüfung widersprechen sich nicht; was die Prüfung meldet, steht als Regel hier.
 
 ### B2 — Szenario-Settings (`references/settings.md`)
 - **MUST** Webhook-getriggerte Szenarien laufen mit Scheduling-Typ `immediately`, nie `indefinitely`. Ein Blueprint-Import kann das still zurücksetzen — die Nachkontrolle steht in B10. Check: jedes Szenario mit `hookId` zeigt `scheduling.type = immediately`.
