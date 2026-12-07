@@ -18,7 +18,7 @@ vor der Hash-Zeile committen → in den Live-Logs prüfen, ob der erwartete Schl
 
 (a) Transport läuft stateful ohne State-Backing → auf stateless umstellen
 (`sessionIdGenerator: undefined`).
-(b) Klebende MCP-Session in einem langen Debug-Thread → **im frischen Chat testen**,
+(b) Klebende MCP-Session in einem langen Debug-Thread → **in einem neuen Thread testen**,
 das ist der verlässliche Funktionstest.
 
 → `transport.md`
@@ -83,7 +83,7 @@ Das ist der web-only-Ersatz für `wrangler tail`.
 
 ## Grundregel
 
-Funktionstest immer im **frischen Chat**, nie im Debug-Thread.
+Funktionstest immer in einem **neuen Thread**, nie im Debug-Thread.
 
 ---
 

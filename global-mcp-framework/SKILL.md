@@ -7,7 +7,7 @@ description: >-
   Trigger: neuer Connector, /authorize, OAUTH_KV, wrangler.jsonc, "Session terminated",
   "Authorization failed", Error 1101.
 metadata:
-  version: "1.11.0"
+  version: "1.11.1"
 ---
 
 # global-mcp-framework
@@ -62,7 +62,7 @@ Vorlagen zum Kopieren liegen in `assets/`: `provider-wiring.ts`, `server.ts`,
 ## Workflow: Neuen Custom-MCP-Server anlegen
 
 Reihenfolge einhalten — Name verifizieren vor Anlegen, Secret vor Connector, Build
-verifizieren vor Push, Connector-Test immer im frischen Chat. Primärquelle für den
+verifizieren vor Push, Connector-Test immer in einem neuen Thread. Primärquelle für den
 Code ist immer das `server-template/` der Foundation; die Dateien in `assets/` sind
 nur kommentierte Spiegel davon. Bei Abweichung gilt das `server-template/`.
 
@@ -93,13 +93,13 @@ nur kommentierte Spiegel davon. Bei Abweichung gilt das `server-template/`.
    `https://<service>-mcp.<account>.workers.dev/mcp` zeigen lassen,
    Transport streamable-http, **kein Token-Feld** (OAuth). Vor dem Connect den
    Discovery-Check fahren (`references/diagnostics.md`).
-6. **Test im frischen Chat** — Funktionstest NIE im Debug-Thread, immer in einem
-   neuen Chat (klebende MCP-Sessions verfälschen sonst das Ergebnis). Erst wenn ein
+6. **Test in einem neuen Thread** — Funktionstest NIE im Debug-Thread, immer in einem
+   neuen Thread (klebende MCP-Sessions verfälschen sonst das Ergebnis). Erst wenn ein
    echter Tool-Call durchläuft, gilt der Server als verifiziert.
 
 ## Goldene Regeln (zeitlos)
 
-- **Funktionstest immer im frischen Chat.** Das ist der einzige verlässliche
+- **Funktionstest immer in einem neuen Thread.** Das ist der einzige verlässliche
   Funktionstest — ein langer Debug-Thread kann eine alte MCP-Session festhalten.
 - **Discovery-Check vor dem Connect.** Die beiden `.well-known`-Endpunkte im Browser
   öffnen; sauberes JSON heißt: Wiring ist live und öffentlich erreichbar.
