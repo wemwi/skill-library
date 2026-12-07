@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.66.2](https://github.com/wemwi/skill-library/compare/v6.66.1...v6.66.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **global-mcp-framework:** Funktionstest in einem neuen Thread statt frischem Chat (1.11.1) ([#410](https://github.com/wemwi/skill-library/issues/410)) ([0a3ff64](https://github.com/wemwi/skill-library/commit/0a3ff64d1fc079a1b2b3afe68fbcb97d34667622))
+
 ## [6.66.1](https://github.com/wemwi/skill-library/compare/v6.66.0...v6.66.1) (2026-12-07)
 
 
