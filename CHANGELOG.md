@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.66.3](https://github.com/wemwi/skill-library/compare/v6.66.2...v6.66.3) (2026-12-07)
+
+
+### Bug Fixes
+
+* **selectedleafs-figma:** Veröffentlichen nur nennen, wenn eine andere Datei bindet ([#414](https://github.com/wemwi/skill-library/issues/414)) ([d13c8cb](https://github.com/wemwi/skill-library/commit/d13c8cb9372a1ea3a97e67433554d90303f08139))
+
 ## [6.66.2](https://github.com/wemwi/skill-library/compare/v6.66.1...v6.66.2) (2026-12-07)
 
 
