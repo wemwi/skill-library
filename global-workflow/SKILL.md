@@ -2,7 +2,7 @@
 name: "global-workflow"
 description: Arbeitsprotokoll fuer Joschas Projekte mit Koordinator - wann erst planen, wann direkt umsetzen, schlank bauen, Repo- und Skill-Aenderungen, Threads und Thread-Auftraege, unbeaufsichtigte Laeufe, Projektdateien und Status. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, neuen Threads, Handover, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Workflow — Arbeitsprotokoll
@@ -78,11 +78,11 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 ## 7. Threads
 
 Der Koordinator verteilt die Arbeit auf Threads (je eine Sitzung mit eigenem Kontext und Branch).
-- **Jede Umsetzung ist ein Thread.** Entschiedenes, Folgeaufgaben und neue Themen gehen in einen neuen oder den passenden laufenden Thread. Der Auftrag ist das Skelett aus `references/handover.md`, so kurz wie möglich. Kleines und Mechanisches setzt der laufende Thread direkt um (§2). Joscha bekommt keinen Prompt zum Kopieren.
+- **Jede Umsetzung ist ein Thread.** Entschiedenes, Folgeaufgaben und neue Themen gehen in einen neuen oder den passenden laufenden Thread. Ein länger ruhender Thread zählt nicht als laufend: Er liest bei jeder neuen Nachricht seinen ganzen Verlauf neu, ein neuer Thread ist billiger. Der Auftrag ist das Skelett aus `references/handover.md`, so kurz wie möglich. Kleines und Mechanisches setzt der laufende Thread direkt um (§2). Joscha bekommt keinen Prompt zum Kopieren.
 - **Freigaben warten im Thread.** Ein „mach weiter" im Hauptchat löst sie nicht. Wartet ein Thread auf Joscha, nennt die Antwort ihn beim Namen.
-- **Dauerhaftes gehört nicht in den Verlauf.** Der Hauptchat arbeitet nur mit den letzten Nachrichten, den Threads und dem Projekt-Memory, nicht mit dem ganzen Verlauf. Was bleiben soll, nach §9 ablegen.
+- **Dauerhaftes gehört nicht in den Verlauf.** Der Hauptchat arbeitet nur mit den letzten Nachrichten, den Threads und dem Projekt-Memory, nicht mit dem ganzen Verlauf. Was bleiben soll, nach §9 ablegen. Geänderte Projektanweisungen erreichen nur neue Threads; ein laufender Thread bekommt die Änderung als Nachricht.
 - **Lange Threads** committen und pushen Zwischenstände. Die Sandbox kann neu starten, Ungesichertes geht dann verloren.
-- **Braucht ein Schritt Joschas Rechner** (Claude in Chrome, lokale Werkzeuge) und kann der Cloud-Thread das nicht, läuft der Schritt als Thread auf Joschas Rechner (Remote Control, Desktop-App offen), nicht als Handgriff für Joscha.
+- **Braucht ein Schritt Joschas Rechner** (Claude in Chrome, lokale Werkzeuge) und kann der Cloud-Thread das nicht, läuft der Schritt als Thread auf Joschas Rechner (Remote Control, Desktop-App offen), nicht als Handgriff für Joscha. Ein solcher Thread startet ohne Projekt-Memory, nur mit den Projektanweisungen; sein Auftrag nennt die nötigen Entscheidungen deshalb selbst.
 - **Späterer Start: einmaliger geplanter Task** im Projekt. Sein Prompt ist der vollständige Auftrag nach `references/handover.md`, ohne Verweis auf den Verlauf. Regeln für Tasks in §10.
 
 ## 8. Fehler
