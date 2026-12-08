@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # selectedleafs-figma
@@ -85,6 +85,19 @@ Drei Ebenen:
 7. Entwürfe mit echten Namen aus Airtable (Stores, Vertriebler), ohne nachzufragen.
 8. Zum Schluss Audit R1–R5 (Core zusätzlich R6) und ein Changelog-Eintrag.
 9. Rückmeldung an Joscha mit Namen (Datei, Seite, Rahmen, Baustein, Variable), nie mit Node-, Variablen- oder Datei-IDs als Referenz.
+
+## Entwürfe in `_SANDBOX`
+
+Ablauf: Entwurf in `_SANDBOX` → Freigabe durch Joscha → Bau → Aufräumen. Nichts räumt von selbst auf; das Aufräumen ist ein eigener Schritt, sobald die Bauten eines Themas fertig sind.
+
+- **Ordnung:** je Thema ein Rahmen `Vorschlag · <Thema>`. Alle obersten Rahmen stehen in einer Reihe bei y 0, mit 200 px Abstand, lose Einzel-Screens mit 80 px. Rahmen mit Auto-Layout wachsen nach rechts, ohne dass die Nachbarn nachrücken. Nach jedem Bau, der einen Rahmen breiter macht oder neu anlegt, deshalb alle obersten Rahmen auf Überlappung prüfen und die rechten Nachbarn nachrücken. Neue Rahmen 200 px rechts vom äußersten.
+- **Aufräumen**, in dieser Reihenfolge:
+  1. Liste an Joscha: je Rahmen übernehmen, löschen oder stehen lassen, dazu geplante Umbenennungen. Nichts ungefragt löschen oder umbenennen.
+  2. Freigegebene Vorschläge in die echten Screens und Bausteine übernehmen; neue Bausteine nach dem Promotion-Pfad (`references/standards.md` §5.3).
+  3. Seitennamen gegen das Schema unter „Namen“ prüfen, die ToC im `INDEX` mitpflegen.
+  4. Übernommenes und Abgelehntes aus `_SANDBOX` löschen. Was noch nicht freigegeben oder gebaut ist, bleibt stehen.
+
+  Schritte 2–4 sind Bauen: Es gilt die Checkliste oben, mit Audit und Changelog.
 
 ## Referenzen
 
