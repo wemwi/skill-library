@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.68.0](https://github.com/wemwi/skill-library/compare/v6.67.0...v6.68.0) (2026-12-08)
+
+
+### Features
+
+* **global-workflow:** Regeln zu ruhenden und lokalen Threads ergänzen (3.3.0) ([#418](https://github.com/wemwi/skill-library/issues/418)) ([c5a0ab3](https://github.com/wemwi/skill-library/commit/c5a0ab3e01b741f574bca2796b848ce59ca69abe))
+
 ## [6.67.0](https://github.com/wemwi/skill-library/compare/v6.66.3...v6.67.0) (2026-12-07)
 
 
