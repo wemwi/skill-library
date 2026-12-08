@@ -43,9 +43,9 @@ Die eine Quelle der Figma-Regeln für selectedleafs. Gilt in allen Projekten. We
 Drei Ebenen:
 - **Palette** — Rohwerte, ein Modus, verborgen, ohne Farb-Scopes. Veröffentlicht sind nur `font-family/*` (für die Text Styles).
 - **Rollen** (`Color Scheme`) — Fläche, Inhalt, Akzent, Zustände, `color/global/*`, Overlay, Deckkraft. Werte nur als Alias auf die Palette.
-- **Kontext** — `Layout`, `Variety`, `Price Tier`, `Employee`.
+- **Kontext** — `Layout`, `Variety`, `Price Tier`, `Employee`, `Motion` (Dauern `transition/*` in Sekunden, eine Skala für Shop und Apps, Code `var(--transition--*)`).
 
-**Ebenen binden nur Rollen oder Kontext — nie die Palette, nie feste Werte.** Typografie nur über Text Styles. Festgelegte Ausnahmen stehen in `references/audit.md`.
+**Ebenen binden nur Rollen oder Kontext — nie die Palette, nie feste Werte.** Typografie nur über Text Styles. Bewegung über die Animationsstile aus Core (Dauer an `transition/*` gebunden); was ein Stil nicht kann, bleibt Keyframe mit Zeiten aus `transition/*`. Festgelegte Ausnahmen stehen in `references/audit.md`.
 
 - Neue Rolle nur, wenn das Theme sie hat oder als geplante Theme-Rolle aufnimmt **und** mindestens eine Datei sie braucht. Keine Tokens je Baustein. Ein neuer Rohwert kommt in die Palette, gebunden wird die Rolle.
 - Pflichtangaben je Variable: Scopes (nie `ALL_SCOPES`, außer boolesche Variablen), Beschreibung, Code-Name, wo das Theme eine CSS-Variable hat.
