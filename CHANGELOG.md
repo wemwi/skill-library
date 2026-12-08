@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.70.1](https://github.com/wemwi/skill-library/compare/v6.70.0...v6.70.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **global-git-conventions:** vitest --changed gegen HEAD^1 mit Checkout-Tiefe 2 (2.2.1) ([#424](https://github.com/wemwi/skill-library/issues/424)) ([79773f3](https://github.com/wemwi/skill-library/commit/79773f3e591e72286a009749950794a58ddf4263))
+
 ## [6.70.0](https://github.com/wemwi/skill-library/compare/v6.69.0...v6.70.0) (2026-12-08)
 
 
