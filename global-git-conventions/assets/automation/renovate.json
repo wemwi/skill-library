@@ -5,6 +5,7 @@
   "labels": ["dependencies"],
   "timezone": "Europe/Berlin",
   "schedule": ["before 6am on monday"],
+  "draftPR": true,
   "packageRules": [
     {
       "description": "Minor, Patch, Pin und Digest: ein gebündelter PR je Repo und Woche",

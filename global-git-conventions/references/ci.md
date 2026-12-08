@@ -56,8 +56,27 @@ Automerge-Workflow, der nach jedem anderen Workflow und zusätzlich stündlich s
 7. **Ereignis statt Polling.** Kein Cron für etwas, das ein Event auslösen kann.
 8. **Renovate bündeln:** montags vor 6 Uhr (`schedule`, `Europe/Berlin`) ein gebündelter
    Minor/Patch-PR je Repo; Major (und 0.x-Minor) erst nach Häkchen im Dependency
-   Dashboard. So startet nicht jeder Einzel-Bump eine Suite. Vorlage:
+   Dashboard. So startet nicht jeder Einzel-Bump eine Suite. Renovate öffnet seine PRs
+   als **Entwurf** (`draftPR`): jeder Rebase kostet nur die schnelle Prüfung (Regel 4),
+   den vollen Lauf startet Joscha mit „Ready for review“. Vorlage:
    `assets/automation/renovate.json`, Details `automation.md`.
+9. **Release-PR ohne Prüf-Job.** Der Release-PR (`release-please--…`) ändert nur
+   CHANGELOG, Manifest und Version, release-please mergt ihn selbst. Jeder Prüf-Job trägt
+   `if: ${{ !startsWith(github.head_ref, 'release-please--') }}`; übersprungene Jobs
+   kosten nichts. Der Filter steht am Job, weil `on: pull_request` Kopf-Zweige nicht
+   filtern kann.
+10. **Tests nur für das Geänderte.** Die Tests im CI fahren nur, was von den geänderten
+    Dateien abhängt, abgeleitet aus dem Import-Graphen statt aus einer gepflegten Liste:
+    `vitest run --changed origin/<Basis>` (Basis-Commit vorher holen, Vorlage). Was der
+    Graph nicht sieht (Konfiguration, Lockfile, Migrationen, per Pfad gelesene Dateien),
+    steht in `forceRerunTriggers` der Vitest-Konfiguration und startet dann alle Tests.
+    Andere Test-Runner: gleichwertige Option, sonst Pfad-Auswahl im Job (Beispiel
+    `first-commerce-import-engine`, Job `aenderungen`). Die ganze Suite fährt der Thread
+    vor dem PR in seiner Sitzung (SKILL.md, Grundprinzip 8); dort kostet sie nichts.
+
+Messwert (Dez. 2026, `selectedleafs-app`, 30 Tage): 221 Prüfläufe à rund 9 Minuten Tests;
+78 davon auf dem Release-PR (je zwei pro Merge), 29 auf dem Renovate-PR. Regeln 8 bis 10
+sind die Antwort darauf.
 
 Kontrolle: Der monatliche Setup-Audit (`global-setup-audit`, Repo-Check) misst die Läufe je
 Repo und meldet Verstöße gegen diese Regeln.
