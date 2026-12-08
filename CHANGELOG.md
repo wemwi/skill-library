@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.71.1](https://github.com/wemwi/skill-library/compare/v6.71.0...v6.71.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **selectedleafs-figma:** Kontext Motion aus gespeicherter Fassung nachziehen ([#428](https://github.com/wemwi/skill-library/issues/428)) ([ba3e160](https://github.com/wemwi/skill-library/commit/ba3e16000b2b33fe549480cc4049dcf674e01b8a))
+
 ## [6.71.0](https://github.com/wemwi/skill-library/compare/v6.70.1...v6.71.0) (2026-12-08)
 
 
