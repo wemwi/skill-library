@@ -23,16 +23,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Tiefe 2: Merge-Commit des PRs und seine Eltern; HEAD^1 ist die Basis für --changed.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       # Schnell, auch im Entwurf: Abhängigkeiten, Typen, Build.
       - run: echo "Schnelle Prüfung hier einsetzen (Typen, Lint, Build)"
       # Tests nur für fertige PRs und nur für das Geänderte (Vitest; andere Runner: ci.md Regel 10).
-      - name: Basis holen
-        if: ${{ !github.event.pull_request.draft }}
-        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+      # Dieselbe git-Abfrage wie vitest vorab: scheitert sie, scheitert der Schritt
+      # (vitest selbst meldet dann still „keine Tests“, ci.md Regel 10).
       - name: Tests (nur betroffene)
         if: ${{ !github.event.pull_request.draft }}
-        run: npx vitest run --changed "origin/${{ github.base_ref }}" --passWithNoTests
+        run: |
+          git diff --name-only HEAD^1...HEAD
+          npx vitest run --changed HEAD^1 --passWithNoTests
 
   automerge:
     needs: [check]
