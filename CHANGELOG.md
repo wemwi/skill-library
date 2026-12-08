@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.70.0](https://github.com/wemwi/skill-library/compare/v6.69.0...v6.70.0) (2026-12-08)
+
+
+### Features
+
+* **global-git-conventions:** CI-Sparregeln für Release-PR, Renovate-Entwurf und geänderte Tests (2.2.0) ([#422](https://github.com/wemwi/skill-library/issues/422)) ([0278b96](https://github.com/wemwi/skill-library/commit/0278b96268627767793cb87e82187f85a128e8bd))
+
 ## [6.69.0](https://github.com/wemwi/skill-library/compare/v6.68.0...v6.69.0) (2026-12-08)
 
 
