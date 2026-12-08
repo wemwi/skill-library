@@ -1,8 +1,8 @@
 ---
 name: "global-workflow"
-description: Arbeitsprotokoll fuer Joschas Projekte mit Koordinator - wann erst planen, wann direkt umsetzen, schlank bauen, Repo- und Skill-Aenderungen, Threads und Thread-Auftraege, unbeaufsichtigte Laeufe, Projektdateien und Status. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, neuen Threads, Handover, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
+description: Arbeitsprotokoll fuer Joschas Projekte mit Koordinator - wann erst planen, wann direkt umsetzen, schlank bauen, Repo- und Skill-Aenderungen, Threads und Thread-Auftraege, unbeaufsichtigte Laeufe, Projektdateien und Status. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, neuen Threads, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
 ---
 
 # Workflow — Arbeitsprotokoll
@@ -78,12 +78,13 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 ## 7. Threads
 
 Der Koordinator verteilt die Arbeit auf Threads (je eine Sitzung mit eigenem Kontext und Branch).
-- **Jede Umsetzung ist ein Thread.** Entschiedenes, Folgeaufgaben und neue Themen gehen in einen neuen oder den passenden laufenden Thread. Ein länger ruhender Thread zählt nicht als laufend: Er liest bei jeder neuen Nachricht seinen ganzen Verlauf neu, ein neuer Thread ist billiger. Der Auftrag ist das Skelett aus `references/handover.md`, so kurz wie möglich. Kleines und Mechanisches setzt der laufende Thread direkt um (§2). Joscha bekommt keinen Prompt zum Kopieren.
+- **Jede Umsetzung ist ein Thread.** Entschiedenes, Folgeaufgaben und neue Themen gehen in einen neuen oder den passenden laufenden Thread. Ein länger ruhender Thread zählt nicht als laufend: Er liest bei jeder neuen Nachricht seinen ganzen Verlauf neu, ein neuer Thread ist billiger. Der Thread-Auftrag ist das Skelett aus `references/auftrag.md`, so kurz wie möglich. Kleines und Mechanisches setzt der laufende Thread direkt um (§2). Joscha bekommt keinen Prompt zum Kopieren.
+- **Thread-Namen:** `<Typ> <Thema> · <Aufgabe>` wie die Titelzeile des Thread-Auftrags, z. B. `🐞 Belegeingang · Lexware-Sync bricht ab`. Typen: 🔧 Umsetzung · 🐞 Fehler · 💡 Konzept · 🔍 Prüfung; ⚡ setzt die App bei geplanten Tasks selbst. Thema wie die Statusdatei (§11), bei Statuspunkten mit Kennung (`🔧 Zahlungsstatus · B7 Webhook-Wartung`). Fragen und Recherche beantwortet der Hauptchat ohne Thread; den Zustand zeigt die Übersicht, er gehört nicht in den Namen.
 - **Freigaben warten im Thread.** Ein „mach weiter" im Hauptchat löst sie nicht. Wartet ein Thread auf Joscha, nennt die Antwort ihn beim Namen.
 - **Dauerhaftes gehört nicht in den Verlauf.** Der Hauptchat arbeitet nur mit den letzten Nachrichten, den Threads und dem Projekt-Memory, nicht mit dem ganzen Verlauf. Was bleiben soll, nach §9 ablegen. Geänderte Projektanweisungen erreichen nur neue Threads; ein laufender Thread bekommt die Änderung als Nachricht.
 - **Lange Threads** committen und pushen Zwischenstände. Die Sandbox kann neu starten, Ungesichertes geht dann verloren.
 - **Braucht ein Schritt Joschas Rechner** (Claude in Chrome, lokale Werkzeuge) und kann der Cloud-Thread das nicht, läuft der Schritt als Thread auf Joschas Rechner (Remote Control, Desktop-App offen), nicht als Handgriff für Joscha. Ein solcher Thread startet ohne Projekt-Memory, nur mit den Projektanweisungen; sein Auftrag nennt die nötigen Entscheidungen deshalb selbst.
-- **Späterer Start: einmaliger geplanter Task** im Projekt. Sein Prompt ist der vollständige Auftrag nach `references/handover.md`, ohne Verweis auf den Verlauf. Regeln für Tasks in §10.
+- **Späterer Start: einmaliger geplanter Task** im Projekt. Sein Prompt ist der vollständige Thread-Auftrag nach `references/auftrag.md`, ohne Verweis auf den Verlauf. Regeln für Tasks in §10.
 
 ## 8. Fehler
 
@@ -96,7 +97,7 @@ Darstellung (Was · Warum · Vermeidung) regeln die Präferenzen. Bei wiederkehr
 | Regeln, die bei jeder Nachricht gelten, projektübergreifend | Präferenzen |
 | Regeln nur für ein Projekt (Einstieg, Repos, was eine Freigabe braucht) | Projektanweisungen (höchstens 16.000 Zeichen) |
 | Entscheidungen, Stolpersteine, Korrekturen eines Projekts | Projekt-Memory („merk dir …") |
-| Specs, Statuslisten, Handover, Konzepte | Projektdateien (§11) |
+| Specs, Statuslisten, Thread-Aufträge, Konzepte | Projektdateien (§11) |
 | Bau-Code, Werkzeuge | Repo, für Make `wemwi/make-library`; nie Projektdateien. Import-JSONs und Exporte nicht aufbewahren |
 | Fakten über Joscha, projektübergreifend | Konto-Memory |
 | Prozeduren, „Wie baue ich X", API-Docs | Skill (on demand) |
@@ -108,7 +109,7 @@ Volatiles (Versionsnummern, Modellnamen, Feature-Listen von Tools) nicht in Alwa
 Gilt, wenn ein Auftrag ohne Joscha läuft: Signal „bin weg" / „läuft allein", geplanter Task oder ein Thread-Auftrag mit `## Bei Blocker` und maschinell prüfbarer DoD. Solche Aufträge gelten wie „bin weg": keine Rückfragen, Lücken nach der Blocker-Regel behandeln.
 
 **Eignung** — alle drei nötig:
-- klar spezifiziert (Auftrag nach `references/handover.md`),
+- klar spezifiziert (Thread-Auftrag nach `references/auftrag.md`),
 - umkehrbar: PR + CI + Auto-Merge, nur lesend oder nur vorbereitend,
 - Definition of Done maschinell prüfbar.
 
@@ -130,7 +131,7 @@ Nicht geeignet: Live-Schreiben mit Geld- oder Datenwirkung (Make-Szenarien, Airt
 
 **Für Joscha:** Handgriffe, die nur er kann (Skill-Karte speichern oder `.skill` mounten, Branches löschen, Repo-Einstellungen, Freigaben nach Sicherheitsregeln), nicht einzeln erfragen, sondern in dieser Liste bündeln. Vorher prüfen, was selbst geht, z. B. Projektanweisungen ändern (macht Claude selbst). Einstellungen und „Anpassen“ (Präferenzen, Skills) sind für Claude in Chrome gesperrt.
 
-**Abschlussbericht:** DoD Punkt für Punkt erfüllt / nicht erfüllt · Abweichungen und Blocker · Für Joscha · Links (PRs). Im Statusformat nach §11. Danach den umgesetzten Handover aus den Projektdateien löschen, sonst führt ihn ein späterer Thread erneut aus. Bleibt etwas offen, bleibt er stehen, gekürzt auf das Offene.
+**Abschlussbericht:** DoD Punkt für Punkt erfüllt / nicht erfüllt · Abweichungen und Blocker · Für Joscha · Links (PRs). Im Statusformat nach §11. Danach den umgesetzten Thread-Auftrag aus den Projektdateien löschen, sonst führt ihn ein späterer Thread erneut aus. Bleibt etwas offen, bleibt er stehen, gekürzt auf das Offene.
 
 **Geplante Tasks**
 - Ein Task läuft als Thread seines Projekts und nutzt alle Konnektoren des Kontos; auswählen lassen sie sich nicht. Bei automatischer Freigabe begrenzt deshalb der Auftrag selbst, was der Task liest, schreibt und nicht anfasst.
@@ -154,8 +155,8 @@ Gilt für jede Statusübersicht („was ist offen?“, „Stand?“) und für je
 ### Projektdateien
 
 - **Ort:** Ordner `claude/` in den Projektdateien (Tab „Kontext", in Threads unter `/mnt/project-files`). Umgezogene Projekte behalten `knowledge/claude/`, weil Specs, Statusdateien und Task-Prompts darauf verweisen.
-- **Namen:** `spec-<thema>.md` · `status-<thema>.md` · `handover-<thema>.md` · `konzept-<thema>.md` · `audit-<thema>.md` · `referenz-<thema>.md`. Thema klein und mit Bindestrichen. Bestehende Abweichler nicht umbenennen.
+- **Namen:** `spec-<thema>.md` · `status-<thema>.md` · `auftrag-<thema>.md` · `konzept-<thema>.md` · `audit-<thema>.md` · `referenz-<thema>.md`. Thema klein und mit Bindestrichen. Bestehende Abweichler nicht umbenennen.
 - **Kopf:** Titelzeile `# <Typ> · <Thema>`, darunter eine Zeile `Stand <Datum> · Freigabe bzw. Status · Grundlage`.
 - **Kein Bau-Code**, keine Bau-Ordner, keine Import-JSONs (§9).
-- **Lebenszyklus:** Handover nach Umsetzung löschen (§10). Specs bleiben als Referenz.
+- **Lebenszyklus:** Thread-Aufträge nach Umsetzung löschen (§10). Specs bleiben als Referenz.
 - **Größe:** Statusdatei höchstens 40 KB, sonst kostet jedes Lesen einen Thread unnötig Kontext. Darüber Erledigtes in `status-<thema>-erledigt-<datum>.md` auslagern; dieses Archiv wird nicht mehr fortgeschrieben.
