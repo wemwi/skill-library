@@ -67,9 +67,14 @@ Automerge-Workflow, der nach jedem anderen Workflow und zusätzlich stündlich s
    filtern kann.
 10. **Tests nur für das Geänderte.** Die Tests im CI fahren nur, was von den geänderten
     Dateien abhängt, abgeleitet aus dem Import-Graphen statt aus einer gepflegten Liste:
-    `vitest run --changed origin/<Basis>` (Basis-Commit vorher holen, Vorlage). Was der
-    Graph nicht sieht (Konfiguration, Lockfile, Migrationen, per Pfad gelesene Dateien),
-    steht in `forceRerunTriggers` der Vitest-Konfiguration und startet dann alle Tests.
+    `vitest run --changed HEAD^1` (Vorlage). Was der
+    Graph nicht sieht (Konfiguration, Lockfile, Migrationen, per Pfad gelesene Dateien,
+    `.github/workflows/**`), steht in `forceRerunTriggers` der Vitest-Konfiguration und
+    startet dann alle Tests. **Basis:** Checkout mit `fetch-depth: 2`, verglichen wird gegen
+    `HEAD^1` (main im Merge-Commit des PRs). Vitest fragt `git diff <Basis>...HEAD` ab und
+    braucht die Merge-Basis; fehlt sie (flacher Checkout), schluckt Vitest den git-Fehler und
+    meldet grün ohne Tests (08.12.2026, `selectedleafs-app` #148). Deshalb läuft dieselbe
+    git-Abfrage vorher allein und lässt den Schritt bei einem Fehler scheitern (Vorlage).
     Andere Test-Runner: gleichwertige Option, sonst Pfad-Auswahl im Job (Beispiel
     `first-commerce-import-engine`, Job `aenderungen`). Die ganze Suite fährt der Thread
     vor dem PR in seiner Sitzung (SKILL.md, Grundprinzip 8); dort kostet sie nichts.
