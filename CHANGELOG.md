@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.71.0](https://github.com/wemwi/skill-library/compare/v6.70.1...v6.71.0) (2026-12-08)
+
+
+### Features
+
+* **selectedleafs-figma:** Ablauf Entwurf in _SANDBOX bis Aufräumen (1.2.0) ([#426](https://github.com/wemwi/skill-library/issues/426)) ([7928f09](https://github.com/wemwi/skill-library/commit/7928f09dd81b2e718e1b2070d2df40071bea55b9))
+
 ## [6.70.1](https://github.com/wemwi/skill-library/compare/v6.70.0...v6.70.1) (2026-12-08)
 
 
