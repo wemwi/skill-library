@@ -1,4 +1,4 @@
-# Handover — Thread-Auftrag
+# Thread-Auftrag
 
 Vorlage für den Auftrag an einen Thread, der diesen Verlauf nie gesehen hat. Zwei Ziele, gleiches Skelett:
 - **Thread** — der Normalfall (global-workflow §7); so kurz wie möglich, weil Projektanweisungen, Projekt-Memory und Projektdateien schon da sind
@@ -6,7 +6,7 @@ Vorlage für den Auftrag an einen Thread, der diesen Verlauf nie gesehen hat. Zw
 
 ## Leitgedanke
 
-Ein Handover ist das **Gegenteil einer Zusammenfassung.** Eine Zusammenfassung komprimiert, was passiert ist. Ein Handover projiziert nach vorn: er trägt nur den *entschiedenen Zustand*, nicht die Herleitung. Das Denken ist HIER passiert — der Thread darf settled questions nicht neu aufrollen.
+Ein Thread-Auftrag ist das **Gegenteil einer Zusammenfassung.** Eine Zusammenfassung komprimiert, was passiert ist. Ein Thread-Auftrag projiziert nach vorn: Er trägt nur den *entschiedenen Zustand*, nicht die Herleitung. Das Denken ist HIER passiert — der Thread darf settled questions nicht neu aufrollen.
 
 ## Prinzipien (in Reihenfolge der Wichtigkeit)
 
@@ -19,10 +19,11 @@ Ein Handover ist das **Gegenteil einer Zusammenfassung.** Eine Zusammenfassung k
 
 ## Skelett
 
-Die Felder WAS/WO/REGELN/OUTPUT sind die Prompt-Vollständigkeit aus global-workflow §1. **Entschieden** und **Bereits erledigt** sind die zwei handover-spezifischen Felder, die den eigentlichen Wert ausmachen.
+Die Felder WAS/WO/REGELN/OUTPUT sind die Prompt-Vollständigkeit aus global-workflow §1. **Entschieden** und **Bereits erledigt** sind die zwei auftragsspezifischen Felder, die den eigentlichen Wert ausmachen.
 
 ```
-# Handover → [Thread | unbeaufsichtigt]
+# [Typ] [Thema] · [Aufgabe]
+Ziel: [Thread | unbeaufsichtigt]
 
 ## Auftrag (WAS)
 [Ein Satz: was gebaut/geändert wird]
