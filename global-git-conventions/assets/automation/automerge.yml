@@ -1,6 +1,8 @@
 # Vorlage: Prüf-Workflow mit Auto-Merge als letztem Job (Regeln: references/ci.md).
 # → .github/workflows/<name>.yml. Den check-Job durch die echten Prüf-Jobs ersetzen
 #   und alle in `needs:` eintragen. Repo ohne Prüfung: check-Job + needs streichen.
+# Sparregeln im check-Job: kein Lauf für den Release-PR (Regel 9), Entwurf nur schnell
+# (Regel 4), Tests nur für das Geänderte (Regel 10).
 name: pruefung
 
 on:
@@ -17,11 +19,20 @@ concurrency:
 
 jobs:
   check:
+    if: ${{ !startsWith(github.head_ref, 'release-please--') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: echo "Prüfung hier einsetzen (Tests, Lint, Build)"
+      # Schnell, auch im Entwurf: Abhängigkeiten, Typen, Build.
+      - run: echo "Schnelle Prüfung hier einsetzen (Typen, Lint, Build)"
+      # Tests nur für fertige PRs und nur für das Geänderte (Vitest; andere Runner: ci.md Regel 10).
+      - name: Basis holen
+        if: ${{ !github.event.pull_request.draft }}
+        run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+      - name: Tests (nur betroffene)
+        if: ${{ !github.event.pull_request.draft }}
+        run: npx vitest run --changed "origin/${{ github.base_ref }}" --passWithNoTests
 
   automerge:
     needs: [check]
