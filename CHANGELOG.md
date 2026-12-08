@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.69.0](https://github.com/wemwi/skill-library/compare/v6.68.0...v6.69.0) (2026-12-08)
+
+
+### Features
+
+* **global-workflow:** Thread-Auftrag statt Handover, Thread-Namen mit Typ (3.4.0) ([#420](https://github.com/wemwi/skill-library/issues/420)) ([4152f7b](https://github.com/wemwi/skill-library/commit/4152f7be383464c7308ed60ae2a878310a7abef4))
+
 ## [6.68.0](https://github.com/wemwi/skill-library/compare/v6.67.0...v6.68.0) (2026-12-08)
 
 
