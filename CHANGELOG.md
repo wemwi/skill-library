@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.72.0](https://github.com/wemwi/skill-library/compare/v6.71.1...v6.72.0) (2026-12-10)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Zahldatum Gezahlt am an Umsätze (1.63.0) ([#430](https://github.com/wemwi/skill-library/issues/430)) ([0e7a373](https://github.com/wemwi/skill-library/commit/0e7a373fde9fa882365ade1c7004389f9b9c290d))
+
 ## [6.71.1](https://github.com/wemwi/skill-library/compare/v6.71.0...v6.71.1) (2026-12-08)
 
 
