@@ -50,6 +50,7 @@ Eine Zeile = ein **abgerechneter Store-Umsatz** (Rechnung an den Store). Trägt 
 | Nettoumsatz | rollup € (← Umsatzpos.) | `fld0GMbvW8P8t25Nq` |
 | Bezahlt | formula | `fldzRKStpN9Ol5waf` |
 | Gezahlt brutto | currency | `fldtFkDczxFZGRalc` |
+| Gezahlt am | date (seit 2026-12-09) | `fld3NoPP6AF97usQA` |
 | Bruttobetrag | currency | `fldRfprL0RWaSinb9` |
 | Offen | formula € | `fldR5minFlFXlIQD8` |
 | Menge (Stück) | rollup | `fldEEcde4x6hLzUtY` |
@@ -85,7 +86,7 @@ Make schreibt **9** Felder und liest **14** (seit 2026-11-06 mit `Lexware ID`). 
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
 
-**Make schreibt:** `Bruttobetrag` · `Gezahlt brutto` · `Fällig am` · `Hinweis` · `Konditionen` · `Lexware ID` (6633991 „Umsatz anlegen“; „Status updaten“ füllt sie, wenn leer; gelesen von 8413130 „Load store sales“ zusammen mit `ID`, `Status`, `Hinweis`, ebenso von 8511487 „Load store sales“, dazu `Datum`; beide vergleichen im Code die Optionsnamen Storniert und Ausgebucht und die Marke am Anfang einer Hinweiszeile) · `Status` · `Store` · `Vertriebler`  
+**Make schreibt:** `Bruttobetrag` · `Gezahlt brutto` · `Gezahlt am` (8474157, seit 10.12.2026; Altbestand am 10.12. einmalig von Hand nachgetragen) · `Fällig am` · `Hinweis` · `Konditionen` · `Lexware ID` (6633991 „Umsatz anlegen“; „Status updaten“ füllt sie, wenn leer; gelesen von 8413130 „Load store sales“ zusammen mit `ID`, `Status`, `Hinweis`, ebenso von 8511487 „Load store sales“, dazu `Datum`; beide vergleichen im Code die Optionsnamen Storniert und Ausgebucht und die Marke am Anfang einer Hinweiszeile) · `Status` · `Store` · `Vertriebler`  
 **Make liest:** `Belege` · `Datum` · `Deckungsbeitrag` · `Nettoumsatz` · `Provision` · `Umsatzpositionen` · `Zahlungsverlauf` · `Bezahlt` (8651392 „Find invoices“ mit `Datum`, `Store`, `ID`, `Status`, seit 19.11.2026) · `Realprovision`, `Bruttobetrag`, `Gezahlt brutto`, `Status` (6862968 „Map event“, Meldung `invoice.paid`, über die Feld-ID, seit 20.11.2026)
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
