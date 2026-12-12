@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # selectedleafs-figma
@@ -98,6 +98,16 @@ Ablauf: Entwurf in `_SANDBOX` → Freigabe durch Joscha → Bau → Aufräumen. 
   4. Übernommenes und Abgelehntes aus `_SANDBOX` löschen. Was noch nicht freigegeben oder gebaut ist, bleibt stehen.
 
   Schritte 2–4 sind Bauen: Es gilt die Checkliste oben, mit Audit und Changelog.
+
+## Figma-Agent
+
+Große, generative Entwürfe (ganzer Screen, mehrere Varianten) baut der Agent in Figma; kleine, präzise Änderungen (eine Bindung, ein Stil, ein Name) macht Claude direkt per `use_figma`. Der Agent rechnet über Figma-AI-Credits ab, nicht über das Claude-Limit.
+
+- **Regeln:** Custom Skill `selectedleafs-figma-rules` im Team WEMWI, Kurzfassung dieses Skills; der Agent liest ihn selbst. Ändern sich Bindungsregel, Modi, Namen oder Sandbox-Ordnung, den Custom Skill im selben Zug nachziehen (`edit_custom_skill`).
+- **Ablauf über Claude in Chrome:** Datei mit `node-id` der Zielseite öffnen, im Agenten-Panel neuen Chat (+), Prompt mit Ziel und Rahmenname `Vorschlag · <Thema>` senden. Fertig ist der Lauf, wenn `find` „Worked for …“ statt „Stop“ zeigt; die Antwort per `read_page` auf die Nachricht lesen. Warten ohne Screenshots.
+- **Danach immer Audit per `use_figma`, nur lesend:** Position, explizite Modi (auch verschachtelte), Farben je Sammlung, rohe Werte, Text Styles, Herkunft der Bausteine. Abweichungen als Korrektur in einen neuen Chat geben.
+- **Chats** benennt Figma selbst aus dem ersten Prompt; umbenennen geht nicht (geprüft 12.12.2026). Zuordnung über den Rahmennamen.
+- **Credits** nach dem Lauf an Joscha melden („View AI credit usage“ unter der Antwort).
 
 ## Referenzen
 
