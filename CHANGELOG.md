@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.73.0](https://github.com/wemwi/skill-library/compare/v6.72.0...v6.73.0) (2026-12-12)
+
+
+### Features
+
+* **selectedleafs-figma:** Figma-Agent für große Entwürfe ([#432](https://github.com/wemwi/skill-library/issues/432)) ([7318c25](https://github.com/wemwi/skill-library/commit/7318c25a955580eee334195d829e4e47d30389b6))
+
 ## [6.72.0](https://github.com/wemwi/skill-library/compare/v6.71.1...v6.72.0) (2026-12-10)
 
 
