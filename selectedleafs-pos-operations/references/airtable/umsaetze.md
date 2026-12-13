@@ -14,7 +14,8 @@ Eine Zeile = ein **abgerechneter Store-Umsatz** (Rechnung an den Store). Trägt 
 - **→ `Belege`** (mehrere) — Rechnung + Mahnstufen; `Datum` und `Zahlungsverlauf` leiten sich daraus ab.
 - **→ `Konditionen`** (Einzel) — die eff-dated Version (Provision %/MwSt.).
 - **→ `Umsatzpositionen`** (Kinder) — Positionszeilen; `Nettoumsatz` rollt von dort → [[umsatzpositionen]].
-- Rückwege: `Vertriebler.Umsätze` · `Stores.Umsätze` · `Konditionen.Umsätze` · `Belege.Umsatz`.
+- **→ `Gutschriften`** über `Verrechnete Gutschriften` (mehrere) — Gutschriften, die JTL auf dieser Rechnung als „Zahlung (Gutschrift)“ verrechnet. Schreibt nur `[Process] Lexware Voucher (Invoice · Store)`, einmal je Rechnung: Ist das Feld gefüllt, verknüpft kein Neulauf mehr (seit 13.12.2026). Nicht von Hand ändern.
+- Rückwege: `Vertriebler.Umsätze` · `Stores.Umsätze` · `Konditionen.Umsätze` · `Belege.Umsatz` · `Gutschriften.Verrechnet mit`.
 
 ## Tragende Felder
 
@@ -68,6 +69,7 @@ Eine Zeile = ein **abgerechneter Store-Umsatz** (Rechnung an den Store). Trägt 
 | Realprovision | formula € | `fldXTWtER7WgOIqd6` |
 | Zahlungsverlauf | rollup (← Belege.Belegtyp) | `fldVQODqhEZrbBNDm` |
 | Lexware ID | singleLineText (Voucher-ID, Nachtrag 2026-11-06) | `fldmTPQs0S1RTilAi` |
+| Verrechnete Gutschriften | link → Gutschriften (seit 2026-12-13) | `flda9IxXMo86iH09B` |
 
 *Neu ziehen: `list_tables_for_base` → Umsätze; Formeln via `get_table_schema`.*
 
@@ -86,7 +88,7 @@ Make schreibt **9** Felder und liest **14** (seit 2026-11-06 mit `Lexware ID`). 
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
 
-**Make schreibt:** `Bruttobetrag` · `Gezahlt brutto` · `Gezahlt am` (8474157, seit 10.12.2026; Altbestand am 10.12. einmalig von Hand nachgetragen) · `Fällig am` · `Hinweis` · `Konditionen` · `Lexware ID` (6633991 „Umsatz anlegen“; „Status updaten“ füllt sie, wenn leer; gelesen von 8413130 „Load store sales“ zusammen mit `ID`, `Status`, `Hinweis`, ebenso von 8511487 „Load store sales“, dazu `Datum`; beide vergleichen im Code die Optionsnamen Storniert und Ausgebucht und die Marke am Anfang einer Hinweiszeile) · `Status` · `Store` · `Vertriebler`  
+**Make schreibt:** `Bruttobetrag` · `Gezahlt brutto` · `Gezahlt am` (8474157, seit 10.12.2026; Altbestand am 10.12. einmalig von Hand nachgetragen) · `Fällig am` · `Hinweis` · `Konditionen` · `Lexware ID` (6633991 „Umsatz anlegen“; „Status updaten“ füllt sie, wenn leer; gelesen von 8413130 „Load store sales“ zusammen mit `ID`, `Status`, `Hinweis`, ebenso von 8511487 „Load store sales“, dazu `Datum`; beide vergleichen im Code die Optionsnamen Storniert und Ausgebucht und die Marke am Anfang einer Hinweiszeile) · `Status` · `Store` · `Vertriebler` · `Verrechnete Gutschriften` (6633991 „Link credit notes“, seit 13.12.2026; gelesen von „Reload invoice (by number)“ für den Filter „Not linked yet“ und von 6862968 „Map event“ für `task.lexware_refund`)  
 **Make liest:** `Belege` · `Datum` · `Deckungsbeitrag` · `Nettoumsatz` · `Provision` · `Umsatzpositionen` · `Zahlungsverlauf` · `Bezahlt` (8651392 „Find invoices“ mit `Datum`, `Store`, `ID`, `Status`, seit 19.11.2026) · `Realprovision`, `Bruttobetrag`, `Gezahlt brutto`, `Status` (6862968 „Map event“, Meldung `invoice.paid`, über die Feld-ID, seit 20.11.2026)
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**

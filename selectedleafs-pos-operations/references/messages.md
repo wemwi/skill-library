@@ -542,7 +542,7 @@ Gutschrift netto: 12,40 €
 Saldo Max (offen): 134,20 €
 ```
 **Vertriebler**: Deine Provision −…, Dein Saldo (offen) fett.
-**Begleitend** → 👉 `task.jtl_refund` (zweite Meldung)
+**Begleitend** → 👉 `task.jtl_refund` (zweite Meldung, seit 13.12.2026 nur ohne `Verrechnet mit`)
 *Emitter: `[Process] Lexware Voucher (Refund · Store)`.*
 
 *`invoice.overdue` gestrichen (16.08.2026) — der Überfällig-Hinweis läuft über `reminder_filed`.*
@@ -615,7 +615,19 @@ Kiosk Nordstern · RK-10003-1
 • Zahlung „Verrechnung Gutschrift“ an der Rechnung eintragen (Anmerkung RK-10003-1)
 • In der Gutschrift Status „verrechnet mit RG-…“ setzen
 ```
-*Zweite Meldung zu `refund.settled`.*
+*Zweite Meldung zu `refund.settled`, seit 13.12.2026 nur ohne `Gutschriften.Verrechnet mit`.*
+
+### 👉 `task.lexware_refund` · `live 13.12.2026` · NEU
+```
+👉 Gutschrift zuordnen (Lexware)
+Kiosk Nordstern · RG-10128-1
+
+• Zahlungseingang zu RG-10128-1 in Lexware zuordnen
+• Gutschrift RK-10003-1 dabei mit auswählen
+
+Fällig am 21.12.2026
+```
+*Eigener Aufruf aus `[Process] Lexware Voucher (Invoice · Store)`, wenn JTL auf der Rechnung eine Gutschrift verrechnet.*
 
 ### 👉 `task.jtl_lock_stock` · `live 18.11.2026` · NEU
 ```
