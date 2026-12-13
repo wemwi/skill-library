@@ -633,6 +633,20 @@ Ab sofort vor Ort erhältlich.
 • Zahlung „Verrechnung Gutschrift“ an der Rechnung eintragen (Anmerkung {ID})
 • In der Gutschrift Status „verrechnet mit RG-…“ setzen
 ```
+*Zweite Meldung zu `refund.settled` (`task_key`), seit 13.12.2026 nur ohne `Gutschriften.Verrechnet mit`.*
+
+### `task.lexware_refund` · NEU 13.12.2026
+*Eigener Aufruf aus `[Process] Lexware Voucher (Invoice · Store)` (Route „Credit payment“), hängt an `Umsätze`. `{Gutschriften}` = `Verrechnete Gutschriften` im Klartext.*
+**Operations**
+```
+👉 Gutschrift zuordnen (Lexware)
+<i>{Store} · {ID}</i>
+
+• Zahlungseingang zu {ID} in Lexware zuordnen
+• Gutschrift {Gutschriften} dabei mit auswählen
+
+<i>Fällig am {⚙ Fällig am}</i>
+```
 
 ### `task.jtl_lock_stock` · NEU 18.11.2026
 *Zweite Meldung zu `store.model_changed` (`task_key`), hängt am Store.*

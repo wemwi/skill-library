@@ -14,7 +14,8 @@ Eine Zeile = eine **Gutschrift an den Store** (JTL-Nummernkreis `RK-`). Beträge
 - **→ `Konditionen`** (Einzel) — die Version zum Datum der Gutschrift.
 - **→ `Belege`** — Rückfeld von `Belege.Gutschrift`; `Datum` leitet sich daraus ab.
 - **→ `Gutschriftspositionen`** (Kinder) — `Nettobetrag`, `Menge (Stück)` und `Nettoverkaufswert` rollen von dort → [[gutschriftspositionen]].
-- Rückwege: `Vertriebler.Gutschriften` · `Stores.Gutschriften` · `Konditionen.Gutschriften` · `Belege.Gutschrift`.
+- **→ `Umsätze`** über `Verrechnet mit` (eine Rechnung je Gutschrift) — die Rechnung, auf der JTL die Gutschrift als „Zahlung (Gutschrift)“ verrechnet. Make schreibt das Rückfeld `Umsätze.Verrechnete Gutschriften` (seit 13.12.2026) → [[umsaetze]].
+- Rückwege: `Vertriebler.Gutschriften` · `Stores.Gutschriften` · `Konditionen.Gutschriften` · `Belege.Gutschrift` · `Umsätze.Verrechnete Gutschriften`.
 
 ## Tragende Felder
 
@@ -24,13 +25,14 @@ Eine Zeile = eine **Gutschrift an den Store** (JTL-Nummernkreis `RK-`). Beträge
 - **`Realprovision`** (Formel, €) — `Status = Verrechnet`: `Provision`, sonst 0. Rollt ohne Storniert zu `Vertriebler.Gutschriften Realprovision` und mindert dort den Saldo. Ganz oder gar nicht, es gibt keine Teilverrechnung.
 - **`Nettoverkaufswert`** (Rollup, €) — zum Endkunden-VK.
 - **`Storemarge`** (Formel, €) — `Nettoverkaufswert − Nettobetrag`. Rollt ohne Storniert zu `Stores.Gutschriften Storemarge (Jahr/Gesamt)`, das Jahr über `Datum`.
+- **`Verrechnet mit`** (Link → Umsätze) / **`Verrechnet am`** (Lookup ← `Umsätze.Datum`, das Rechnungsdatum) — die Verrechnung in JTL, seit 13.12.2026. Sagt nichts über Lexware: Verrechnet ist die Gutschrift erst mit `Status` = Verrechnet.
 - `Menge (Stück)` (Rollup, Kennzahlen der Sales App) · `Datum` (Lookup ← `Belege.Datum`) · `Provisionssatz` / `MwSt.` (Lookup ← Konditionen) · `Hinweis` (aus `[Resolve] Lexware Voucher`) · **`Lexware ID`** (Voucher-ID, `resource_id` für einen Neuanstoß).
 
 Anders als an `Umsätze` gibt es kein `Bezahlt`, `Offen`, `Fällig am`, `Menge (kg)`, `Deckungsbeitrag`, `Zahlungsverlauf`, `Modell`: Eine Gutschrift hat keine Fälligkeit.
 
 ## Fallstricke
 
-- **Nicht von selbst verrechnet.** Die Hand trägt die Verrechnung ein (`task.jtl_refund`). Eine Gutschrift, die länger als 30 Tage Offen steht, ist ein Signal.
+- **Nicht von selbst verrechnet.** Joscha verrechnet in JTL schon beim Schreiben der nächsten Rechnung (PDF-Zeile „Zahlung (Gutschrift) vom TT.MM.JJJJ B €“). Make verknüpft daraus `Verrechnet mit` und meldet `task.lexware_refund`. In Lexware geht die Verrechnung erst beim Zahlungseingang (Rechnung und Gutschrift zusammen der Überweisung zuordnen); bis dahin bleibt `Status` Offen und die Provision unberührt. Ohne Verknüpfung kommt `task.jtl_refund` (seit 13.12.2026). Eine Gutschrift, die länger als 30 Tage Offen steht, ist ein Signal.
 - **Das Lexware-Ereignis zur Verrechnung ist noch unbelegt** (Stand 09.11.2026): Bei Rechnungen funktioniert es, bei einer Gutschrift wurde es nie beobachtet. Bleibt es aus, bleibt der Status Offen, `Realprovision` 0 und der Saldo still zu hoch.
 - **`Status` wird vom App-Code über den Optionsnamen verglichen** (🟢) — Optionen nicht umbenennen.
 - **Eine neue Summe über `Umsätze` vergisst die Gutschriften still** → [[model]] §3.
@@ -57,6 +59,8 @@ Anders als an `Umsätze` gibt es kein `Bezahlt`, `Offen`, `Fällig am`, `Menge (
 | Lexware ID | singleLineText | `fldsTEENILz0mkHx0` |
 | Realprovision | formula € | `fldIAySMYDsuX5sCS` |
 | Storemarge | formula € | `fldLiob1fyDDfxfgj` |
+| Verrechnet mit | link → Umsätze (seit 2026-12-13) | `fld5u0P7pFy6PooUF` |
+| Verrechnet am | lookup (← Umsätze.Datum, seit 2026-12-13) | `fldyKIqOCXljBzLcL` |
 
 *Neu ziehen: `list_tables_for_base` → Gutschriften; Formeln via `get_table_schema`.*
 
@@ -67,13 +71,13 @@ Make schreibt **7** Felder und liest **8**, alle in `[Process] Lexware Voucher (
 ### Namens-gekoppelt — trägt den 🟣-Marker am Feld
 
 - **`ID`** — 🟣 `make.com (KEY · Name)` · singleLineText · `fld2tlGJe15RAO5Ze`  
-  RK-Nummer = Dedup: `filterByFormula` von „Find credit note“. Szenarien: 8450345.  
+  RK-Nummer = Dedup: `filterByFormula` von „Find credit note“. Szenarien: 8450345, 6633991 („Read credit notes (by number)“, seit 13.12.2026).  
   ⚠ Umbenennen bricht den Match still (kein Fehler, kein Log).
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
 
 **Make schreibt:** `Status` · `Hinweis` · `Vertriebler` · `Store` · `Konditionen` · `Lexware ID`  
-**Make liest:** `Status` · `Gutschriftspositionen` (8450345 „Verdict“) · `Belege` (8450345 „Reload credit note (by number)“, für „Document exists?“ und „Read document (by ID)“, Nachtrag 2026-11-12) · `Vertriebler` · `Store` · `Nettobetrag` · `Provision` (6862968 „Map event“)
+**Make liest:** `Status` · `Gutschriftspositionen` (8450345 „Verdict“) · `Belege` (8450345 „Reload credit note (by number)“, für „Document exists?“ und „Read document (by ID)“, Nachtrag 2026-11-12) · `Vertriebler` · `Store` · `Nettobetrag` · `Provision` (6862968 „Map event“) · `Verrechnet mit` (8450345 Dedup-Suche, entscheidet über `task.jtl_refund`; 6633991 „Read credit notes (by number)“ zusammen mit `Store`, seit 13.12.2026). `Verrechnet mit` schreibt Make nur über das Rückfeld `Umsätze.Verrechnete Gutschriften`.
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
 
