@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.74.0](https://github.com/wemwi/skill-library/compare/v6.73.0...v6.74.0) (2026-12-13)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Gutschrift „Verrechnet mit“ und task.lexware_refund (1.64.0) ([#434](https://github.com/wemwi/skill-library/issues/434)) ([a45a00d](https://github.com/wemwi/skill-library/commit/a45a00d8d2ddae22c780d231dce827b884203d88))
+
 ## [6.73.0](https://github.com/wemwi/skill-library/compare/v6.72.0...v6.73.0) (2026-12-12)
 
 
