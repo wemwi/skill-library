@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.76.0](https://github.com/wemwi/skill-library/compare/v6.75.0...v6.76.0) (2026-12-15)
+
+
+### Features
+
+* **global-make-conventions:** B8 Ausnahme für Fehlerwege, die mit Break enden ([#438](https://github.com/wemwi/skill-library/issues/438)) ([390ebc4](https://github.com/wemwi/skill-library/commit/390ebc42ce24bfa405d99a946243af619ca80ec7))
+
 ## [6.75.0](https://github.com/wemwi/skill-library/compare/v6.74.0...v6.75.0) (2026-12-15)
 
 
