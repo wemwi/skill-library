@@ -1,6 +1,6 @@
 # Nachrichtenkatalog
 
-> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die Landkarte führt noch vier Zeilen ohne Sender (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, seit 15.12.2026 entfallen); sie stehen hier nicht mehr.
+> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`; nachgezogen auf `lastEdit` 2026-12-15T17:15 nach PR 19 und 17, live gelesen 15.12.2026): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die sechs entfallenen Störungen (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, `error.payment_unmatched`, `error.refund_blocked`) sind seit 15.12.2026 abends auch aus der Landkarte gelöscht (50 Schlüssel).
 > **Quelle des Wortlauts ist die Landkarte live.** Neue oder geänderte Texte gehen per Import-JSON in „Map event“ und im selben Zug hierher. Weichen beide ab, gewinnt die Landkarte, und diese Datei wird nachgezogen.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
@@ -790,13 +790,13 @@ Geändert: {b} Produkte ({d} Varianten · {e} Preise)
 ```
 
 ### `sync.stores` · Runde 26: R24-Streichung zurückgenommen
-*12.11.2026: Richtung berichtigt, `[Sync] Google Places to Shopify` schreibt nach Shopify. Bricht der Lauf ab, kommt `error.sync_aborted` mit Verlauf `sync_stores`.*
+*12.11.2026: Richtung berichtigt, `[Sync] Google Places to Shopify` schreibt nach Shopify. Bricht der Lauf ab, kommt `error.sync_aborted` mit Verlauf `sync_stores`. Seit 15.12.2026 abends `{Was}` aus „Build report“: „N übersprungen“, wenn Shopify Felder abgelehnt hat, sonst „Öffnungszeiten“.*
 **Operations**
 ```
 ⚙️ Stores aktualisiert
 
 Geprüft: {Stores} Stores (im Store-Finder)
-Geändert: {Öffnungszeiten} Stores (Öffnungszeiten)
+Geändert: {Öffnungszeiten} Stores ({Was})
 
 • Place Details gelesen: in Google; Places API › {Stores} Stores
 • Inhalt aktualisiert: in Shopify; Metaobjekte › Store
@@ -823,10 +823,10 @@ Geändert: {Geändert} Sorten ({Neu} neu · {Entfernt} entfernt)
 ---
 
 ## 🛑 Störungen · Topic 584
-*Seit 15.12.2026 (Spec Mitteilungs-Blätter Teil 5, Selbstheilung): Betreff + kursive Infozeile, Kacheln nur, wo der Fall sie trägt, darunter der **Verlauf** des Laufs (unten). `Grund:`, `Folge:` und die 👉-Zeile entfallen; den Knopf im Blatt leitet die App aus Schlüssel und Fehlerschritt ab. Eigene Blätter nur, wo ein Mensch entscheidet oder liefert; alles andere ist das Auffangblatt `error.sync_aborted`. Entfallen samt Sendern: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`. `error.payment_unmatched` und `error.refund_blocked` sind laut Spec ebenfalls entfallen, haben live aber noch je einen Sender außerhalb des Baus (Stand 15.12.2026, siehe dort).*
+*Seit 15.12.2026 (Spec Mitteilungs-Blätter Teil 5, Selbstheilung): Betreff + kursive Infozeile, Kacheln nur, wo der Fall sie trägt, darunter der **Verlauf** des Laufs (unten). `Grund:`, `Folge:` und die 👉-Zeile entfallen; den Knopf im Blatt leitet die App aus Schlüssel und Fehlerschritt ab. Eigene Blätter nur, wo ein Mensch entscheidet oder liefert; alles andere ist das Auffangblatt `error.sync_aborted`. Entfallen samt Sendern und Zeile der Landkarte: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, seit 15.12.2026 abends auch `error.payment_unmatched` und `error.refund_blocked` (Sender melden `error.sync_aborted`, make-library PR 19).*
 
 ### `error.sync_aborted`
-*Auffangblatt jedes Laufs. `verlauf: '*'`: Der Sender wählt die Vorlage über `tokens` `Verlauf` und nennt `Fehlerschritt`; dazu `Szenario`, `Szenario-ID`, `Stufe`, die Kachel-Token der Vorlage und `Daten` (→ [[notify]]). `{Fehler}` nur noch von Sendern ohne Verlauf (z. B. `[Sync] Shopify to Airtable`, `[Process] Lexware Payment (Invoice · Store)` Weg „No match“).*
+*Auffangblatt jedes Laufs. `verlauf: '*'`: Der Sender wählt die Vorlage über `tokens` `Verlauf` und nennt `Fehlerschritt`; dazu `Szenario`, `Szenario-ID`, `Stufe`, die Kachel-Token der Vorlage und `Daten` (→ [[notify]]). `{Fehler}` nur noch von Sendern ohne Verlauf (z. B. `[Sync] Shopify to Airtable`, `[Process] Lexware Payment (Invoice · Store)` Weg „No match“, `[Process] Lexware Payment (Invoice · Salesperson)`, `[Dispatch] Lexware Voucher` Weg „Invoice with RK number“).*
 ```
 🛑 Lauf abgebrochen
 <i>{Szenario} · {Stufe}</i>
@@ -854,31 +854,8 @@ Abschnitt · Unklare Positionen
 {Positionen}
 ```
 
-### `error.payment_unmatched` · laut Spec entfallen, ein Sender live
-*Einziger Sender seit 15.12.2026: `[Process] Lexware Payment (Invoice · Salesperson)` (8474172, Modul „error.payment_unmatched“, live gelesen 15.12.2026). Der Store-Zahlungs-Worker meldet stattdessen `error.sync_aborted`. Wortlaut alt, bis der Sender umgebaut ist.*
-```
-🛑 Zahlung ohne Treffer
-<i>{Rechnungsnummer}</i>
-
-Grund: keine Rechnung mit dieser Nummer in Airtable
-Folge: Zahlungsstatus nicht gesetzt
-
-👉 Prüfen, ob {Rechnungsnummer} in Airtable existiert
-```
-
-### `error.refund_blocked` · laut Spec entfallen, ein Sender live
-*Einziger Sender seit 15.12.2026: `[Dispatch] Lexware Voucher` (6872775, Weg „Invoice with RK number“: eine Rechnung mit Nummer `RK-…`, ctx `Beleg`, `Grund`, live gelesen 15.12.2026). Der Gutschrift-Worker meldet stattdessen `error.sync_aborted` oder `task.jtl_refund_fix`. Wortlaut alt, bis der Sender umgebaut ist.*
-```
-🛑 Gutschrift nicht gebucht
-<i>{Beleg} · Buchungsprüfung</i>
-
-Grund: {Grund}
-
-👉 Beleg prüfen
-```
-
 ### Verläufe · NEU 15.12.2026
-*Code-Konstante `VERLAUF` in „Map event“. Eine Zeile je Schritt; `!` vorn = Auslöser oder Vorlauf (immer ✓), `{gesetzt X}`/`{leer X}` vorn wie in Vorlagen, `📄` am Ende = Schritt öffnet das PDF des Belegs. Der Fehlerschritt kommt als Token `Fehlerschritt`, sonst gilt der genannte. Zustände und Datum setzt „Build text“ (→ [[notify]]). Eine Variante kann den Datensatz der Zeile ersetzen (id = …) und Kacheln vor den Verlauf hängen.*
+*Code-Konstante `VERLAUF` in „Map event“. Eine Zeile je Schritt; `!` vorn = Auslöser oder Vorlauf (immer ✓), `{gesetzt X}`/`{leer X}` vorn wie in Vorlagen, `📄` am Ende = Schritt öffnet das PDF des Belegs. Der Fehlerschritt kommt als Token `Fehlerschritt`, sonst gilt der genannte. Zustände, Datum und Uhrzeit setzt „Build text“ (→ [[notify]]). Eine Variante kann den Datensatz der Zeile ersetzen (id = …) und Kacheln vor den Verlauf hängen.*
 
 #### `store` · `[Create] Store`, `error.store_failed`
 *id = Stores · Fehlerschritt ohne Angabe: Adresse gelesen*

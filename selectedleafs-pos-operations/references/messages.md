@@ -763,7 +763,7 @@ Geändert: 1 Produkte (0 Varianten · 3 Preise)
 **Begleitend** → 🛑 `error.sync_aborted`
 
 ### ⚙️ `sync.stores` — Store-Sync · `gebaut · Hub-Reimport ausstehend`
-*Runde 26: R24-Streichung zurückgenommen. Erfolgs-Klingel an 6655783 bleibt; ctx `{Stores}` / `{Öffnungszeiten}`.*
+*Runde 26: R24-Streichung zurückgenommen. Erfolgs-Klingel an 6655783 bleibt; ctx `{Stores}` / `{Öffnungszeiten}` / `{Was}` (seit 15.12.2026 abends: „N übersprungen“, wenn Shopify Felder abgelehnt hat, dann „Geändert: 1 Stores (1 übersprungen)“; sonst „Öffnungszeiten“).*
 ```
 ⚙️ Stores aktualisiert
 
@@ -794,7 +794,7 @@ Geändert: 4 Sorten (1 neu · 0 entfernt)
 ---
 
 ## 🛑 Störungen · 584
-*Seit 15.12.2026 (Mitteilungs-Blätter): Kopf, Kacheln, Verlauf; kein `Grund:`/`Folge:`/👉 mehr, die Knöpfe baut die App aus `szenario` und `daten` im Body. Werte über `tokens` aus dem abbrechenden Lauf. **5 Keys mit Sender** (`error.sync_aborted`, `error.store_failed`, `error.return_failed`, dazu die alten `error.payment_unmatched` und `error.refund_blocked` mit je einem Sender). Entfallen: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`. Mechanik des Verlaufs: [[notify]].*
+*Seit 15.12.2026 (Mitteilungs-Blätter): Kopf, Kacheln, Verlauf; kein `Grund:`/`Folge:`/👉 mehr, die Knöpfe baut die App aus `szenario` und `daten` im Body. Werte über `tokens` aus dem abbrechenden Lauf. **3 Keys** (`error.sync_aborted`, `error.store_failed`, `error.return_failed`). Entfallen: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, seit 15.12.2026 abends auch `error.payment_unmatched` und `error.refund_blocked` (make-library PR 19). Mechanik des Verlaufs: [[notify]].*
 
 ### 🛑 `error.sync_aborted` · `live 15.12.2026`
 *Auffangmeldung jedes Senders (`Szenario`, `Szenario-ID`, `Stufe`, `Verlauf`, `Fehlerschritt`, `Daten`). Der Verlauf hängt an der Variante, die der Sender nennt; die Variante bestimmt auch Datensatz und Kacheln. Beleg-Lauf (Verlauf `lieferung`, Body mit `"daten":{"wiederholung":60}`):*
@@ -854,10 +854,10 @@ Rechnung: RG-10128-1 (vom 12.08.2026)
 Geprüft: 7 Stores (von 12 im Store-Finder)
 Geändert: 1 Stores (Öffnungszeiten)
 
-✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (15.12.2026)
+✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (05:02)
 ✗ Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
 ```
-*Ohne Verlauf (Weg „No match“ in `[Process] Lexware Payment (Invoice · Store)`, Daten = die drei Eingänge des Workers): nur Kopf und `Fehler`.*
+*Ohne Verlauf (Weg „No match“ in `[Process] Lexware Payment (Invoice · Store)` und `(Invoice · Salesperson)`, Daten = die drei Eingänge des Workers): nur Kopf und `Fehler`.*
 ```
 🛑 Lauf abgebrochen
 [Process] Lexware Payment (Invoice · Store) · Zahlung
@@ -866,13 +866,13 @@ Fehler: Umsatz RG-10128-1 nicht gefunden
 ```
 
 ### 🛑 `error.store_failed` · `live 15.12.2026`
-*Nur noch „kein Stadtteil“ (`[Create] Store`, Weg „No district“), Verlauf `store`, Fehlerschritt standardmäßig „Adresse gelesen“. Die App bietet dazu das Stadtteil-Blatt.*
+*Nur noch „kein Stadtteil“ (`[Create] Store`, Weg „No district“, seit 15.12.2026 abends auch bei LocationIQ „nicht gefunden“), Verlauf `store`, Fehlerschritt standardmäßig „Adresse gelesen“. Die App bietet dazu das Stadtteil-Blatt. Ein ✓ dieses Laufs trägt seit 15.12.2026 abends die Uhrzeit statt des Datums.*
 ```
 🛑 Store unvollständig
 Kiosk Nordstern · Auflösung
 
 ✓ Store angelegt: in Sales App; Stores › Kiosk Nordstern
-✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (15.12.2026)
+✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (11:00)
 ✗ Adresse gelesen: in LocationIQ; Reverse Geocoding › Kiosk Nordstern
 ○ Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
 ○ Stadtteil zugeordnet: in Airtable; Stores › Kiosk Nordstern › Stadtteil
@@ -897,29 +897,6 @@ Pos. 5: Borneo (8 Stück · nie an den Store geliefert)
 ✓ Beleg hochgeladen: in Sales App; Vorgänge › Kiosk Nordstern 📄
 ✗ Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › BSP-10132-2026-08-12
 ○ Rückholung angelegt: in Airtable; Lieferungen › RETURN-10132-2026-08-12
-```
-
-### 🛑 `error.payment_unmatched` · `live` (alter Wortlaut)
-*Laut Spec entfallen, live sendet ihn noch `[Process] Lexware Payment (Invoice · Salesperson)` (Weg „No match“, gelesen 15.12.2026). `(Invoice · Store)` meldet seit 15.12.2026 `error.sync_aborted`.*
-```
-🛑 Zahlung ohne Treffer
-PR-10012-1
-
-Grund: keine Rechnung mit dieser Nummer in Airtable
-Folge: Zahlungsstatus nicht gesetzt
-
-👉 Prüfen, ob PR-10012-1 in Airtable existiert
-```
-
-### 🛑 `error.refund_blocked` · `live` (alter Wortlaut)
-*Laut Spec entfallen, live sendet ihn noch `[Dispatch] Lexware Voucher` (Rechnung mit `RK-`-Nummer, gelesen 15.12.2026). Der Gutschrift-Worker meldet seit 15.12.2026 `error.sync_aborted` oder `task.jtl_refund_fix`.*
-```
-🛑 Gutschrift nicht gebucht
-RK-10003-1 · Buchungsprüfung
-
-Grund: Rechnung mit RK-Nummer
-
-👉 Beleg prüfen
 ```
 
 ---

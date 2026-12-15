@@ -175,6 +175,26 @@ durchgehen; unter `branches[].flow` eines `builtin:BasicIfElse` darf kein
 `builtin:BasicRouter` stehen, auch nicht in verschachtelten Zweigen. Ein If-else
 in einer Router-Route ist erlaubt (geprüft am Live-Stand).
 
+## Kein Filter am ersten Modul eines If-else-Zweigs
+
+Make verwirft beim Import still den Filter am ersten Modul eines If-else-Zweigs.
+Import und Speichern laufen ohne Meldung durch, das Szenario läuft danach ohne
+die Bedingung. Realfall 15.12.2026: Beim Umbau eines Szenarios wanderten Module
+per Skript in den Zweig „Not in Shopify“ eines neuen If-else; der Filter
+„Mapping ok“ am ersten davon war nach dem Import weg, 110 s lang ohne Filter
+(kein Lauf in der Zeit). Gefunden hat es erst der Vergleich des Re-Exports mit
+dem Bau.
+
+**Wohin die Bedingung gehört:** gilt sie für den ganzen If-else, als Filter am
+If-else-Modul selbst (dort bleibt sie beim Import, belegt am selben Fall); gilt
+sie nur für einen Zweig, in dessen Bedingung. Das deckt sich mit der Regel oben
+(„Die Bedingung steht am Zweig, nicht als Filter am ersten Modul des Zweigs“).
+
+**Prüfung vor der Lieferung**, im Bauskript oder Test: unter `branches[].flow[0]`
+eines `builtin:BasicIfElse` kein `filter`, auch in verschachtelten Zweigen. Nach
+dem Import den Re-Export gegen den Bau vergleichen (Prüfsumme des Flusses), nie
+ohne diesen Vergleich abschließen.
+
 ## Bytes nie mehrfach durch den Kontext
 
 Ein Blueprint-Inhalt sollte innerhalb eines Chat-/Agent-Kontexts nicht
