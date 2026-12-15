@@ -7,7 +7,7 @@ description: >-
   wenn ein Make-Szenario entworfen, gebaut, geprüft oder auditiert wird. Ergänzt
   make-scenario-building (das WIE) um das WELCHE.
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
 ---
 
 # global-make-conventions
@@ -150,6 +150,7 @@ Referenz.
 - **MUST** nach jedem `Start scenario`-Import wird das Interface aktiv geprüft (`scenarios_interface`) und bei Leerbefund über `validate_scenario_interface` → `scenarios_set-interface` restauriert — nicht annehmen, es sei durchgekommen. Check: Ziel-Interface listet nach dem Import die erwarteten Felder.
 - **MUST** nach jedem Blueprint-Import wird das Scheduling aktiv gegen den Soll-Zustand geprüft, nicht angenommen — der Import zieht den Wert aus dem Blueprint und kippt ein Webhook-Szenario dabei still von `immediately` auf ein Intervall (B2). Der Ausfall ist stumm: das Szenario bleibt aktiv und grün, aber die Trigger-Queue wird nur noch im Intervalltakt geleert und quittiert mit `Trigger cannot be handled when processing an incomplete execution` — ein Lauf, 1 Operation, kein Durchlauf. Check: `scenarios_get` zeigt nach dem Import für jedes Szenario mit `hookId` `scheduling.type = immediately`.
 - **MUST** Ein Router steht nie in einem If-else-Zweig — der Make-Editor lehnt den Import ab, `validate_blueprint_schema` meldet trotzdem „Blueprint is valid“. Verzweigen innerhalb eines Zweigs: ein eigenes If-else mit Merge (Nested If-else and Merge), ein Router erst hinter dem Merge des äußersten If-else. Check: kein `builtin:BasicRouter` unter `branches[].flow` eines `builtin:BasicIfElse`, auch nicht in verschachtelten Zweigen.
+- **MUST** Kein Filter am ersten Modul eines If-else-Zweigs: Make verwirft ihn beim Import still, Import und Speichern melden nichts, das Szenario läuft ohne die Bedingung weiter (belegt 15.12.2026). Eine Bedingung für den ganzen If-else steht als Filter am If-else selbst (dort bleibt sie, belegt), eine für einen Zweig in dessen Bedingung. Wer Module nachträglich in einen Zweig zieht, setzt den Filter des ersten ans If-else oder in die Bedingung des Zweigs. Check: kein `filter` an `branches[].flow[0]` eines `builtin:BasicIfElse`, auch nicht in verschachtelten Zweigen; nach dem Import Re-Export gegen den Bau vergleichen.
 - **MUST** Kein Modul verweist auf ein Modul, das im Lauf vor ihm noch nicht gelaufen ist (z. B. ein Fehlerweg, der das Ergebnis eines späteren Moduls liest): Der Make-Editor speichert das Szenario dann nicht („references inaccessible module“, belegt 15.12.2026 beim Import). Check: jede Referenz `{{N.…}}` zeigt auf ein Modul, das auf demselben Weg vor dem verweisenden Modul liegt.
 - **SHOULD** Blueprint-Bytes laufen nie mehrfach durch einen Chat-/Agent-Kontext (Lesen ≠ wiederholtes Zurückschreiben) — siehe `global-workflow` §4 für die Mechanik, hier nur als Prinzip referenziert.
 
