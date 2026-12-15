@@ -19,7 +19,7 @@ Drei Bausteine, situationsabhängig:
 - **`builtin:Break`** mit **Retry** — Zustellung wiederholen (alle Posts des Hubs, seit 11.11.2026 auch City: **3 Versuche im Abstand von 15 Minuten**), danach in die **DLQ** parken. Szenarien laufen mit `dlq:true`, `maxErrors:3`. Parken kann nur ein Szenario, das nicht mit Warten gerufen wird (`global-make-conventions` B8).
 - **`builtin:Ignore`** — bewusst **fallenlassen**, wo ein Ausfall folgenlos ist („Keep original“ in `[Archive] Voucher`: scheitert die Komprimierung, bleibt das Original am Beleg).
 
-**Problem-Route:** harte Störungen enden als **`error.*`-Notify** im Thema 🛑 Störungen der Sales App (seit 29.11.2026; vorher Telegram-Topic 584) (`error.sync_aborted`, `error.store_failed`, `error.lexware_orphan` …). Prinzip: **still abbrechen + melden**, nie halb schreiben und schweigen. Der **unbekannte Notify-Key** und ein nicht zuordenbares `task_key` gehen roh als `error.hub` in dasselbe Thema (nichts verwerfen; seit 12.11.2026, → [[notify]]).
+**Problem-Route:** harte Störungen enden als **`error.*`-Notify** im Thema 🛑 Störungen der Sales App (seit 29.11.2026; vorher Telegram-Topic 584) (`error.sync_aborted`, `error.store_failed`, `error.return_failed` …; seit 15.12.2026 mit Verlauf des Laufs, → [[notify]]). Prinzip: **still abbrechen + melden**, nie halb schreiben und schweigen. Der **unbekannte Notify-Key** und ein nicht zuordenbares `task_key` gehen roh als `error.hub` in dasselbe Thema (nichts verwerfen; seit 12.11.2026, → [[notify]]).
 
 ### Upload-Belegeingang: ein Neuanstoß-Weg, der Beleg (seit 10.11.2026)
 

@@ -1,6 +1,6 @@
 # Nachrichtenkatalog
 
-> **Stand 2026-11-30** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstante `MAP`): Jeder Schlüssel der Landkarte steht hier mit demselben Wortlaut. Grundlage war Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.**
+> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die Landkarte führt noch vier Zeilen ohne Sender (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, seit 15.12.2026 entfallen); sie stehen hier nicht mehr.
 > **Quelle des Wortlauts ist die Landkarte live.** Neue oder geänderte Texte gehen per Import-JSON in „Map event“ und im selben Zug hierher. Weichen beide ab, gewinnt die Landkarte, und diese Datei wird nachgezogen.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
@@ -8,6 +8,8 @@
 **Runde-26-Änderungen:** Q1 (Infozeile durchgängig kursiv) · Mahnleiter-Verben `{Mahnstufe}` erstellt/versendet (reminder_filed + dunning_filed) · store.created „Akquiriert **von**" · inventory.checked „**Gesamtdifferenz**" · invoice.created-vtext „🧾 Neuer Umsatz / … **Ansprechpartner vor Ort**" · invoice.paid ohne `({Zahlungsverlauf})` + Ops-⚠️ „Zahlung nach Mahnung" (`{gesetzt Gemahnt}`) · JTL-Tasks tragen den Identifikator in der Infozeile · neuer Key `task.jtl_payment` · System kompakt (Richtung als Infozeile), `sync.stores`+`sync.inventory` reaktiviert · Störungen neu geschnitten, `error.reminder_unreadable` raus, `error.payment_unmatched` neu · `task.digest`/`task.telegram_missing` raus.
 
 **Grammatik dieser Runde (fest):** Betreff = reines Ereignis (Emoji + Ereignis) — **kein Store-Name, keine Beleg-ID, kein Zustandswort**; Referenzen (Store, RG-Nr.) in die Infozeile. **Ops- und Sales-Label getrennt** (Ops = Ereignis-Substantiv, Sales = „… erfasst"). **RG-Nr. in die Infozeile**, Datum in die Belegzeile. **⚠️ auf jeder Vorbehaltszeile**, in Ops und Sales gleich, konditional. Reine Floskeln raus (Ausnahme: warmer Halbsatz an Meilensteinen — Onboarding, Auszahlung). Sales-Body trägt **einen** fetten Anker-Wert, Ops bleibt mager.
+
+**Grammatik der Operations-Texte seit 15.12.2026 (Mitteilungs-Blätter, Spec Teil 1 und 7.2; geht der Runde 26 vor, wo beide sich widersprechen):** Die App baut aus dem Text ein Blatt (`meldungsteile.ts` im Repo `selectedleafs-app`). **Kachel** = `Label: Wert (Detail)`; eine Klammer, deren Token alle leer bleiben, fällt weg. **Schritt** (Aufgaben, Abgleich) = `• Titel: in Dienst; Modul › Datensatz › Ziel`; bei Aufgaben mit „(JTL)“ im Titel steht der Schritt ohne `in Dienst;`, mehrere Ziele im selben Datensatz bilden einen Schritt (Pfade mit `; ` getrennt). Titel = Objekt + Verb, in Aufgaben im Infinitiv („Kunde aktualisieren“), im Verlauf im Partizip („Inhalt aktualisiert“); Verben: neuer JTL-Beleg erstellen, sonst neuer Datensatz anlegen, Zustand setzen, Felder eines Stammsatzes aktualisieren, Warenbewegung buchen, Verknüpfung zuordnen, Quelle lesen, Nachricht senden (Joscha 14./15.12.2026). **Gruppe** = Zwischenzeile `Schritte · <Weg>`, **Abschnitt** = `Abschnitt · <Titel>` mit einer Zeile je Position darunter (`<Sorte oder Art.-Nr.>: <Art.-Nr.> (<Detail>)`). **Verlauf** (Störungen, `task.jtl_refund_fix`) hängt der Hub selbst als letzten Block an: je Schritt `✓`/`✗`/`○` + Schritt, Vorlagen unten unter „Verläufe“, Mechanik in [[notify]]. Dienste: JTL, Lexware, Airtable, Shopify, Google, LocationIQ, Telegram, Sales App, nie Make. Störungen mit Verlauf tragen kein `Grund:`/`Folge:`/👉 mehr (die alten Wortlaute von `error.payment_unmatched` und `error.refund_blocked` noch), Vorgänge keine 👉-Zeile.
 
 ---
 
@@ -19,7 +21,8 @@
 🎉 Neuer Store
 <i>{Store} · {Stadtteil}</i>
 
-Akquiriert von {Vertriebler}
+Akquiriert von: {Vertriebler}
+Stadtteil: {Stadtteil} ({Stadt})
 ```
 **Vertriebler**
 ```
@@ -38,13 +41,14 @@ Akquiriert von {Vertriebler}
 ```
 
 ### `store.tier_reached` · NEU 18.11.2026
-*`[Maintain] Partner Tier Check`, Stores.Stufe gestiegen und schon gesetzt. id = Store, Vertriebler aus `Stores.Betreut von`, `tokens`: Stufe, Vorher, Bonus (geld, brutto: Bonus der neuen Stufe, keine Differenz). Aufgabe: `task.partner_tier`.*
+*`[Maintain] Partner Tier Check`, Stores.Stufe gestiegen und schon gesetzt. id = Store, Vertriebler aus `Stores.Betreut von`, `tokens`: Stufe, Vorher, Bonus (geld, brutto: Bonus der neuen Stufe, keine Differenz), seit 15.12.2026 Folgejahr (Jahr, ab dem der Bonus einlösbar ist; ohne Folgejahr fällt die Klammer weg). Aufgabe: `task.partner_tier`.*
 **Operations**
 ```
 🏅 Partnerstufe erreicht
 <i>{Store} · {Stufe}</i>
 
-{gesetzt Bonus}Jahresbonus: {Bonus}
+Stufe: {Stufe} (vorher {Vorher})
+{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar {Folgejahr})
 ```
 **Vertriebler**
 ```
@@ -61,8 +65,8 @@ Akquiriert von {Vertriebler}
 🏅 Partnerstufe angepasst
 <i>{Store} · {Stufe}</i>
 
-Vorher: {Vorher}
-{gesetzt Bonus}Jahresbonus: {Bonus}
+Stufe: {Stufe} (vorher {Vorher})
+{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar {Folgejahr})
 ```
 **Vertriebler**
 ```
@@ -80,9 +84,7 @@ Vorher: {Vorher}
 ✅ Probezeit bestanden
 <i>{Store} · {Stadtteil}</i>
 
-Bezahlte Rechnungen: {Bezahlte Rechnungen}
-
-<i>Erste Lieferung am {Erste Warenlieferung}</i>
+Erste Lieferung: {Erste Warenlieferung}
 ```
 **Vertriebler**
 ```
@@ -93,16 +95,14 @@ Der Store ist jetzt <b>aktiver Partner</b>.
 ```
 
 ### `store.model_changed` · NEU 05.11.2026
-*Hängt am Store (`id` = Store); `{Modell}`, `{Vorher}`, `{Lieferschein}` kommen als ctx von `[Process] JTL Voucher (Delivery)` (erster Lieferschein eines Kommission-Stores; bis zum Ausbau des Lieferschein-Teils trägt auch `[Process] Upload Voucher (Delivery)` den Aufruf).*
+*Hängt am Store (`id` = Store); `{Modell}`, `{Vorher}`, `{Lieferschein}` und seit 15.12.2026 `{Datum}` (Datum des Lieferscheins) kommen als ctx von `[Process] JTL Voucher (Delivery)` (erster Lieferschein eines Kommission-Stores; bis zum Ausbau des Lieferschein-Teils trägt auch `[Process] Upload Voucher (Delivery)` den Aufruf).*
 **Operations**
 ```
 🔁 Modell umgestellt
 <i>{Store} · {Modell}</i>
 
-Vorher: {Vorher}
-Auslöser: Lieferschein {Lieferschein}
-
-ℹ️ Keine Bestandsprüfungen mehr für diesen Store.
+Abrechnung: {Modell} (vorher {Vorher})
+Eigenbestand seit: {Datum} (Lieferschein {Lieferschein})
 ```
 *Begleitend (seit 18.11.2026): `task.jtl_lock_stock` als zweite Meldung (`task_key`).*
 
@@ -140,7 +140,7 @@ Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
 *Wortlaut an die Landkarte angeglichen 30.11.2026: Zeile „ℹ️ Inklusive Inventar.“ (`{gesetzt Inventar}`) wie bei `delivery.note_booked`.*
 **Operations**
 ```
-📦 Kommissionsware übergeben
+📦 Kommission geliefert
 <i>{Vertriebler} bei {Store}</i>
 
 Nettoverkaufswert: {Nettoverkaufswert}
@@ -214,7 +214,7 @@ Dein Kostenanteil: <b>{Kostenanteil}</b>
 ### `delivery.returned`
 **Operations**
 ```
-📥 Kommissionsware abgeholt
+📥 Kommission abgeholt
 <i>{Vertriebler} bei {Store}</i>
 
 Nettoverkaufswert: {abs Nettoverkaufswert}
@@ -238,6 +238,7 @@ Die Kosten wurden deinem Saldo gutgeschrieben.
 ```
 
 ### `inventory.checked`
+*Vertriebler-Text an die Landkarte angeglichen 15.12.2026 (stand live schon vorher so): Mit `{Unklar}` heißt er „Nachzählen“ und nennt das Unklare in der Infozeile.*
 **Operations**
 ```
 📋 Bestand geprüft
@@ -254,8 +255,10 @@ Nettoverkaufswert: {⚙ Nettoverkaufswert}
 ```
 **Vertriebler**
 ```
-📋 Bestandsprüfung erfasst
-<i>{Store} · {Stadtteil}</i>
+{leer Unklar}📋 Bestandsprüfung erfasst
+{gesetzt Unklar}📋 Nachzählen
+{leer Unklar}<i>{Store} · {Stadtteil}</i>
+{gesetzt Unklar}<i>{Store} · {Unklar}</i>
 
 Gesamtdifferenz: {⚙ Differenz (Gesamt)} Einheiten
 Nettoverkaufswert: <b>{⚙ Nettoverkaufswert}</b>
@@ -271,7 +274,7 @@ Nettoverkaufswert: <b>{⚙ Nettoverkaufswert}</b>
 *Nach `[Process] Manual Action (Inventory Correction)`, wenn der Lauf gebucht oder den Status der Prüfung geändert hat (seit 06.11.2026). Zeigt den Endstand der Prüfung.*
 **Operations**
 ```
-📋 Bestand nachgetragen
+📋 Bestand korrigiert
 <i>{Vertriebler} bei {Store}</i>
 
 Gesamtdifferenz: {⚙ Differenz (Gesamt)} Einheiten
@@ -295,12 +298,13 @@ Nettoverkaufswert: <b>{⚙ Nettoverkaufswert}</b>
 ```
 
 ### `inventory.due`
+*`[Maintain] Inventory Check Reminder`, id = Store. Seit 15.12.2026 Token `{Prüfer}` (Vertriebler der letzten Prüfung, aus „Read last check“; scheitert das Lesen, geht die Meldung ohne Prüfer raus und die Klammer fällt weg).*
 **Operations**
 ```
 ⏳ Bestandsprüfung fällig
 <i>{Vertriebler} bei {Store}</i>
 
-Zuletzt geprüft am {Datum}
+Zuletzt geprüft: {Datum} (von {Prüfer})
 ```
 **Vertriebler**
 ```
@@ -385,8 +389,6 @@ Dein Saldo (offen): <b>{Offen}</b>
 
 Gutschrift netto: {Nettobetrag}
 Provision: −{Provision}
-
-👉 Mit der nächsten Rechnung verrechnen
 ```
 *Begleitend (seit 18.11.2026): `task.jtl_inventory_count` als zweite Meldung (`task_key`), nur bei `Stores.Modell` = Kommission.*
 **Vertriebler**
@@ -420,7 +422,7 @@ Dein Saldo (offen): <b>{Offen}</b>
 ### `invoice.reminder_filed`
 **Operations**
 ```
-⏰ {Mahnstufe} erstellt
+⏰ Erinnerung erstellt
 <i>{Store} · {ID}</i>
 
 Fällig seit {⚙ Fällig am}
@@ -436,7 +438,7 @@ Fällig seit {⚙ Fällig am}
 ### `invoice.dunning_filed`
 **Operations**
 ```
-📮 {Mahnstufe} erstellt
+📮 Mahnung erstellt
 <i>{Store} · {ID}</i>
 
 Fällig seit {⚙ Fällig am}
@@ -495,14 +497,14 @@ Der Betrag konnte leider nicht eingetrieben werden.
 ```
 
 ### `payout.created` · `saldo: created`
+*`({Saldoabruf})` statt eines eigenen Umfang-Tokens (Spec 7.2 nannte `{Umfang}`): Voller Saldo / Teilbetrag leitet der Renderer aus Betrag und Offen ab.*
 **Operations**
 ```
 💶 Auszahlung beantragt
 <i>{Vertriebler} · {Rechnungsnummer}</i>
 
-Betrag: {Betrag}
-
-<i>Erstellt am {Datum}</i>
+Provisionsrechnung: {Rechnungsnummer} (eingereicht {Datum})
+Betrag: {Betrag} ({Saldoabruf})
 ```
 **Vertriebler**
 ```
@@ -520,10 +522,8 @@ Auszahlung erfolgt in Kürze.
 💶 Auszahlung abgeschlossen
 <i>{Vertriebler} · {Rechnungsnummer}</i>
 
-Betrag: {Betrag}
-Neuer Saldo: {Offen}
-
-<i>Rechnung vom {Datum}</i>
+Provisionsrechnung: {Rechnungsnummer} (vom {Datum})
+Betrag: {Betrag} (neuer Saldo {Offen})
 ```
 **Vertriebler**
 ```
@@ -562,7 +562,7 @@ Ab sofort vor Ort erhältlich.
 ---
 
 ## 👉 Aufgaben · Topic 585
-*Runde 26: Identifikator wandert in die (kursive) Infozeile. `task.telegram_missing` bleibt **gestrichen** (18.08.: ⚙ Telegram ID kommt aus dem Formular) — in Format-A noch gelistet, hier bewusst nicht.*
+*Seit 15.12.2026 Schritte nach der Benennungsregel (Grammatik oben), Kacheln statt Fließtext. Runde 26: Identifikator wandert in die (kursive) Infozeile. `task.telegram_missing` bleibt **gestrichen** (18.08.: ⚙ Telegram ID kommt aus dem Formular) — in Format-A noch gelistet, hier bewusst nicht.*
 
 ### `task.jtl_missing`
 **Operations**
@@ -570,9 +570,10 @@ Ab sofort vor Ort erhältlich.
 👉 JTL Datensatz anlegen
 <i>Kunde & Lager für {Store}</i>
 
-• Kunden anlegen, Erstkontakt: {Vertriebler}
-• Lager anlegen, Namen und Adresse wie Kunde
-• Kundennummer in Airtable unter »ID« eintragen
+Erstkontakt: {Vertriebler} (angelegt am {Heute})
+• Kunde anlegen: Kunden › {Straße / Nr.}, {Postleitzahl} {Stadt}
+• Lager anlegen: Lager › {Store}
+• Store aktualisieren: in Airtable; Stores › {Store} › ID
 ```
 
 ### `task.jtl_stock`
@@ -581,8 +582,7 @@ Ab sofort vor Ort erhältlich.
 👉 Lager buchen (JTL)
 <i>{Store} · {ID}</i>
 
-• Lager Modul öffnen
-• Wareneingang buchen
+• Umlagerung buchen: Lager › {ID} › Wareneingang
 
 <i>Geliefert am {Datum}</i>
 ```
@@ -593,8 +593,7 @@ Ab sofort vor Ort erhältlich.
 👉 Prüfdatum setzen (JTL)
 <i>{Store} · {⚙ Store ID}</i>
 
-• Kunde öffnen
-• Letzte Bestandsprüfung setzen
+• Kunde aktualisieren: Kunden › {Kundennummer} › Letzte Bestandsprüfung
 
 <i>Geprüft am {Datum}</i>
 ```
@@ -605,8 +604,7 @@ Ab sofort vor Ort erhältlich.
 👉 Rückholung buchen (JTL)
 <i>{Store} · {ID}</i>
 
-• Lager Modul öffnen
-• Warenausgang buchen
+• Umlagerung buchen: Lager › {Store} › Neue Umlagerung
 
 <i>Zurückgeholt am {Datum}</i>
 ```
@@ -617,8 +615,7 @@ Ab sofort vor Ort erhältlich.
 👉 Zahlung setzen (JTL)
 <i>{Store} · {ID}</i>
 
-• Kunde in JTL öffnen
-• Zahlung als bezahlt buchen
+• Zahlung setzen: Verkauf › {ID}
 
 <i>Bezahlt am {Zahldatum}</i>
 ```
@@ -630,8 +627,8 @@ Ab sofort vor Ort erhältlich.
 👉 Gutschrift verrechnen (JTL)
 <i>{Store} · {ID}</i>
 
-• Zahlung „Verrechnung Gutschrift“ an der Rechnung eintragen (Anmerkung {ID})
-• In der Gutschrift Status „verrechnet mit RG-…“ setzen
+• Zahlung setzen: Verkauf › offene Rechnung
+• Status setzen: Verkauf › {ID} › Verrechnet
 ```
 *Zweite Meldung zu `refund.settled` (`task_key`), seit 13.12.2026 nur ohne `Gutschriften.Verrechnet mit`.*
 
@@ -642,8 +639,12 @@ Ab sofort vor Ort erhältlich.
 👉 Gutschrift zuordnen (Lexware)
 <i>{Store} · {ID}</i>
 
-• Zahlungseingang zu {ID} in Lexware zuordnen
-• Gutschrift {Gutschriften} dabei mit auswählen
+Schritte · Überweisung
+• Umsatz zuordnen: in Lexware; Finanzen › Umsätze › {ID}
+• Differenz erfassen: in Lexware; Finanzen › Umsätze › {Gutschriften}
+Schritte · Barzahlung
+• Zahlung erfassen: in Lexware; Belege › {ID}
+• Buchung erfassen: in Lexware; Finanzen › Kassenbuch › {Gutschriften}
 
 <i>Fällig am {⚙ Fällig am}</i>
 ```
@@ -652,11 +653,13 @@ Ab sofort vor Ort erhältlich.
 *Zweite Meldung zu `store.model_changed` (`task_key`), hängt am Store.*
 **Operations**
 ```
-👉 Lager sperren (JTL)
-<i>{Store} · Eigenbestand</i>
+👉 Abrechnung wechseln (JTL)
+<i>{Store}</i>
 
-• Lager des Stores öffnen
-• Für die Auslieferung sperren
+Abrechnung: {Modell} (vorher {Vorher})
+Eigenbestand seit: {Datum} (Lieferschein {Lieferschein})
+• Kunde aktualisieren: Kunden › {Kundennummer} › Kundengruppe; Kunden › {Kundennummer} › Eigenbestand seit
+• Lager aktualisieren: Lager › {Store} › Auslieferung sperren
 ```
 
 ### `task.jtl_inventory_count` · NEU 18.11.2026
@@ -666,8 +669,7 @@ Ab sofort vor Ort erhältlich.
 👉 Bestand korrigieren (JTL)
 <i>{Store} · {ID}</i>
 
-• Inventur im Lager des Stores buchen
-• Mengen laut Gutschrift {ID} nachbuchen
+• Inventur durchführen: Lager › Inventur › {Store}
 ```
 
 ### `task.partner_tier` · NEU 17.11.2026 · Wortlaut 18.11.2026
@@ -677,8 +679,7 @@ Ab sofort vor Ort erhältlich.
 👉 Partnerstufe setzen (JTL)
 <i>{Store} · {Stufe}</i>
 
-• Kunde öffnen
-• Label setzen
+• Kunde aktualisieren: Kunden › {Kundennummer} › Label Partnerstufe
 ```
 
 ### `task.probation_review` · NEU 19.11.2026
@@ -710,21 +711,21 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 👉 Jahresbonus einlösen (JTL)
 <i>{Store} · {ID}</i>
 
-• Restguthaben {Guthaben} brutto als Bonuszeile auf die Rechnung
-• Nur wenn alle Vorjahresrechnungen bezahlt sind
-• Höchstens das Restguthaben und weniger als der Warenwert
+Jahresbonus: {Guthaben} (Restguthaben, brutto)
+• Rechnung erstellen: Kunden › {Kundennummer} › Auftrag
 
 <i>Geliefert am {Datum}</i>
 ```
 
 ### `task.terms_missing`
+*Nur ctx, aus „Build ctx“ in `[Process] Lexware Voucher (Invoice · Store)`: Vertriebler, Store, Leistungsdatum, ID, Rechnungsdatum (live gelesen 15.12.2026). `{Gültig für}` schickt der Sender noch nicht; bis dahin fällt die Zeile „Kondition anlegen“ weg (alle Token leer).*
 **Operations**
 ```
 👉 Konditionen prüfen
 <i>{Store} · {ID}</i>
 
-• Leistungsdatum {Leistungsdatum} an der Rechnung prüfen
-• Konditionen-Version mit »Gültig ab« ≤ Leistungsdatum anlegen
+• Rechnung prüfen: in Lexware; Belege › {ID} › Leistungsdatum
+• Kondition anlegen: in Airtable; Konditionen › {Gültig für} › Gültig ab
 
 <i>Rechnung vom {Rechnungsdatum}</i>
 ```
@@ -755,122 +756,106 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 <i>Beleg vom {Datum}</i>
 ```
 
+### `task.jtl_refund_fix` · NEU 15.12.2026
+*`[Process] Lexware Voucher (Refund · Store)`, die JTL-Gutschrift ist falsch: Menge über dem Offenen (`{Positionen}`, Abschnitt mit einer Zeile je Sorte, dazu `{Prüfnummer}`, `{Prüfdatum}` der letzten Prüfung) oder Kundennummer ist kein Store bzw. Vertriebler fehlt (`{Grund}` statt Positionen). id = Store, `tokens`: ID (RK-…), Datum, Betrag, MwSt (geld). Verlauf fest `gutschrift_fix`. `{Kundennummer}` = `Stores.ID`.*
+**Operations**
+```
+👉 Gutschrift korrigieren (JTL)
+<i>{Store}</i>
+
+Gutschrift: {ID} (vom {Datum})
+Betrag: {Betrag} (inkl. {MwSt} MwSt.)
+{gesetzt Grund}Grund: {Grund}
+• Gutschrift stornieren: Verkauf › {ID}
+• Gutschrift erstellen: Kunden › {Kundennummer} › Gutschrift
+
+{gesetzt Positionen}Abschnitt · Zu viel gutgeschrieben
+{Positionen}
+```
+
 ## ⚙️ System · Topic 583
-*Titel „X aktualisiert" · kursive Infozeile = Richtung (ein Fakt) · **kein Datum** (die App führt die Eingangszeit, vorher stempelte Telegram die Sendezeit). Zähler-Token ctx.*
+*Titel „X aktualisiert" · seit 15.12.2026 keine Infozeile, Kachelpaar + Schritte (alle gelaufen, Spec Mitteilungs-Blätter Teil 4) · **kein Datum** (die App führt die Eingangszeit, vorher stempelte Telegram die Sendezeit). Zähler-Token ctx.*
 
 ### `sync.products` · feuert nur bei materieller Änderung
 *15.11.2026: an die Vorlage im Hub angeglichen, Anlegen und Ändern getrennt (`a` bis `f` aus „Build report“).*
 **Operations**
 ```
 ⚙️ Produkte aktualisiert
-<i>Shopify → Airtable</i>
 
-Neu: Produkte +{a} · Varianten +{c} · Preise +{f}
-Geändert: Produkte {b} · Varianten {d} · Preise {e}
+Neu: {a} Produkte ({c} Varianten · {f} Preise)
+Geändert: {b} Produkte ({d} Varianten · {e} Preise)
+
+• Produkte gelesen: in Shopify; Produkte
+• Produkte aktualisiert: in Airtable; Produkte, Varianten, Preise
 ```
 
 ### `sync.stores` · Runde 26: R24-Streichung zurückgenommen
-*12.11.2026: Richtung berichtigt, `[Sync] Google Places to Shopify` schreibt nach Shopify.*
+*12.11.2026: Richtung berichtigt, `[Sync] Google Places to Shopify` schreibt nach Shopify. Bricht der Lauf ab, kommt `error.sync_aborted` mit Verlauf `sync_stores`.*
 **Operations**
 ```
 ⚙️ Stores aktualisiert
-<i>Google Places → Shopify</i>
 
-{Stores} Stores · {Öffnungszeiten} Öffnungszeiten geändert
+Geprüft: {Stores} Stores (im Store-Finder)
+Geändert: {Öffnungszeiten} Stores (Öffnungszeiten)
+
+• Place Details gelesen: in Google; Places API › {Stores} Stores
+• Inhalt aktualisiert: in Shopify; Metaobjekte › Store
 ```
 
 ### `sync.inventory` · Runde 26: 10.08.-Streichung zurückgenommen
-*Wortlaut an die Landkarte angeglichen 30.11.2026: je Store ein Aufruf mit `{Store}` (wie der Emitter `[Sync] Airtable to Shopify` sendet), nicht das Aggregat `{Stores}` aus R26-final.*
+*Je Store ein Aufruf mit `{Store}` (wie der Emitter `[Sync] Airtable to Shopify` sendet). Seit 15.12.2026 trägt „Compare stock“ `Gelistet`, `Geändert`, `Neu`, `Entfernt` (Sorten) statt `Varianten`.*
 **Operations**
 ```
 ⚙️ Bestand aktualisiert
-<i>Airtable → Shopify</i>
 
-{Store} · {Varianten} Varianten geändert
+Sortiment: {Gelistet} Sorten (im Store verfügbar)
+Geändert: {Geändert} Sorten ({Neu} neu · {Entfernt} entfernt)
+
+• Bestand gelesen: in Airtable; Bestände › {Store}
+• Inhalt aktualisiert: in Shopify; Metaobjekte › {Store}
 ```
 
-### `sync.webhooks` · im Katalog nachgetragen 30.11.2026
-*`[Maintain] Airtable Webhooks`, nur wenn ein Hook neu registriert oder erstmalig angelegt wurde (reine Verlängerung bleibt still). Zähler-Token ctx: Geprüft, Neu, Angelegt. Wortlaut aus der Landkarte, live 30.11.2026.*
-**Operations**
-```
-⚙️ Webhooks geprüft
-<i>Make → Airtable</i>
-
-{Geprüft} Hooks · {Neu} neu registriert · {Angelegt} erstmalig
-```
+### `sync.webhooks` · ohne Text seit 15.12.2026
+*`[Maintain] Airtable Webhooks` sendet weiter, die Zeile hat keinen `text` mehr: keine Meldung an die App (Spec Mitteilungs-Blätter 7.1, Webhooks sind Wartung, kein Abgleich).*
 
 *`system.heartbeat` bleibt gestrichen. Abbrüche laufen über `error.sync_aborted`.*
 
 ---
 
 ## 🛑 Störungen · Topic 584
-*Skelett: 2–3-Wort-Betreff (der Fehler-Zustand IST das Ereignis) · kursive Infozeile mit 2 label-freien Fakten (Fachbezug · `{Stufe}`/Unterscheider) · Body `Grund:` (Wert), `Folge:` nur wo nicht impliziert · **👉-Aktionszeile als eigener Absatz**. Familie = 7 Keys (`error.reminder_unreadable` gestrichen). `{Fehler}` trägt den menschlichen Grund (Feld/Stufe), nie den rohen HTTP-Status.*
-
-### `error.reminder_unmatched`
-```
-🛑 Mahnschreiben ohne Treffer
-<i>{Rechnungsnummer} · {Belegtyp}</i>
-
-Grund: keine Rechnung mit dieser Nummer in Airtable
-
-👉 Nummer prüfen — Tippfehler im Betreff oder Umsatz fehlt
-```
-
-### `error.lexware_orphan`
-```
-🛑 Lexware-ID nicht gespeichert
-<i>{Vertriebler} · {Ort}</i>
-
-Grund: {Fehler}
-Folge: der nächste Lauf legt eine Dublette an
-
-👉 {Lexware ID} von Hand in »⚙ Lexware ID« eintragen
-```
+*Seit 15.12.2026 (Spec Mitteilungs-Blätter Teil 5, Selbstheilung): Betreff + kursive Infozeile, Kacheln nur, wo der Fall sie trägt, darunter der **Verlauf** des Laufs (unten). `Grund:`, `Folge:` und die 👉-Zeile entfallen; den Knopf im Blatt leitet die App aus Schlüssel und Fehlerschritt ab. Eigene Blätter nur, wo ein Mensch entscheidet oder liefert; alles andere ist das Auffangblatt `error.sync_aborted`. Entfallen samt Sendern: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`. `error.payment_unmatched` und `error.refund_blocked` sind laut Spec ebenfalls entfallen, haben live aber noch je einen Sender außerhalb des Baus (Stand 15.12.2026, siehe dort).*
 
 ### `error.sync_aborted`
+*Auffangblatt jedes Laufs. `verlauf: '*'`: Der Sender wählt die Vorlage über `tokens` `Verlauf` und nennt `Fehlerschritt`; dazu `Szenario`, `Szenario-ID`, `Stufe`, die Kachel-Token der Vorlage und `Daten` (→ [[notify]]). `{Fehler}` nur noch von Sendern ohne Verlauf (z. B. `[Sync] Shopify to Airtable`, `[Process] Lexware Payment (Invoice · Store)` Weg „No match“).*
 ```
-🛑 Sync abgebrochen
+🛑 Lauf abgebrochen
 <i>{Szenario} · {Stufe}</i>
 
-Grund: {Fehler}
-Folge: {Folge}
-
-👉 {Szenario} prüfen, wenn der Fehler bleibt
+{gesetzt Fehler}Fehler: {Fehler}
 ```
 
 ### `error.store_failed`
-```
-🛑 Store nicht angelegt
-<i>{Store} · {Stufe}</i>
-
-Grund: {Fehler}
-Folge: kein Metaobjekt, kein Lexware-Kontakt, kein Broadcast
-
-👉 Hinweis im Datensatz prüfen: {Record-Link}
-```
-
-### `error.store_partial`
+*Nur noch „kein Stadtteil“ (`[Create] Store`, Weg „No district“, `Stores.Stadt` steht für die Auswahl in der App). Verlauf fest `store`, id = Store.*
 ```
 🛑 Store unvollständig
 <i>{Store} · {Stufe}</i>
-
-Grund: {Fehler}
-
-👉 Datensatz öffnen, Onboarding erneut auslösen: {Record-Link}
 ```
 
-### `error.salesperson_failed` · ein Key, neutraler Titel
+### `error.return_failed` · NEU 05.11.2026 · Wortlaut 15.12.2026
+*Hängt an `Belege` (`{ID}` = BLG-Nummer), Verlauf fest `rueckholung_gate`. Nur noch unklare Positionen (Gate von `[Process] Upload Voucher (Return)`); Resolver, Store, Vertriebler und Kondition melden `error.sync_aborted`. `tokens`: Rückholdatum, Rückholnummer, Stück, Anzahl, Prüfnummer, Positionen (eine Zeile je unklare Position: Menge, Gelesenes, Grund, Vorschlag).*
 ```
-🛑 Vertriebler-Anlage gestoppt
-<i>{Vertriebler} · Eingangsprüfung</i>
+🛑 Rückholung nicht angelegt
+<i>{ID} · Buchungsprüfung</i>
 
-Grund: {Fehler}
+Rückholung: {Rückholdatum} ({Rückholnummer})
+Volumen: {Stück} Stück ({Anzahl} Positionen)
 
-👉 Grund prüfen und Anlage erneut anstoßen
+Abschnitt · Unklare Positionen
+{Positionen}
 ```
 
-### `error.payment_unmatched` · NEU (Key wurde geklingelt, Template fehlte)
-*Wortlaut an die Landkarte angeglichen 30.11.2026.*
+### `error.payment_unmatched` · laut Spec entfallen, ein Sender live
+*Einziger Sender seit 15.12.2026: `[Process] Lexware Payment (Invoice · Salesperson)` (8474172, Modul „error.payment_unmatched“, live gelesen 15.12.2026). Der Store-Zahlungs-Worker meldet stattdessen `error.sync_aborted`. Wortlaut alt, bis der Sender umgebaut ist.*
 ```
 🛑 Zahlung ohne Treffer
 <i>{Rechnungsnummer}</i>
@@ -881,21 +866,8 @@ Folge: Zahlungsstatus nicht gesetzt
 👉 Prüfen, ob {Rechnungsnummer} in Airtable existiert
 ```
 
-### `error.return_failed` · NEU 05.11.2026
-*Hängt an `Belege` (`{ID}` = BLG-Nummer); `{Grund}`, `{Positionen}`, `{Folge}` kommen als ctx vom Return-Gate.*
-```
-🛑 Rückholung nicht gebucht
-<i>{ID} · Buchungsprüfung</i>
-
-Grund: {Grund}
-Positionen: {Positionen}
-Folge: {Folge}
-
-👉 Hinweis im Beleg prüfen
-```
-
-### `error.refund_blocked` · NEU 08.11.2026
-*Nur ctx: `{Beleg}` = RK-Nummer, `{Grund}` kommt vom Verdikt. Der Schutz über `Bestände.Differenz` und falsche Kopfdaten laufen hier auf.*
+### `error.refund_blocked` · laut Spec entfallen, ein Sender live
+*Einziger Sender seit 15.12.2026: `[Dispatch] Lexware Voucher` (6872775, Weg „Invoice with RK number“: eine Rechnung mit Nummer `RK-…`, ctx `Beleg`, `Grund`, live gelesen 15.12.2026). Der Gutschrift-Worker meldet stattdessen `error.sync_aborted` oder `task.jtl_refund_fix`. Wortlaut alt, bis der Sender umgebaut ist.*
 ```
 🛑 Gutschrift nicht gebucht
 <i>{Beleg} · Buchungsprüfung</i>
@@ -903,6 +875,123 @@ Folge: {Folge}
 Grund: {Grund}
 
 👉 Beleg prüfen
+```
+
+### Verläufe · NEU 15.12.2026
+*Code-Konstante `VERLAUF` in „Map event“. Eine Zeile je Schritt; `!` vorn = Auslöser oder Vorlauf (immer ✓), `{gesetzt X}`/`{leer X}` vorn wie in Vorlagen, `📄` am Ende = Schritt öffnet das PDF des Belegs. Der Fehlerschritt kommt als Token `Fehlerschritt`, sonst gilt der genannte. Zustände und Datum setzt „Build text“ (→ [[notify]]). Eine Variante kann den Datensatz der Zeile ersetzen (id = …) und Kacheln vor den Verlauf hängen.*
+
+#### `store` · `[Create] Store`, `error.store_failed`
+*id = Stores · Fehlerschritt ohne Angabe: Adresse gelesen*
+```
+!Store angelegt: in Sales App; Stores › {Store}
+Place Details gelesen: in Google; Places API › {Store}
+Adresse gelesen: in LocationIQ; Reverse Geocoding › {Store}
+Inhalt aktualisiert: in Shopify; Metaobjekte › {Store}
+Stadtteil zugeordnet: in Airtable; Stores › {Store} › Stadtteil
+Kontakt angelegt: in Lexware; Kontakte › {Store}
+Store aktualisiert: in Airtable; Stores › {Store} › Lexware ID
+Post gesendet: in Telegram; Kanäle › {Stadt}
+```
+
+#### `vertriebler` · `[Create] Salesperson`
+*id = Vertriebler · Fehlerschritt ohne Angabe: Kontakt angelegt*
+```
+!Vertriebler angelegt: in Sales App; Vertrieb › {Vertriebler}
+Kontakt angelegt: in Lexware; Kontakte › {Vertriebler}
+Vertriebler aktualisiert: in Airtable; Vertriebler › {Vertriebler} › Lexware ID
+Begrüßung gesendet: in Sales App; Mitteilungen › {Vertriebler}
+```
+
+#### `lieferung` · `[Dispatch] Upload Voucher` (Buchungsweg Lieferung)
+*id = Belege · Fehlerschritt ohne Angabe: Lieferung angelegt*
+```
+!Beleg hochgeladen: in Sales App; Vorgänge › {Store} 📄
+Lieferung angelegt: in Airtable; Lieferungen › {Store}
+Inhalt aktualisiert: in Shopify; Metaobjekte › {Store}
+Post gesendet: in Telegram; Kanäle › {Stadt}
+```
+
+#### `pruefung` · `[Dispatch] Upload Voucher` (Buchungsweg Bestandsprüfung)
+*id = Belege · Fehlerschritt ohne Angabe: Bestandsprüfung angelegt*
+```
+!Beleg hochgeladen: in Sales App; Vorgänge › {Store} 📄
+Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › {Store}
+Inhalt aktualisiert: in Shopify; Metaobjekte › {Store}
+```
+
+#### `rueckholung` · `[Dispatch] Upload Voucher` (Buchungsweg Rückholung)
+*id = Belege · Fehlerschritt ohne Angabe: Bestandsprüfung angelegt*
+```
+!Beleg hochgeladen: in Sales App; Vorgänge › {Store} 📄
+Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › {Store}
+Rückholung angelegt: in Airtable; Lieferungen › {Store}
+```
+
+#### `rueckholung_gate` · `error.return_failed`
+*id = Belege · Fehlerschritt ohne Angabe: Bestandsprüfung angelegt*
+```
+!Beleg hochgeladen: in Sales App; Vorgänge › {Store} 📄
+Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › {Prüfnummer}
+Rückholung angelegt: in Airtable; Lieferungen › {Rückholnummer}
+```
+
+#### `gutschrift` · `[Process] Lexware Voucher (Refund · Store)`
+*id = Stores · Fehlerschritt ohne Angabe: Gutschrift angelegt · Kacheln vor dem Verlauf: `Gutschrift: {Gutschrift} (vom {Datum})`, `Betrag: {Betrag} (inkl. {MwSt} MwSt.)`*
+```
+!Gutschrift erstellt: in JTL; Verkauf › {Gutschrift} ({Datum})
+!Gutschrift gebucht: in Lexware; Belege › {Gutschrift} ({Datum})
+{gesetzt Kontakt}Kontakt zugeordnet: in Lexware; Belege › {Gutschrift} › Kontakt
+Gutschrift angelegt: in Airtable; Gutschriften › {Gutschrift}
+{gesetzt Status}Status gesetzt: in Airtable; Gutschriften › {Gutschrift} › {Status}
+{gesetzt Beleg}Beleg angelegt: in Airtable; Belege › {Gutschrift}
+```
+
+#### `gutschrift_fix` · `task.jtl_refund_fix`
+*ohne eigenen Datensatz · Fehlerschritt ohne Angabe: Gutschrift angelegt*
+```
+{gesetzt Prüfnummer}!Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › {Prüfnummer} ({Prüfdatum})
+!Gutschrift erstellt: in JTL; Verkauf › {ID} ({Datum})
+!Gutschrift gebucht: in Lexware; Belege › {ID} ({Datum})
+Gutschrift angelegt: in Airtable; Gutschriften › {ID}
+```
+
+#### `rechnung` · `[Process] JTL Voucher (Reminder)`
+*id = Belege · Fehlerschritt ohne Angabe: Umsatz angelegt · Kacheln vor dem Verlauf: `Rechnung: {Rechnung} (vom {Rechnungsdatum})`, `Betrag: {Betrag} (inkl. {MwSt} MwSt.)`*
+```
+!Rechnung erstellt: in JTL; Verkauf › {Rechnung} ({Rechnungsdatum})
+Rechnung gebucht: in Lexware; Belege › {Rechnung} ({Rechnungsdatum})
+Umsatz angelegt: in Airtable; Umsätze › {Rechnung}
+{gesetzt Erinnerung}!Zahlungserinnerung erstellt: in JTL; Verkauf › {Rechnung} ({Erinnerung}) 📄
+{gesetzt Erinnerung}Status gesetzt: in Airtable; Umsätze › {Rechnung} › Überfällig
+```
+
+#### `umsatz` · `[Process] Lexware Voucher (Invoice · Store)`
+*id = Umsätze · Fehlerschritt ohne Angabe: Umsatz angelegt · Kacheln vor dem Verlauf: `Rechnung: {Rechnung} (vom {Rechnungsdatum})`, `Betrag: {Betrag} (inkl. {MwSt} MwSt.)`*
+```
+!Rechnung erstellt: in JTL; Verkauf › {Rechnung} ({Rechnungsdatum})
+!Rechnung gebucht: in Lexware; Belege › {Rechnung} ({Rechnungsdatum})
+Umsatz angelegt: in Airtable; Umsätze › {Rechnung}
+{gesetzt Status}Status gesetzt: in Airtable; Umsätze › {Rechnung} › {Status}
+Beleg angelegt: in Airtable; Belege › {Rechnung}
+Positionen angelegt: in Airtable; Umsätze › {Rechnung} › Umsatzpositionen
+Beleg zugeordnet: in Airtable; Umsätze › {Rechnung} › Belege
+```
+
+#### `zahlung` · `[Process] Lexware Voucher (Invoice · Store)` („Set payment“), `[Process] Lexware Payment (Invoice · Store)`, `[Dispatch] Lexware Payment`
+*id = Umsätze · Fehlerschritt ohne Angabe: Status gesetzt · Kacheln vor dem Verlauf: `Rechnung: {Rechnung} (vom {Rechnungsdatum})`*
+```
+!Rechnung erstellt: in JTL; Verkauf › {Rechnung}
+!Rechnung gebucht: in Lexware; Belege › {Rechnung}
+Umsatz angelegt: in Airtable; Umsätze › {Rechnung}
+!Zahlung erfasst: in Lexware; Belege › {Rechnung}
+Status gesetzt: in Airtable; Umsätze › {Rechnung} › {Status}
+```
+
+#### `sync_stores` · `[Sync] Google Places to Shopify`
+*ohne eigenen Datensatz · Fehlerschritt ohne Angabe: Inhalt aktualisiert · Kacheln vor dem Verlauf: `Geprüft: {Geprüft} Stores (von {Stores} im Store-Finder)`, `Geändert: {Geändert} Stores ({Was})`*
+```
+Place Details gelesen: in Google; Places API › {Store}
+Inhalt aktualisiert: in Shopify; Metaobjekte › {Store}
 ```
 
 ### Rohtexte des Hubs bei einem Fehler im Aufruf · im Thema Störungen seit 12.11.2026
