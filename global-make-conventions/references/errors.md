@@ -110,8 +110,16 @@ sequenziellen Szenario steht damit der ganze Eingang.
 - **Jedes Modul, das scheitern kann, hat einen Fehlerweg**, auch im Fehlerweg:
   Hinweis-Schreiber gehen ohne Hinweis weiter (`Resume`, „Continue without
   Hinweis“), die Störungsmeldung danach läuft trotzdem; Meldungen enden in
-  `Skip notify error`. Ausgenommen ist nur die Ablaufsteuerung (Router, If-else,
+  `Skip notify error`. Ausgenommen ist die Ablaufsteuerung (Router, If-else,
   Merge, Iterator, Variablen setzen, die Direktiven selbst).
+- **Ausnahme: Fehlerweg endet mit Break.** Endet der Fehlerweg ohnehin mit
+  `builtin:Break` (`Retry + park`, `Park run`), brauchen die Module davor keinen
+  eigenen Fehlerweg: Scheitern sie, parkt das Bundle wie beim Break. Der
+  Unterschied: Es parkt sofort, ohne die Wiederholungen des Break, und die
+  Meldung fehlt (sie fehlt mit `Skip notify error` ebenso). Muster:
+  Meldung → Break, zwei Module statt drei. Wege mit `Stop`, `Ignore` oder
+  `Resume` am Ende parken nicht und behalten den Fehlerweg ihrer Module
+  (entschieden 15.12.2026, nach einem Umbau mit 86 solchen Wegen).
 - **Vorlage:** `[Create] City` (selectedleafs, 27.11.2026): jedes Modul mit
   „Write error to Hinweis“ + „Continue without Hinweis“, `error.sync_aborted` +
   `Skip notify error`, `Stop`.
