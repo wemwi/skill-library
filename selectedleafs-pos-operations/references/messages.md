@@ -1,6 +1,6 @@
 # Nachrichten-Übersicht
 
-> Zeigt pro Anlass, **was in welchen Channel gepostet wird** — mit **ausgefüllten Beispielwerten** statt Token. Alle Familien auf **Runde 26 (Stand 2026-08-18)**. Infozeilen sind in den Live-Templates durchgängig kursiv (Q1); hier plain gerendert.
+> Zeigt pro Anlass, **was in welchen Channel gepostet wird** — mit **ausgefüllten Beispielwerten** statt Token. Alle Familien auf **Runde 26 (Stand 2026-08-18)**; die Operations-Texte der Mitteilungs-Blätter (Kacheln, Schritte, Verlauf) **Stand 2026-12-15**, mit dem Code des Hubs („Map event“ und „Build text“, live gelesen 15.12.2026) und den Beispieldaten unten gerendert. Infozeilen sind in den Live-Templates durchgängig kursiv (Q1), die Betreffzeile fett; hier plain gerendert, Fettes im Text als `**…**`.
 >
 > Die **Wortlaut-Templates** (mit Token) sind die Text-SSoT in [[catalog]]; die **Mechanik** (Renderer, Token-Regeln, Channels) steht in [[notify]]. Hier steht keine Wahrheit, sondern die *Ansicht*. Katalog und Landkarte des Hubs sind seit 30.11.2026 angeglichen; die Statusangaben unten (`gebaut · … ausstehend`) stammen teils aus der Bauzeit und sind nicht alle nachgezogen, im Zweifel gilt das Live-Szenario.
 
@@ -20,7 +20,8 @@
 🎉 Neuer Store
 Kiosk Nordstern · Linden
 
-Akquiriert von Max Berger
+Akquiriert von: Max Berger
+Stadtteil: Linden (Hannover)
 ```
 **Vertriebler**
 ```
@@ -39,7 +40,7 @@ So       09:00–23:30
 
 Google Maps öffnen → https://maps.google.com/…
 ```
-**Begleitend** → 👉 `task.jtl_missing` · 🛑 `error.store_failed` · 🛑 `error.store_partial`
+**Begleitend** → 👉 `task.jtl_missing` · 🛑 `error.store_failed` (kein Stadtteil) · 🛑 `error.sync_aborted` (Verlauf `store`)
 
 ### 🏅 `store.tier_reached` — Partnerstufe erreicht · `live 18.11.2026` · NEU
 **Operations** — 📥 Vorgänge · 586
@@ -47,7 +48,8 @@ Google Maps öffnen → https://maps.google.com/…
 🏅 Partnerstufe erreicht
 Kiosk Nordstern · Silber
 
-Jahresbonus: 400,00 €
+Stufe: Silber (vorher Bronze)
+Jahresbonus: 400,00 € (einlösbar 2027)
 ```
 **Vertriebler** (Stores.Betreut von)
 ```
@@ -65,10 +67,10 @@ Jahresbonus: **400,00 €**
 🏅 Partnerstufe angepasst
 Kiosk Nordstern · Bronze
 
-Vorher: Gold
-Jahresbonus: 150,00 €
+Stufe: Bronze (vorher Gold)
+Jahresbonus: 150,00 € (einlösbar 2027)
 ```
-**Vertriebler** (Stores.Betreut von): wie Operations, Jahresbonus fett. Bei „Keine Stufe“ ohne Bonuszeile.
+**Vertriebler** (Stores.Betreut von): Kopf wie Operations, darunter „Vorher: Gold“ und „Jahresbonus: **150,00 €**“. Bei „Keine Stufe“ ohne Bonuszeile.
 **Begleitend** → 👉 `task.partner_tier` (zweite Meldung)
 *Emitter: `[Maintain] Partner Tier Check`, am 01.01. oder nach einem Storno.*
 
@@ -78,9 +80,7 @@ Jahresbonus: 150,00 €
 ✅ Probezeit bestanden
 Kiosk Nordstern · Linden-Nord
 
-Bezahlte Rechnungen: 2
-
-Erste Lieferung am 17.09.2026
+Erste Lieferung: 17.09.2026
 ```
 **Vertriebler** (Stores.Betreut von)
 ```
@@ -97,10 +97,8 @@ Der Store ist jetzt **aktiver Partner**.
 🔁 Modell umgestellt
 Kiosk Nordstern · Eigenbestand
 
-Vorher: Kommission
-Auslöser: Lieferschein AF-10163-1-001
-
-ℹ️ Keine Bestandsprüfungen mehr für diesen Store.
+Abrechnung: Eigenbestand (vorher Kommission)
+Eigenbestand seit: 19.10.2026 (Lieferschein AF-10163-1-001)
 ```
 **Vertriebler** — — · **City** — —
 **Begleitend** → 👉 `task.jtl_lock_stock` (zweite Meldung, seit 18.11.2026)
@@ -113,7 +111,7 @@ Auslöser: Lieferschein AF-10163-1-001
 Max Berger · Hannover
 ```
 **Vertriebler** — kein Kanal (existiert bei Anlage noch nicht) · **City** — —
-**Begleitend** → 🛑 `error.salesperson_failed` · 🛑 `error.lexware_orphan`
+**Begleitend** → 🛑 `error.sync_aborted` (Verlauf `vertriebler`)
 
 ### 👋 `salesperson.onboarded` — Onboarding · `gebaut · eingesetzt · Produktivlauf ausstehend`
 **Vertriebler**
@@ -140,7 +138,7 @@ Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
 ### 📦 `delivery.booked` — Lieferung · `live`
 **Operations** — 📥 Vorgänge · 586
 ```
-📦 Kommissionsware übergeben
+📦 Kommission geliefert
 Max Berger bei Kiosk Nordstern
 
 Nettoverkaufswert: 248,50 €
@@ -223,7 +221,7 @@ Geliefert am 12.08.2026
 ### 📥 `delivery.returned` — Rückholung · `live`
 **Operations** — 📥 Vorgänge · 586
 ```
-📥 Kommissionsware abgeholt
+📥 Kommission abgeholt
 Max Berger bei Kiosk Nordstern
 
 Nettoverkaufswert: 248,50 €
@@ -266,11 +264,11 @@ Geprüft am 12.08.2026
 ```
 **Vertriebler**
 ```
-📋 Bestandsprüfung erfasst
-Kiosk Nordstern · Linden
+📋 Nachzählen
+Kiosk Nordstern · 1 Zeile unklar
 
 Gesamtdifferenz: 12 Einheiten
-Nettoverkaufswert: 41,00 €
+Nettoverkaufswert: **41,00 €**
 
 ⚠️ Inventar nicht geprüft.
 ⚠️ Protokoll ohne Unterschrift.
@@ -285,7 +283,7 @@ Geprüft am 12.08.2026
 *Auslöser `[Process] Manual Action (Inventory Correction)` nach Buchung oder Statuswechsel (06.11.2026).*
 **Operations** — 📥 Vorgänge · 586
 ```
-📋 Bestand nachgetragen
+📋 Bestand korrigiert
 Max Berger bei Kiosk Nordstern
 
 Gesamtdifferenz: 14 Einheiten
@@ -316,7 +314,7 @@ Geprüft am 12.08.2026
 ⏳ Bestandsprüfung fällig
 Max Berger bei Kiosk Nordstern
 
-Zuletzt geprüft am 12.08.2026
+Zuletzt geprüft: 12.08.2026 (von Max Berger)
 ```
 **Vertriebler**
 ```
@@ -399,7 +397,7 @@ Dein Saldo (offen): 134,20 €
 ### ⏰ `invoice.reminder_filed` — Zahlungserinnerung · `live`
 **Operations** — 📥 Vorgänge · 586
 ```
-⏰ Zahlungserinnerung erstellt
+⏰ Erinnerung erstellt
 Kiosk Nordstern · RG-10128-1
 
 Fällig seit 26.08.2026
@@ -412,7 +410,7 @@ Kiosk Nordstern · RG-10128-1
 Fällig seit 26.08.2026
 ```
 *`{Mahnstufe}` aus ctx (Zahlungserinnerung / Mahnung).*
-**Begleitend** → 🛑 `error.reminder_unmatched`
+**Begleitend** → 🛑 `error.sync_aborted` (Verlauf `rechnung`); wartet die Mahnung auf ihre Rechnung, meldet sie nichts (Belege.Hinweis „Wartet auf Rechnung …“)
 
 ### 📮 `invoice.dunning_filed` — Mahnung · `live`
 **Operations** — 📥 Vorgänge · 586
@@ -481,9 +479,8 @@ Fällig seit 26.08.2026
 💶 Auszahlung beantragt
 Max Berger · RG-10128-1
 
-Betrag: 150,00 €
-
-Erstellt am 12.08.2026
+Provisionsrechnung: RG-10128-1 (eingereicht 12.08.2026)
+Betrag: 150,00 € (Voller Saldo)
 ```
 **Vertriebler**
 ```
@@ -501,10 +498,8 @@ Auszahlung erfolgt in Kürze.
 💶 Auszahlung abgeschlossen
 Max Berger · RG-10128-1
 
-Betrag: 150,00 €
-Neuer Saldo: 134,20 €
-
-Rechnung vom 12.08.2026
+Provisionsrechnung: RG-10128-1 (vom 12.08.2026)
+Betrag: 150,00 € (neuer Saldo 134,20 €)
 ```
 **Vertriebler**
 ```
@@ -525,8 +520,6 @@ Kiosk Nordstern · RK-10003-1
 
 Gutschrift netto: 12,40 €
 Provision: −1,48 €
-
-👉 Mit der nächsten Rechnung verrechnen
 ```
 **Vertriebler**: „↩️ Gutschrift erfasst“, Gutschrift netto, Provision bei Verrechnung fett.
 **Begleitend** → 👉 `task.jtl_inventory_count` (zweite Meldung, nur bei Kommission, seit 18.11.2026)
@@ -557,9 +550,10 @@ Saldo Max (offen): 134,20 €
 👉 JTL Datensatz anlegen
 Kunde & Lager für Kiosk Nordstern
 
-• Kunden anlegen, Erstkontakt: Max Berger
-• Lager anlegen, Namen und Adresse wie Kunde
-• Kundennummer in Airtable unter »ID« eintragen
+Erstkontakt: Max Berger (angelegt am 15.12.2026)
+• Kunde anlegen: Kunden › Limmerstraße 12, 30449 Hannover
+• Lager anlegen: Lager › Kiosk Nordstern
+• Store aktualisieren: in Airtable; Stores › Kiosk Nordstern › ID
 ```
 
 ### 👉 `task.jtl_stock` · `live`
@@ -567,8 +561,7 @@ Kunde & Lager für Kiosk Nordstern
 👉 Lager buchen (JTL)
 Kiosk Nordstern · UL-10042-1
 
-• Lager Modul öffnen
-• Wareneingang buchen
+• Umlagerung buchen: Lager › UL-10042-1 › Wareneingang
 
 Geliefert am 12.08.2026
 ```
@@ -578,8 +571,7 @@ Geliefert am 12.08.2026
 👉 Prüfdatum setzen (JTL)
 Kiosk Nordstern · 10132
 
-• Kunde öffnen
-• Letzte Bestandsprüfung setzen
+• Kunde aktualisieren: Kunden › 10132 › Letzte Bestandsprüfung
 
 Geprüft am 12.08.2026
 ```
@@ -590,8 +582,7 @@ Geprüft am 12.08.2026
 👉 Rückholung buchen (JTL)
 Kiosk Nordstern · RETURN-10132-2026-08-12
 
-• Lager Modul öffnen
-• Warenausgang buchen
+• Umlagerung buchen: Lager › Kiosk Nordstern › Neue Umlagerung
 
 Zurückgeholt am 12.08.2026
 ```
@@ -601,10 +592,9 @@ Zurückgeholt am 12.08.2026
 👉 Zahlung setzen (JTL)
 Kiosk Nordstern · RG-10128-1
 
-• Kunde in JTL öffnen
-• Zahlung als bezahlt buchen
+• Zahlung setzen: Verkauf › RG-10128-1
 
-Bezahlt am 12.08.2026
+Bezahlt am 24.08.2026
 ```
 
 ### 👉 `task.jtl_refund` · `live`
@@ -612,8 +602,8 @@ Bezahlt am 12.08.2026
 👉 Gutschrift verrechnen (JTL)
 Kiosk Nordstern · RK-10003-1
 
-• Zahlung „Verrechnung Gutschrift“ an der Rechnung eintragen (Anmerkung RK-10003-1)
-• In der Gutschrift Status „verrechnet mit RG-…“ setzen
+• Zahlung setzen: Verkauf › offene Rechnung
+• Status setzen: Verkauf › RK-10003-1 › Verrechnet
 ```
 *Zweite Meldung zu `refund.settled`, seit 13.12.2026 nur ohne `Gutschriften.Verrechnet mit`.*
 
@@ -622,20 +612,26 @@ Kiosk Nordstern · RK-10003-1
 👉 Gutschrift zuordnen (Lexware)
 Kiosk Nordstern · RG-10128-1
 
-• Zahlungseingang zu RG-10128-1 in Lexware zuordnen
-• Gutschrift RK-10003-1 dabei mit auswählen
+Schritte · Überweisung
+• Umsatz zuordnen: in Lexware; Finanzen › Umsätze › RG-10128-1
+• Differenz erfassen: in Lexware; Finanzen › Umsätze › RK-10003-1
+Schritte · Barzahlung
+• Zahlung erfassen: in Lexware; Belege › RG-10128-1
+• Buchung erfassen: in Lexware; Finanzen › Kassenbuch › RK-10003-1
 
-Fällig am 21.12.2026
+Fällig am 26.08.2026
 ```
 *Eigener Aufruf aus `[Process] Lexware Voucher (Invoice · Store)`, wenn JTL auf der Rechnung eine Gutschrift verrechnet.*
 
 ### 👉 `task.jtl_lock_stock` · `live 18.11.2026` · NEU
 ```
-👉 Lager sperren (JTL)
-Kiosk Nordstern · Eigenbestand
+👉 Abrechnung wechseln (JTL)
+Kiosk Nordstern
 
-• Lager des Stores öffnen
-• Für die Auslieferung sperren
+Abrechnung: Eigenbestand (vorher Kommission)
+Eigenbestand seit: 19.10.2026 (Lieferschein AF-10163-1-001)
+• Kunde aktualisieren: Kunden › 10132 › Kundengruppe; Kunden › 10132 › Eigenbestand seit
+• Lager aktualisieren: Lager › Kiosk Nordstern › Auslieferung sperren
 ```
 *Zweite Meldung zu `store.model_changed` (Wechsel auf Eigenbestand).*
 
@@ -644,8 +640,7 @@ Kiosk Nordstern · Eigenbestand
 👉 Bestand korrigieren (JTL)
 Kiosk Nordstern · RK-10003-1
 
-• Inventur im Lager des Stores buchen
-• Mengen laut Gutschrift RK-10003-1 nachbuchen
+• Inventur durchführen: Lager › Inventur › Kiosk Nordstern
 ```
 *Zweite Meldung zu `refund.created`, nur bei `Stores.Modell` = Kommission.*
 
@@ -654,8 +649,7 @@ Kiosk Nordstern · RK-10003-1
 👉 Partnerstufe setzen (JTL)
 Kiosk Nordstern · Silber
 
-• Kunde öffnen
-• Label setzen
+• Kunde aktualisieren: Kunden › 10132 › Label Partnerstufe
 ```
 
 ### 👉 `task.probation_review` · `live 19.11.2026` · NEU
@@ -673,11 +667,10 @@ Erste Lieferung am 20.05.2026
 ### 👉 `task.bonus_redeem` · `live 18.11.2026` · NEU
 ```
 👉 Jahresbonus einlösen (JTL)
-Alero Kiosk · AF-10180-1-001
+Kiosk Nordstern · AF-10180-1-001
 
-• Restguthaben 250,00 € brutto als Bonuszeile auf die Rechnung
-• Nur wenn alle Vorjahresrechnungen bezahlt sind
-• Höchstens das Restguthaben und weniger als der Warenwert
+Jahresbonus: 250,00 € (Restguthaben, brutto)
+• Rechnung erstellen: Kunden › 10132 › Auftrag
 
 Geliefert am 03.02.2027
 ```
@@ -687,11 +680,11 @@ Geliefert am 03.02.2027
 👉 Konditionen prüfen
 Kiosk Nordstern · RG-10128-1
 
-• Leistungsdatum 31.07.2026 an der Rechnung prüfen
-• Konditionen-Version mit »Gültig ab« ≤ Leistungsdatum anlegen
+• Rechnung prüfen: in Lexware; Belege › RG-10128-1 › Leistungsdatum
 
 Rechnung vom 12.08.2026
 ```
+*Live (15.12.2026) schickt `[Process] Lexware Voucher (Invoice · Store)` kein `Gültig für`; die Zeile „• Kondition anlegen: in Airtable; Konditionen › {Gültig für} › Gültig ab“ fällt deshalb weg.*
 
 ### 👉 `task.doctype_unclear` · `live`
 ```
@@ -714,21 +707,58 @@ BLG-00241 · Bestandsprotokoll
 ```
 *Beleg aus JTL (ohne Upload zu): statt der Verwaltung „• Hinweis in Airtable leeren, dann wird der Beleg neu gelesen“. Ohne gelesenes Datum fällt die Zeile „Beleg vom …“ weg. Seitenlage nicht sicher erkannt (seit 06.12.2026, „Page issue task“): Grund „Seitenlage nicht geprüft: Seite 1 unsicher · Neu anstoßen: Hinweis leeren.“, ohne Belegart und Datum.*
 
+### 👉 `task.jtl_refund_fix` · `live 15.12.2026` · NEU
+*`[Process] Lexware Voucher (Refund · Store)`: die JTL-Gutschrift ist falsch (Menge über dem Offenen der letzten Prüfung, sonst `Grund`, z. B. Kundennummer ist kein Store oder Vertriebler fehlt). Hängt am Store, mit Verlauf `gutschrift_fix`; Erledigt startet den Lauf neu.*
+```
+👉 Gutschrift korrigieren (JTL)
+Kiosk Nordstern
+
+Gutschrift: RK-10003-1 (vom 20.08.2026)
+Betrag: −14,76 € (inkl. −2,36 € MwSt.)
+• Gutschrift stornieren: Verkauf › RK-10003-1
+• Gutschrift erstellen: Kunden › 10132 › Gutschrift
+
+Abschnitt · Zu viel gutgeschrieben
+Indo Fusion 25g: 10001-002 (3 Stück gutgeschrieben · 1 offen)
+
+✓ Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › BSP-10132-2026-08-12 (12.08.2026)
+✓ Gutschrift erstellt: in JTL; Verkauf › RK-10003-1 (20.08.2026)
+✓ Gutschrift gebucht: in Lexware; Belege › RK-10003-1 (20.08.2026)
+✗ Gutschrift angelegt: in Airtable; Gutschriften › RK-10003-1
+```
+Mit `Grund` statt Positionen:
+```
+👉 Gutschrift korrigieren (JTL)
+Kiosk Nordstern
+
+Gutschrift: RK-10003-1 (vom 20.08.2026)
+Betrag: −14,76 € (inkl. −2,36 € MwSt.)
+Grund: Vertriebler fehlt
+• Gutschrift stornieren: Verkauf › RK-10003-1
+• Gutschrift erstellen: Kunden › 10132 › Gutschrift
+
+✓ Gutschrift erstellt: in JTL; Verkauf › RK-10003-1 (20.08.2026)
+✓ Gutschrift gebucht: in Lexware; Belege › RK-10003-1 (20.08.2026)
+✗ Gutschrift angelegt: in Airtable; Gutschriften › RK-10003-1
+```
+
 *Runde 26 / Stand 2026-08-22: **es gibt keinen Digest und es wird keinen geben.** `task.digest` ist aus dem Hub entfernt, der 07:00-Lauf ist gestrichen (→ [[scenarios]], am Live-Hub gemessen). `task.invoice_unlinked` und `task.beleg_no_pdf` waren reine Digest-Zeilen und sind damit **tot** — kein Sender, kein Text, keine Zeile in der Landkarte, und das bleibt so (Entscheidung Joscha). Kommentare, die sie „bis der Digest steht" reservieren, sind Reste eines verworfenen Plans.*
 
 ---
 
 ## ⚙️ System · 583
-*Runde 26: Titel „X aktualisiert", Infozeile = Richtung, kein Datum. Templates final — der **Hub-Reimport 6862968 steht aus**, bis dahin postet der Live-Hub noch die R25-Form.*
+*Seit 15.12.2026: Titel „X aktualisiert“, Kachelpaar und Schritte, keine Infozeile, kein Datum.*
 
 ### ⚙️ `sync.products` — Produkt-Sync · `live` (R26-Layout mit Hub-Reimport)
 *Postet nur bei materieller Änderung; No-Op-Lauf bleibt still. 15.11.2026: an die Vorlage im Hub angeglichen, Anlegen und Ändern getrennt.*
 ```
 ⚙️ Produkte aktualisiert
-Shopify → Airtable
 
-Neu: Produkte +2 · Varianten +5 · Preise +5
-Geändert: Produkte 1 · Varianten 0 · Preise 3
+Neu: 2 Produkte (5 Varianten · 5 Preise)
+Geändert: 1 Produkte (0 Varianten · 3 Preise)
+
+• Produkte gelesen: in Shopify; Produkte
+• Produkte aktualisiert: in Airtable; Produkte, Varianten, Preise
 ```
 **Begleitend** → 🛑 `error.sync_aborted`
 
@@ -736,131 +766,158 @@ Geändert: Produkte 1 · Varianten 0 · Preise 3
 *Runde 26: R24-Streichung zurückgenommen. Erfolgs-Klingel an 6655783 bleibt; ctx `{Stores}` / `{Öffnungszeiten}`.*
 ```
 ⚙️ Stores aktualisiert
-Google Places → Shopify
 
-3 Stores · 1 Öffnungszeiten geändert
+Geprüft: 12 Stores (im Store-Finder)
+Geändert: 1 Stores (Öffnungszeiten)
+
+• Place Details gelesen: in Google; Places API › 12 Stores
+• Inhalt aktualisiert: in Shopify; Metaobjekte › Store
 ```
 
 ### ⚙️ `sync.inventory` — Bestand-Sync · `gebaut · Hub-Reimport ausstehend`
 *Runde 26: 10.08.-Streichung zurückgenommen. Je Store ein Aufruf mit `{Store}` (Landkarte live, 30.11.2026).*
 ```
 ⚙️ Bestand aktualisiert
-Airtable → Shopify
 
-Kiosk Nordstern · 4 Varianten geändert
+Sortiment: 18 Sorten (im Store verfügbar)
+Geändert: 4 Sorten (1 neu · 0 entfernt)
+
+• Bestand gelesen: in Airtable; Bestände › Kiosk Nordstern
+• Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
 ```
 
-### ⚙️ `sync.webhooks` — Webhook-Wartung · `live`
-*Auslöser `[Maintain] Airtable Webhooks` (tägl. 04:30), nur wenn ein Hook neu registriert oder erstmalig angelegt wurde; eine reine Verlängerung bleibt still.*
-```
-⚙️ Webhooks geprüft
-Make → Airtable
-
-6 Hooks · 0 neu registriert · 1 erstmalig
-```
+### ⚙️ `sync.webhooks` — Webhook-Wartung · ohne Text seit 15.12.2026
+*`[Maintain] Airtable Webhooks` (tägl. 04:30) sendet weiter, die Zeile der Landkarte hat keinen Text mehr: keine Meldung an die App (Webhooks sind Wartung, kein Abgleich).*
 
 *`system.heartbeat` bleibt gestrichen. Abbrüche → `error.sync_aborted`.*
 
 ---
 
 ## 🛑 Störungen · 584
-*Alle im Topic 🛑 Störungen · 584. Werte als ctx aus dem abbrechenden Lauf. Runde 26: 2–3-Wort-Betreff, kursive Infozeile (2 label-freie Fakten), 👉-Aktionszeile als eigener Absatz. **9 Keys** (Stand 30.11.2026, in Runde 26 waren es 7) — `error.reminder_unreadable` gestrichen, `error.payment_unmatched` neu. Templates final, Hub-Reimport steht aus.*
+*Seit 15.12.2026 (Mitteilungs-Blätter): Kopf, Kacheln, Verlauf; kein `Grund:`/`Folge:`/👉 mehr, die Knöpfe baut die App aus `szenario` und `daten` im Body. Werte über `tokens` aus dem abbrechenden Lauf. **5 Keys mit Sender** (`error.sync_aborted`, `error.store_failed`, `error.return_failed`, dazu die alten `error.payment_unmatched` und `error.refund_blocked` mit je einem Sender). Entfallen: `error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`. Mechanik des Verlaufs: [[notify]].*
 
-### 🛑 `error.reminder_unmatched` · `live`
+### 🛑 `error.sync_aborted` · `live 15.12.2026`
+*Auffangmeldung jedes Senders (`Szenario`, `Szenario-ID`, `Stufe`, `Verlauf`, `Fehlerschritt`, `Daten`). Der Verlauf hängt an der Variante, die der Sender nennt; die Variante bestimmt auch Datensatz und Kacheln. Beleg-Lauf (Verlauf `lieferung`, Body mit `"daten":{"wiederholung":60}`):*
 ```
-🛑 Mahnschreiben ohne Treffer
-RG-10128-1 · Zahlungserinnerung
+🛑 Lauf abgebrochen
+[Dispatch] Upload Voucher · Buchung
 
-Grund: keine Rechnung mit dieser Nummer in Airtable
+✓ Beleg hochgeladen: in Sales App; Vorgänge › Kiosk Nordstern 📄
+✗ Lieferung angelegt: in Airtable; Lieferungen › Kiosk Nordstern
+○ Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
+○ Post gesendet: in Telegram; Kanäle › Hannover
+```
+*Mit Kacheln (Verlauf `gutschrift`):*
+```
+🛑 Lauf abgebrochen
+[Process] Lexware Voucher (Refund · Store) · Buchung
 
-👉 Nummer prüfen — Tippfehler im Betreff oder Umsatz fehlt
+Gutschrift: RK-10003-1 (vom 20.08.2026)
+Betrag: −14,76 € (inkl. −2,36 € MwSt.)
+
+✓ Gutschrift erstellt: in JTL; Verkauf › RK-10003-1 (20.08.2026)
+✓ Gutschrift gebucht: in Lexware; Belege › RK-10003-1 (20.08.2026)
+✗ Gutschrift angelegt: in Airtable; Gutschriften › RK-10003-1
+```
+*Rechnung (Verlauf `rechnung`, mit Zahlungserinnerung):*
+```
+🛑 Lauf abgebrochen
+[Process] JTL Voucher (Reminder) · Umsatz
+
+Rechnung: RG-10128-1 (vom 12.08.2026)
+Betrag: 371,76 € (inkl. 59,36 € MwSt.)
+
+✓ Rechnung erstellt: in JTL; Verkauf › RG-10128-1 (12.08.2026)
+✓ Rechnung gebucht: in Lexware; Belege › RG-10128-1 (12.08.2026)
+✗ Umsatz angelegt: in Airtable; Umsätze › RG-10128-1
+✓ Zahlungserinnerung erstellt: in JTL; Verkauf › RG-10128-1 (02.09.2026) 📄
+○ Status gesetzt: in Airtable; Umsätze › RG-10128-1 › Überfällig
+```
+*Zahlungs-Verteiler (Verlauf `zahlung`, `[Dispatch] Lexware Payment`):*
+```
+🛑 Lauf abgebrochen
+[Dispatch] Lexware Payment · Umsatz
+
+Rechnung: RG-10128-1 (vom 12.08.2026)
+
+✓ Rechnung erstellt: in JTL; Verkauf › RG-10128-1
+✓ Rechnung gebucht: in Lexware; Belege › RG-10128-1
+✗ Umsatz angelegt: in Airtable; Umsätze › RG-10128-1
+✓ Zahlung erfasst: in Lexware; Belege › RG-10128-1
+○ Status gesetzt: in Airtable; Umsätze › RG-10128-1
+```
+*Sync (Verlauf `sync_stores`, ohne Datensatz):*
+```
+🛑 Lauf abgebrochen
+[Sync] Google Places to Shopify · Shopify
+
+Geprüft: 7 Stores (von 12 im Store-Finder)
+Geändert: 1 Stores (Öffnungszeiten)
+
+✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (15.12.2026)
+✗ Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
+```
+*Ohne Verlauf (Weg „No match“ in `[Process] Lexware Payment (Invoice · Store)`, Daten = die drei Eingänge des Workers): nur Kopf und `Fehler`.*
+```
+🛑 Lauf abgebrochen
+[Process] Lexware Payment (Invoice · Store) · Zahlung
+
+Fehler: Umsatz RG-10128-1 nicht gefunden
 ```
 
-### 🛑 `error.lexware_orphan` · `live`
-```
-🛑 Lexware-ID nicht gespeichert
-Max Berger · Hannover
-
-Grund: Lexware-Antwort ohne ID-Feld
-Folge: der nächste Lauf legt eine Dublette an
-
-👉 a257b406-… von Hand in »Lexware ID« eintragen
-```
-
-### 🛑 `error.sync_aborted` · `live`
-```
-🛑 Sync abgebrochen
-[Sync] Airtable to Shopify · Belegdatum
-
-Grund: Belegdatum fehlt im Beleg
-Folge: kein Bestands-Push, keine City-Posts
-
-👉 [Sync] Airtable to Shopify prüfen, wenn der Fehler bleibt
-```
-
-### 🛑 `error.store_failed` · `live`
-```
-🛑 Store nicht angelegt
-Kiosk Nordstern · Kontakt anlegen
-
-Grund: Steuernummer fehlt am Store
-Folge: kein Metaobjekt, kein Lexware-Kontakt, kein Broadcast
-
-👉 Hinweis im Datensatz prüfen: airtable.com/…
-```
-
-### 🛑 `error.store_partial` · `live`
+### 🛑 `error.store_failed` · `live 15.12.2026`
+*Nur noch „kein Stadtteil“ (`[Create] Store`, Weg „No district“), Verlauf `store`, Fehlerschritt standardmäßig „Adresse gelesen“. Die App bietet dazu das Stadtteil-Blatt.*
 ```
 🛑 Store unvollständig
-Kiosk Nordstern · Kontakt anlegen
+Kiosk Nordstern · Auflösung
 
-Grund: Steuernummer fehlt am Store
-
-👉 Datensatz öffnen, Onboarding erneut auslösen: airtable.com/…
+✓ Store angelegt: in Sales App; Stores › Kiosk Nordstern
+✓ Place Details gelesen: in Google; Places API › Kiosk Nordstern (15.12.2026)
+✗ Adresse gelesen: in LocationIQ; Reverse Geocoding › Kiosk Nordstern
+○ Inhalt aktualisiert: in Shopify; Metaobjekte › Kiosk Nordstern
+○ Stadtteil zugeordnet: in Airtable; Stores › Kiosk Nordstern › Stadtteil
+○ Kontakt angelegt: in Lexware; Kontakte › Kiosk Nordstern
+○ Store aktualisiert: in Airtable; Stores › Kiosk Nordstern › Lexware ID
+○ Post gesendet: in Telegram; Kanäle › Hannover
 ```
 
-### 🛑 `error.salesperson_failed` · `live`
+### 🛑 `error.return_failed` · `live 15.12.2026`
+*Gate-Blockade in `[Process] Upload Voucher (Return)`: unklare Positionen, nichts gebucht. Verlauf `rueckholung_gate`.*
 ```
-🛑 Vertriebler-Anlage gestoppt
-Max Berger · Eingangsprüfung
+🛑 Rückholung nicht angelegt
+BLG-00077 · Buchungsprüfung
 
-Grund: Steuernummer fehlt am Vertriebler
+Rückholung: 12.08.2026 (RETURN-10132-2026-08-12)
+Volumen: 186 Stück (9 Positionen)
 
-👉 Grund prüfen und Anlage erneut anstoßen
+Abschnitt · Unklare Positionen
+Pos. 3: 10070-003 (12 Stück · Art.-Nr. unbekannt · Vorschlag 10007-003)
+Pos. 5: Borneo (8 Stück · nie an den Store geliefert)
+
+✓ Beleg hochgeladen: in Sales App; Vorgänge › Kiosk Nordstern 📄
+✗ Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › BSP-10132-2026-08-12
+○ Rückholung angelegt: in Airtable; Lieferungen › RETURN-10132-2026-08-12
 ```
 
-### 🛑 `error.payment_unmatched` · `gebaut · Hub-Reimport ausstehend` · NEU
-*Zweig „No match“ von `[Process] Lexware Payment (Invoice · Store)` und `(Invoice · Salesperson)` klingelt den Key, nur wenn das Lesen gelang und keine Zeile passt; deckt Sales + Store (ein Key, `{Rechnungsnummer}` als Kennung).*
+### 🛑 `error.payment_unmatched` · `live` (alter Wortlaut)
+*Laut Spec entfallen, live sendet ihn noch `[Process] Lexware Payment (Invoice · Salesperson)` (Weg „No match“, gelesen 15.12.2026). `(Invoice · Store)` meldet seit 15.12.2026 `error.sync_aborted`.*
 ```
 🛑 Zahlung ohne Treffer
-RG-10128-1
+PR-10012-1
 
 Grund: keine Rechnung mit dieser Nummer in Airtable
 Folge: Zahlungsstatus nicht gesetzt
 
-👉 Prüfen, ob RG-10128-1 in Airtable existiert
+👉 Prüfen, ob PR-10012-1 in Airtable existiert
 ```
 
-### 🛑 `error.return_failed` · `live` · NEU
-*Gate-Blockade in `[Process] Upload Voucher (Return)` (nicht alle Positionen auflösbar, Resolver-Fehler oder negatives Verdikt) — keine Buchung, Hinweis steht im Beleg.*
-```
-🛑 Rückholung nicht gebucht
-BLG-00077 · Buchungsprüfung
-
-Grund: Positionen nicht aufloesbar: 3, 7
-Positionen: 9 erwartet / 7 aufgeloest
-Folge: keine Buchung, kein Offboarding
-
-👉 Hinweis im Beleg prüfen
-```
-
-### 🛑 `error.refund_blocked` · `live`
-*`[Process] Lexware Voucher (Refund · Store)` (Verdikt `block`, z. B. Kontakt passt nicht zum Store oder Menge über dem Bestand) und `[Dispatch] Lexware Voucher` (Rechnung mit `RK-`-Nummer). Nichts gebucht.*
+### 🛑 `error.refund_blocked` · `live` (alter Wortlaut)
+*Laut Spec entfallen, live sendet ihn noch `[Dispatch] Lexware Voucher` (Rechnung mit `RK-`-Nummer, gelesen 15.12.2026). Der Gutschrift-Worker meldet seit 15.12.2026 `error.sync_aborted` oder `task.jtl_refund_fix`.*
 ```
 🛑 Gutschrift nicht gebucht
-RK-10021-1 · Buchungsprüfung
+RK-10003-1 · Buchungsprüfung
 
-Grund: Lexware-Kontakt passt nicht zum Store
+Grund: Rechnung mit RK-Nummer
 
 👉 Beleg prüfen
 ```
