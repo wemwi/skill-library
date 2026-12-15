@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.77.0](https://github.com/wemwi/skill-library/compare/v6.76.0...v6.77.0) (2026-12-15)
+
+
+### Features
+
+* Fehlerwege vom 15.12. abends in POS-Skill und Make-Konventionen nachgezogen ([#440](https://github.com/wemwi/skill-library/issues/440)) ([f2473f3](https://github.com/wemwi/skill-library/commit/f2473f31623d00c965ea4b7bfcea299b6e1286d5))
+
 ## [6.76.0](https://github.com/wemwi/skill-library/compare/v6.75.0...v6.76.0) (2026-12-15)
 
 
