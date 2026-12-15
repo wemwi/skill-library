@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.75.0](https://github.com/wemwi/skill-library/compare/v6.74.0...v6.75.0) (2026-12-15)
+
+
+### Features
+
+* Mitteilungs-Blätter in POS-Skill und Make-Konventionen nachgezogen ([#436](https://github.com/wemwi/skill-library/issues/436)) ([705dbc6](https://github.com/wemwi/skill-library/commit/705dbc68cf8c3a0536494fb6f6c73ef1e7c6b8eb))
+
 ## [6.74.0](https://github.com/wemwi/skill-library/compare/v6.73.0...v6.74.0) (2026-12-13)
 
 
