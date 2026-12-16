@@ -70,3 +70,17 @@ Gilt für den offiziellen Figma-Connector (`use_figma`, `get_metadata`, `get_scr
 - **`get_metadata` auf einer Komponente** liefert keine Kinder; Unterrahmen direkt abfragen oder `get_design_context` nutzen (vorher figma-design-to-code laden).
 - **Screenshots:** Die Download-Links von `get_screenshot` sind im Workspace gesperrt (Proxy). `get_screenshot` mit Base64-Antwort nutzen oder `node.screenshot()` als Datei ablegen; bei sehr großen Rahmen einzeln.
 - **Automatische Ebenennamen:** Textebenen mit „Auto rename“ übernehmen beim Ändern der Füllung ihren Inhalt als Namen. Skripte merken den Namen vorher und setzen ihn zurück.
+
+## 6. Lehren: Bauen per `use_figma`
+
+Allgemeine Stolpersteine aus den Sales-App-Entwürfen (08.–16.12.2026). Die Abnahme im SKILL.md fängt ihre Folgen; hier steht, wie man sie vermeidet.
+
+- **Slot-Inhalte:** Knoten im Content-Slot eines Screens haben I-IDs (`I<screen>;…`); die beim Einfügen zurückgegebene ID taugt nicht für `get_screenshot`, neu suchen. Content per `scr.children.find(c => c.name === 'Content')`, nicht `findOne`.
+- **Nicht über Slot-Grenzen klonen oder verschieben:** Höhe kollabiert, verschobene Texte verlieren ihre Textdaten („Node has no text data“). Baustein-Exemplar neu anlegen, Altes löschen. Aus dem Slot in normale Rahmen klonen geht, aber gebundene Farben bleiben im Modus der Quelle: Füllungen erst leeren, dann frisch binden.
+- **Verstecken zuletzt:** Ein auf `visible = false` gesetztes Kind einer Instanz verschwindet aus `children`, sein Handle wird ungültig. Je Kind als letzten Schritt verstecken. Soll Auto-Layout nicht nachrücken, Deckkraft 0 statt verstecken.
+- **Handles nach dem Umhängen:** Nach `appendChild`/`insertChild` über Seitengrenzen alte Handles verwerfen und neu holen; Eigenschaften vorher setzen.
+- **Gebundene Füllung mit Deckkraft:** Beim Zuweisen geht die Deckkraft verloren: zuweisen, `fills` lesen, `opacity` setzen, neu zuweisen.
+- **Auto-Layout-Rahmen:** `createFrame()` startet 100 × 100 fest, beide Achsen auf `AUTO`. `strokesIncludedInLayout = false`, sonst +1 px. Nach `clone()` + `appendChild` in Auto-Layout-Zeilen kann die gespeicherte Breite alt bleiben und die neue Karte abschneiden, während `node.screenshot()` sie zeigt: `absoluteBoundingBox` prüfen, notfalls `itemSpacing` kurz ändern und zurücksetzen.
+- **Layout-Modus:** Ohne expliziten `Layout`-Modus am obersten Rahmen gelten Desktop-Werte (Sales App: Icon-Knöpfe 96 statt 48 hoch).
+- **`rescale`** wirkt sofort, die gemeldete Position kann vor dem Layout stammen: nicht doppelt skalieren, Endgröße prüfen.
+- **Klone bleiben Exemplare:** Stil-Änderungen am Baustein kommen von selbst, Text-Überschreibungen nicht; Texte gegen den echten Screen abgleichen.

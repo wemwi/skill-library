@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # selectedleafs-figma
@@ -83,8 +83,21 @@ Drei Ebenen:
 5. Oberste Rahmen: Layout- und Color-Scheme-Modus explizit setzen.
 6. Vor einem Umbau die Ausgangswerte sichern; danach Wertabgleich je Ebene, auch auf der Components-Seite und an Exemplaren in anderer Umgebung (`references/audit.md`).
 7. Entwürfe mit echten Namen aus Airtable (Stores, Vertriebler), ohne nachzufragen.
-8. Zum Schluss Audit R1–R5 (Core zusätzlich R6) und ein Changelog-Eintrag.
+8. Zum Schluss Audit R1–R5 (Core zusätzlich R6), die Abnahme (nächster Abschnitt) und ein Changelog-Eintrag.
 9. Rückmeldung an Joscha mit Namen (Datei, Seite, Rahmen, Baustein, Variable), nie mit Node-, Variablen- oder Datei-IDs als Referenz.
+
+## Abnahme vor jeder Meldung
+
+Pflicht vor jeder Meldung an Joscha, ob der Figma-Agent oder Claude per `use_figma` gebaut hat, für Entwürfe in `_SANDBOX` genauso wie für finale Screens und Bausteine. Nie überspringen, auch nicht, um Tokens oder Credits zu sparen: Sparen heißt den günstigeren Weg wählen, nie die Prüfung weglassen. Fehlt der günstige Weg (Agent-Credits leer), baut Claude per `use_figma` mit derselben Sorgfalt.
+
+1. **Auto-Layout statt fester Koordinaten.** Rahmen, Zeilen und Abstände über Auto-Layout und `Layout`-Variablen; absolute Lage nur, wo der echte Baustein sie selbst hat (z. B. Divider unten). Neue Auto-Layout-Rahmen auf `AUTO` setzen, sie starten 100 × 100 fest.
+2. **Keine Schatten oder Effekte in Clip-Rahmen.** Ein Rahmen mit `clipsContent` schneidet Schatten, Unschärfe und Glas ab. Karten mit Effekt liegen in Rahmen ohne Clip mit genug Innenabstand für den Schatten; muss geclippt werden (Scroll-Ausschnitt), liegt der Effekt außerhalb des Clips.
+3. **Abstände gegen das Raster gemessen**, nicht nach Augenmaß: Lage und Abstände per `absoluteBoundingBox` lesen und mit den `Layout`-Variablen bzw. dem Raster des echten Screens vergleichen (Statusleiste, Kopf, Zeilenhöhen, Innenabstände). Nach `clone()` und `appendChild` gespeicherte Rahmenbreite prüfen.
+4. **Finale Screens aus Exemplaren der Bausteine**, keine Nachbauten, gelösten Kopien oder Overlay-Texte. Fehlt eine Eigenschaft, den Baustein erweitern. Oberster Rahmen mit explizitem `Layout`- und `Color Scheme`-Modus (Sales App: `Layout` = Mobile).
+5. **Endprüfung je Karte ist Pflicht:** von jeder Karte ein Screenshot (`get_screenshot` bzw. `node.screenshot()`), hell und dunkel, und mit der laufenden App bzw. dem Baustein abgeglichen: abgeschnittene Kanten und Schatten, Abstände, Texte, Modi, Icons. Alle Karten eines Vorschlags zusätzlich nebeneinander vergleichen. Das erste Bild, das Joscha sieht, ist geprüft.
+6. **In der Meldung** in einem Satz nennen, was geprüft ist, und jede bewusste Abweichung von App oder Baustein.
+
+Was beim Bauen per `use_figma` stolpert, steht in `references/mcp.md` Abschnitt 6.
 
 ## Entwürfe in `_SANDBOX`
 
@@ -101,10 +114,10 @@ Ablauf: Entwurf in `_SANDBOX` → Freigabe durch Joscha → Bau → Rahmen lösc
 
 ## Figma-Agent
 
-Große, generative Entwürfe (ganzer Screen, mehrere Varianten) baut der Agent in Figma; kleine, präzise Änderungen (eine Bindung, ein Stil, ein Name) macht Claude direkt per `use_figma`. Der Agent rechnet über Figma-AI-Credits ab, nicht über das Claude-Limit.
+Große, generative Entwürfe (ganzer Screen, mehrere Varianten) baut der Agent in Figma; kleine, präzise Änderungen (eine Bindung, ein Stil, ein Name) macht Claude direkt per `use_figma`. Der Agent rechnet über Figma-AI-Credits ab, nicht über das Claude-Limit. Sind die Credits leer, baut Claude per `use_figma`, mit derselben Qualität und Abnahme. Die Wahl des Werkzeugs ändert nie den Maßstab.
 
 - **Regeln:** Custom Skill `selectedleafs-figma-rules` im Team WEMWI, Kurzfassung dieses Skills; der Agent liest ihn selbst. Ändern sich Bindungsregel, Modi, Namen oder Sandbox-Ordnung, den Custom Skill im selben Zug nachziehen (`edit_custom_skill`).
-- **Ablauf über Claude in Chrome:** Datei mit `node-id` der Zielseite öffnen, im Agenten-Panel neuen Chat (+), Prompt mit Ziel und Rahmenname `Vorschlag · <Thema>` senden. Fertig ist der Lauf, wenn `find` „Worked for …“ statt „Stop“ zeigt; die Antwort per `read_page` auf die Nachricht lesen. Warten ohne Screenshots.
+- **Ablauf über Claude in Chrome:** Datei mit `node-id` der Zielseite öffnen, im Agenten-Panel neuen Chat (+), Prompt mit Ziel und Rahmenname `Vorschlag · <Thema>` senden. Fertig ist der Lauf, wenn `find` „Worked for …“ statt „Stop“ zeigt; die Antwort per `read_page` auf die Nachricht lesen. Warten ohne Screenshots; die Endprüfung je Karte (Abnahme, Punkt 5) bleibt Pflicht.
 - **Danach immer Audit per `use_figma`, nur lesend:** Position, explizite Modi (auch verschachtelte; nur `Color Scheme` und `Layout`, der Agent greift sonst zu den alten Sammlungen „Color Mode“ oder altem „Layout“), Farben je Sammlung, rohe Werte, Text Styles, Herkunft der Bausteine, Icon-Größen nach einem Tausch, Kopf wie bei den Geschwister-Screens, Hilfskonstrukte (Overlay-Text, gelöste Kopien statt Baustein-Eigenschaft). Größere Abweichungen als Korrektur in einen neuen Chat geben, kleine per `use_figma` selbst beheben; fehlt einem Baustein eine Eigenschaft, den Baustein erweitern.
 - **Chats** benennt Figma selbst aus dem ersten Prompt; umbenennen geht nicht (geprüft 12.12.2026). Zuordnung über den Rahmennamen.
 - **Credits** nach dem Lauf an Joscha melden („View AI credit usage“ unter der Antwort).
