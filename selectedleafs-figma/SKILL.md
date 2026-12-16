@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # selectedleafs-figma
@@ -30,7 +30,7 @@ Die eine Quelle der Figma-Regeln für selectedleafs. Gilt in allen Projekten. We
 | Core | 1 | Library: Logos, Icons, Typography, File Meta; Variablen und Text Styles nur im Panel | `klq8Vd9FAzzWzKGNri9naw` |
 | Product | 2 | Product Labels, Pouch Renderings | `kg9czL1RUVaeIatW5coer2` |
 | Print | 3 | Druck: Components und Outputs | `IPEk40v01EMVITXst3UPOT` |
-| Sales App | 3 | Vertriebler-App: Components und Screens | `1o41LEjMxSp0aHNOgVcOQJ` |
+| App (Sales) | 3 | Vertriebler-App (Sales App): Components und Screens | `1o41LEjMxSp0aHNOgVcOQJ` |
 | Shop | 3 | geplant, startet auf der aktuellen Core-Version | – |
 
 - Konsum nur abwärts: Core → Product → Print · Shop · Sales App. Gleichrangige Dateien binden sich nie gegenseitig. Was zwei Dateien brauchen, liegt eine Schicht tiefer (Single Source of Truth).
@@ -55,7 +55,7 @@ Drei Ebenen:
 - **Layout** (7 Modi): Desktop, Mobile, DIN A2, DIN A3, DIN A4, DIN A5, `DIN A6 · DIN Lang`. Print skaliert von A4 aus mit √2 je A-Stufe (Regeln in `references/standards.md` §2).
 - **Color Scheme** nach der Fläche: `White` (Standard, hell), `Forest` (dunkel; ein „Dark Mode“ ist ein Frame auf Forest), `Cream` (Creme-Flächen in Print).
 - Jeder oberste Rahmen setzt seine Modi explizit, auch der Rahmen einer Components-Seite (`White`).
-- **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in ihrer Farbfamilie der Palette; je Modus wechselt nur die Stufe. Ausgenommen sind `background`, `card`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`.
+- **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in ihrer Farbfamilie der Palette; je Modus wechselt nur die Stufe. Ausgenommen sind `background`, `card`, `card-sunken`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`.
 - Status und Highlights (`color/global/*`) sind modusfrei. Farbige Flächen binden Fläche und `-text` und setzen keinen eigenen Modus.
 - Keine Varianten für die Fläche; die Fläche kommt über den Modus. Bausteine mit fester Fläche setzen ihren Modus selbst. Modi an Exemplaren gezielt setzen, nie pauschal löschen.
 
@@ -88,11 +88,11 @@ Drei Ebenen:
 
 ## Entwürfe in `_SANDBOX`
 
-Ablauf: Entwurf in `_SANDBOX` → Freigabe durch Joscha → Bau → Aufräumen. Nichts räumt von selbst auf; das Aufräumen ist ein eigener Schritt, sobald die Bauten eines Themas fertig sind.
+Ablauf: Entwurf in `_SANDBOX` → Freigabe durch Joscha → Bau → Rahmen löschen. Nichts räumt von selbst auf: Der Bau-Thread übernimmt den freigegebenen Stand in die echten Screens und Bausteine und löscht im selben Zug seinen Rahmen, ohne nachzufragen. Ein Bild in `_SANDBOX` zählt nicht als Figma-Nachzug. Jeder Bau-Auftrag mit Figma nennt das in der Definition of Done.
 
 - **Ordnung:** je Thema ein Rahmen `Vorschlag · <Thema>`. Alle obersten Rahmen stehen in einer Reihe bei y 0, mit 200 px Abstand, lose Einzel-Screens mit 80 px. Rahmen mit Auto-Layout wachsen nach rechts, ohne dass die Nachbarn nachrücken. Nach jedem Bau, der einen Rahmen breiter macht oder neu anlegt, deshalb alle obersten Rahmen auf Überlappung prüfen und die rechten Nachbarn nachrücken. Neue Rahmen 200 px rechts vom äußersten.
-- **Aufräumen**, in dieser Reihenfolge:
-  1. Liste an Joscha: je Rahmen übernehmen, löschen oder stehen lassen, dazu geplante Umbenennungen. Nichts ungefragt löschen oder umbenennen.
+- **Aufräumen** von Rahmen, die kein Bau-Thread gelöscht hat, in dieser Reihenfolge:
+  1. Je Rahmen Thema und Stand prüfen (echte Screens, Bausteine, laufende App). Freigegeben und gebaut: übernehmen und löschen, ohne nachzufragen. Nur Umbenennungen und Rahmen ohne Freigabe als Liste an Joscha.
   2. Freigegebene Vorschläge in die echten Screens und Bausteine übernehmen; neue Bausteine nach dem Promotion-Pfad (`references/standards.md` §5.3).
   3. Seitennamen gegen das Schema unter „Namen“ prüfen, die ToC im `INDEX` mitpflegen.
   4. Übernommenes und Abgelehntes aus `_SANDBOX` löschen. Was noch nicht freigegeben oder gebaut ist, bleibt stehen.
@@ -105,7 +105,7 @@ Große, generative Entwürfe (ganzer Screen, mehrere Varianten) baut der Agent i
 
 - **Regeln:** Custom Skill `selectedleafs-figma-rules` im Team WEMWI, Kurzfassung dieses Skills; der Agent liest ihn selbst. Ändern sich Bindungsregel, Modi, Namen oder Sandbox-Ordnung, den Custom Skill im selben Zug nachziehen (`edit_custom_skill`).
 - **Ablauf über Claude in Chrome:** Datei mit `node-id` der Zielseite öffnen, im Agenten-Panel neuen Chat (+), Prompt mit Ziel und Rahmenname `Vorschlag · <Thema>` senden. Fertig ist der Lauf, wenn `find` „Worked for …“ statt „Stop“ zeigt; die Antwort per `read_page` auf die Nachricht lesen. Warten ohne Screenshots.
-- **Danach immer Audit per `use_figma`, nur lesend:** Position, explizite Modi (auch verschachtelte), Farben je Sammlung, rohe Werte, Text Styles, Herkunft der Bausteine. Abweichungen als Korrektur in einen neuen Chat geben.
+- **Danach immer Audit per `use_figma`, nur lesend:** Position, explizite Modi (auch verschachtelte; nur `Color Scheme` und `Layout`, der Agent greift sonst zu den alten Sammlungen „Color Mode“ oder altem „Layout“), Farben je Sammlung, rohe Werte, Text Styles, Herkunft der Bausteine, Icon-Größen nach einem Tausch, Kopf wie bei den Geschwister-Screens, Hilfskonstrukte (Overlay-Text, gelöste Kopien statt Baustein-Eigenschaft). Größere Abweichungen als Korrektur in einen neuen Chat geben, kleine per `use_figma` selbst beheben; fehlt einem Baustein eine Eigenschaft, den Baustein erweitern.
 - **Chats** benennt Figma selbst aus dem ersten Prompt; umbenennen geht nicht (geprüft 12.12.2026). Zuordnung über den Rahmennamen.
 - **Credits** nach dem Lauf an Joscha melden („View AI credit usage“ unter der Antwort).
 
