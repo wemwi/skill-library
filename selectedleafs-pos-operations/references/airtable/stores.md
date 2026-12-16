@@ -2,7 +2,7 @@
 
 `tblfB5nsTSOXrUK1q` · Kategorie **Stammdaten**
 
-> Feld-Block: **Stand 2026-08-18**, aus `list_tables_for_base`. Verify-live — im Zweifel gewinnt die Base.
+> Feld-Block: **Stand 2026-08-18** (Nachträge bis 2026-12-16), aus `list_tables_for_base`. Verify-live — im Zweifel gewinnt die Base.
 
 ## Zweck
 
@@ -28,6 +28,8 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 - **`Status`** (Aktiv / Inaktiv / Probezeit) — Probezeit gilt bis zur 2. bezahlten Rechnung. **Make schreibt Aktiv seit 19.11.2026** (`[Maintain] Store Probation Check`, nur Probezeit → Aktiv, ab `Bezahlte Rechnungen` ≥ 2, meldet `store.probation_passed`); bei weniger als 2 bezahlten Rechnungen und 90 Tagen seit der ersten Warenlieferung wöchentlich `task.probation_review`, der Status bleibt. Inaktiv setzt `[Process] Upload Voucher (Return)` bei einer Rückholung ohne Rest. Den Startwert setzt nicht `[Create] Store`.
 - `Bezahlte Rechnungen` (Anzahl ← `Umsätze` mit `Status` = Bezahlt) und `Erste Warenlieferung` (Rollup MIN ← `Lieferungen.Datum`, nur Lieferungen mit `Status` = Abgeschlossen und `Menge (kg)` > 0: keine reine Ausstattung, keine Rückholung, keine Korrektur), beide seit 19.11.2026. Liest `[Maintain] Store Probation Check` und der Hub über die fld-ID.
 - `Telegram ID` (Lookup ← Stadt) · `Lexware ID` · `Sortiment`/`Paketdienste` (Mehrfachauswahl) · Adress-/Social-Felder.
+- **Stammdaten aus der Sales App (seit 16.12.2026):** Vertriebler und Admin ändern `Bild`, `Sortiment`, `Paketdienste`, `Telefon`, `WhatsApp`, `Instagram`, `Facebook`, `TikTok`, `Webseite`; der Worker schreibt je Speichern genau ein Feld (Social als volle URL, leer = null bzw. []). `Name` und Adresse ändert nur selectedleafs von Hand. Nach Shopify bringt sie `[Sync] Store to Shopify` (Webhook „Stores changed“, unten); bei `Telefon`/`Webseite` gewinnt die Hand, `[Sync] Google Places to Shopify` füllt nur leere Shopify-Felder (→ [[scenarios]]).
+- **Unterlagen (seit 16.12.2026, „Store verifizieren“):** `Personalausweis` und `Gewerbeschein` (Anhänge, freiwillig) reicht der Vertriebler in der App nach, `Unterlagen geprüft am` (Datum) setzt die Verwaltung mit „Geprüft“. **Verifiziert = Datum gesetzt.** „Geprüft“ löscht zugleich den Ausweis, „Ablehnen“ leert beide Anhänge. Nur der Worker schreibt, kein Make.
 - **`Fällig gemeldet am`** (Datum) — **B2-Idempotenz-Marker** von `[Maintain] Inventory Check Reminder` (→ `inventory.due`): der Emitter setzt ihn `= heute`, wenn er den Store als überfällig meldet, und meldet erst wieder, wenn der Marker älter als das wöchentliche Re-Nag-Fenster ist. Nur diese Klingel schreibt hier.
 
 ## Fallstricke
@@ -81,6 +83,9 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 | Bonusguthaben | rollup Σ Jahresboni.Guthaben (Nachtrag 2026-11-17) | `fldqVMheQjFwPhPTr` |
 | Bezahlte Rechnungen | count ← Umsätze (Status Bezahlt; Nachtrag 2026-11-19) | `fldGU3FMnAfnVaIOn` |
 | Erste Warenlieferung | rollup MIN ← Lieferungen.Datum (Abgeschlossen, Menge (kg) > 0; Nachtrag 2026-11-19) | `fld4hjSPX9PBPAKFb` |
+| Personalausweis | multipleAttachments (Nachtrag 2026-12-16) | `fldqEG5qkPKNCqQYa` |
+| Gewerbeschein | multipleAttachments (Nachtrag 2026-12-16) | `flddf1nvEkQQwafsq` |
+| Unterlagen geprüft am | date D/M/YYYY (Nachtrag 2026-12-16) | `fld2PECdAFV8FjSp7` |
 
 *Neu ziehen: `list_tables_for_base` → Stores; Formeln via `get_table_schema`.*
 
@@ -119,9 +124,12 @@ Make schreibt **8** Felder (seit 05.11.2026 auch `Modell`) und liest **25** (sei
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
 
-### Webhook-Scope (`[Maintain] Airtable Webhooks`, 6830404)
+### Webhook-Scopes (`[Maintain] Airtable Webhooks`, 6830404)
 
-Der Airtable-Webhook lauscht per `watchDataInFieldIds` auf: `Name` · `Postleitzahl` · `Straße / Nr.` · `Bild` · `Sortiment` · `Paketdienste` · `Telefon` · `WhatsApp` · `Instagram` · `Facebook` · `TikTok` · `Webseite`.
+Zwei Airtable-Webhooks lauschen per `watchDataInFieldIds` auf `Stores` (live gelesen 16.12.2026):
+
+- **„Stores Inbox“** (View „Inbox (make.com)“, nur `add`, → `[Create] Store`): `Name` · `Postleitzahl` · `Straße / Nr.` · `Bild` · `Sortiment` · `Paketdienste` · `Telefon` · `WhatsApp` · `Instagram` · `Facebook` · `TikTok` · `Webseite`.
+- **„Stores changed“** (seit 16.12.2026, ganze Tabelle, nur `update`, → `[Sync] Store to Shopify`): die neun App-Felder `Bild` · `Sortiment` · `Paketdienste` · `Telefon` · `WhatsApp` · `Instagram` · `Facebook` · `TikTok` · `Webseite`. `Name` und Adresse fehlen bewusst. Keines dieser Felder darf ein Szenario zurückschreiben (B5), sonst löst der eigene Schreibvorgang den Hook erneut aus; auch der Worker schreibt je Speichern nur das geänderte Feld.
 
 Feld-IDs, kein Namensbezug — Umbenennen unkritisch. Wird eines gelöscht, fällt der Trigger für dieses Feld still aus.
 
