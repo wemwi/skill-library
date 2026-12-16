@@ -2,7 +2,7 @@
 name: "global-workflow"
 description: Arbeitsprotokoll fuer Joschas Projekte mit Koordinator - wann erst planen, wann direkt umsetzen, schlank bauen, Repo- und Skill-Aenderungen, Threads und Thread-Auftraege, unbeaufsichtigte Laeufe, Projektdateien und Status. Laden bei Umsetzungsarbeit ueber mehrere Dateien, Architekturfragen, Skill-Updates, neuen Threads, autonomen Laeufen (unbeaufsichtigt, bin weg) und jeder Statusuebersicht (was ist offen, Stand, Abschlussbericht). Nicht noetig bei reinen Fragen oder Lookups.
 metadata:
-  version: "3.5.1"
+  version: "3.4.0"
 ---
 
 # Workflow — Arbeitsprotokoll
@@ -69,8 +69,6 @@ Beim Aufräumen: Nachweislich Ungenutztes zum Entfernen vorschlagen, vorher klä
 5. Dieselbe Änderung ins Skill-Repo committen (§4). Nach dem Speichern oder Mounten Abgleich per `global-setup-audit/scripts/backup_check.py` — das Mounten formatiert den Frontmatter um, verglichen werden deshalb Version, Rumpf und übrige Dateien. Die Sitzung, die das Paket geliefert hat, sieht noch den alten Stand (`backup_check.py` meldet „Mount veraltet“), den Abgleich zeigt erst eine neue Sitzung.
 
 ## 6. Modell & Delegation
-
-**Token sparen heißt den günstigeren Weg wählen, nie Prüfung oder Sorgfalt weglassen.** Der Maßstab für das Ergebnis ist derselbe wie ohne Sparregel, besonders bei allem, was Joscha als fertig vorgelegt wird. Fehlt der günstige Weg (Credits leer, Werkzeug nicht verfügbar), den teureren mit voller Sorgfalt gehen, statt das Ergebnis zu verkleinern. Abnahmen und Endprüfungen der Skills (z. B. selectedleafs-figma „Abnahme vor jeder Meldung“) sind nie Sparposten. Anlass 16.12.2026: Nach der Sparregel „`use_figma` bündeln, Screenshots nur zur Endprüfung“ (15.12.) fiel die Prüfung je Karte weg; Folge waren abgeschnittene Schatten und gepfuschte Abstände. Bis dahin lief dieselbe Arbeit per `use_figma` mit Prüfung je Karte in guter Qualität: Ursache war das Weglassen der Prüfung, nicht das Werkzeug.
 
 - Echte Denkarbeit (Architektur, Abwägung, verzwickte Multi-System-Bugs) → höchstes verfügbares Tier.
 - Mechanisches innerhalb eines Tasks (Lookups, Massen-Lesen, Statuschecks) an einen Subagenten mit kleinerem Modell geben.
@@ -141,7 +139,7 @@ Nicht geeignet: Live-Schreiben mit Geld- oder Datenwirkung (Make-Szenarien, Airt
 - Beim Verschieben eines Tasks ins Projekt gingen automatische Freigabe und festes Modell verloren (07.12.2026); ohne Freigabe bleibt ein Lauf bei der ersten freigabepflichtigen Aktion stehen. Danach prüfen, Fehlendes unter „Für Joscha".
 - Braucht ein Task Projektdateien, nennt sein Prompt sie mit Pfad (§11).
 
-**Tokens:** §6 (sparen nie auf Kosten der Prüfung); unabhängige Stränge als eigene Threads.
+**Tokens:** §6; unabhängige Stränge als eigene Threads.
 
 ## 11. Status zeigen
 
