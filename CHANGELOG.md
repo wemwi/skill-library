@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.78.0](https://github.com/wemwi/skill-library/compare/v6.77.0...v6.78.0) (2026-12-16)
+
+
+### Features
+
+* Store-Stammdaten in POS-Skill (1.67.0) und Figma-Karte vom 15.12. (1.4.0) nachgezogen ([#442](https://github.com/wemwi/skill-library/issues/442)) ([c655b9f](https://github.com/wemwi/skill-library/commit/c655b9fe68bc9261d6c18b675e776f9f37222573))
+
 ## [6.77.0](https://github.com/wemwi/skill-library/compare/v6.76.0...v6.77.0) (2026-12-15)
 
 
