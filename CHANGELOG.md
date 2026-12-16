@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.79.2](https://github.com/wemwi/skill-library/compare/v6.79.1...v6.79.2) (2026-12-16)
+
+
+### Reverts
+
+* global-workflow zurück auf 3.4.0 (Grundsatz Token-Effizienz wird im Global-Setup-Projekt besprochen) ([#448](https://github.com/wemwi/skill-library/issues/448)) ([01a9a5d](https://github.com/wemwi/skill-library/commit/01a9a5d0999bf13a7172689fb95e8c923170e8ef))
+
 ## [6.79.1](https://github.com/wemwi/skill-library/compare/v6.79.0...v6.79.1) (2026-12-16)
 
 
