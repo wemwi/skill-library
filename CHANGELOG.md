@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.80.0](https://github.com/wemwi/skill-library/compare/v6.79.2...v6.80.0) (2026-12-16)
+
+
+### Features
+
+* **global-workflow:** 3.5.0 wie gespeicherte Karte (behalten bis Global-Setup) ([#450](https://github.com/wemwi/skill-library/issues/450)) ([66a4c63](https://github.com/wemwi/skill-library/commit/66a4c630a0362a8fd4bc4eff158a855fcd274e4b))
+
 ## [6.79.2](https://github.com/wemwi/skill-library/compare/v6.79.1...v6.79.2) (2026-12-16)
 
 
