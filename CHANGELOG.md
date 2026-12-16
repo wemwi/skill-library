@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.79.1](https://github.com/wemwi/skill-library/compare/v6.79.0...v6.79.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* Abnahme als Wiederherstellung der Prüfung je Karte, ersetzt Bündel-/Screenshot-Sparregel ([#446](https://github.com/wemwi/skill-library/issues/446)) ([a64a552](https://github.com/wemwi/skill-library/commit/a64a552f5c91dfa71600ccdb57f2e23e51e5747f))
+
 ## [6.79.0](https://github.com/wemwi/skill-library/compare/v6.78.0...v6.79.0) (2026-12-16)
 
 
