@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.79.0](https://github.com/wemwi/skill-library/compare/v6.78.0...v6.79.0) (2026-12-16)
+
+
+### Features
+
+* Abnahme vor jeder Figma-Meldung, Token sparen nie auf Kosten der Prüfung ([#444](https://github.com/wemwi/skill-library/issues/444)) ([8af48dc](https://github.com/wemwi/skill-library/commit/8af48dc1443d7d892265ec37d582c0ead0abb627))
+
 ## [6.78.0](https://github.com/wemwi/skill-library/compare/v6.77.0...v6.78.0) (2026-12-16)
 
 
