@@ -70,6 +70,15 @@ top-level `io`-Block (`input_spec`/`output_spec`) — nie auf `name`/`flow`/
 `metadata` reduzieren. Die Felder gehören zusätzlich in
 `trigger.metadata.interface`, damit der Trigger-Knoten selbst sie kennt.
 
+**Neue Ein- oder Ausgänge an allen drei Stellen (belegt 17.12.2026).** Ein
+neuer Eingang oder eine neue Rückgabe nur im `io`-Block reicht nicht: Der Start
+braucht ihn auch in `metadata.interface`, das `Return`-Modul
+(`scenario-service:ReturnData`) die Rückgabe in `metadata.expect` (sonst fehlt
+der Ausgang im Ergebnis des Aufrufers), und jeder Aufrufer („Call a scenario“)
+das Feld in `metadata.expect[0].spec`. Check im Bauskript: jeder Name aus
+`io.input_spec` steht in Start `metadata.interface` und in `expect[0].spec` der
+Aufrufer, jeder aus `io.output_spec` in `metadata.expect` des Return.
+
 **Pflicht-Verifikation nach jedem StartSub-Import.** Direkt nach dem Import das
 Interface aktiv prüfen (`scenarios_interface(id)`). Ist es leer, wird es
 restauriert: `validate_scenario_interface` (Kontrakt bilden) →
@@ -160,7 +169,12 @@ that hasn't been closed with a Merge module, so the scenario can't run“.
 **Statt des Routers** ein eigenes If-else mit Merge im Zweig (Make: Nested
 If-else and Merge). Die Bedingung steht am Zweig, nicht als Filter am ersten
 Modul des Zweigs. Ein leerer Sonst-Zweig trägt einen Platzhalter
-(`placeholder:Placeholder`), damit das Bündel den Merge erreicht. If-else und
+(`placeholder:Placeholder`), damit das Bündel den Merge erreicht. Ohne
+Platzhalter verliert ein leerer Zweig beim Import still die Merge-Verbindung
+(Re-Export `merge: false`, der Merge kennt nur einen Zweig; belegt 17.12.2026).
+Ein Sonst-Zweig mit Platzhalter trägt `merge: true`, der Merge `filters` mit
+einem Eintrag je Zweig (`[null, null]`). `scenario_get` zeigt Platzhalter nicht,
+nur der UI-Export. If-else und
 Merge kosten laut Make Operationen, aber keine Credits. Der Editor ergänzt am
 Else-Zweig eines neuen If-else `disabled: false`; beim Gegenlesen ist das keine
 Abweichung (gelesen 12.11.2026).
