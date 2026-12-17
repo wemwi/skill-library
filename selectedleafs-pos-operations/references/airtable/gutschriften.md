@@ -15,7 +15,8 @@ Eine Zeile = eine **Gutschrift an den Store** (JTL-Nummernkreis `RK-`). Beträge
 - **→ `Belege`** — Rückfeld von `Belege.Gutschrift`; `Datum` leitet sich daraus ab.
 - **→ `Gutschriftspositionen`** (Kinder) — `Nettobetrag`, `Menge (Stück)` und `Nettoverkaufswert` rollen von dort → [[gutschriftspositionen]].
 - **→ `Umsätze`** über `Verrechnet mit` (eine Rechnung je Gutschrift) — die Rechnung, auf der JTL die Gutschrift als „Zahlung (Gutschrift)“ verrechnet. Make schreibt das Rückfeld `Umsätze.Verrechnete Gutschriften` (seit 13.12.2026) → [[umsaetze]].
-- Rückwege: `Vertriebler.Gutschriften` · `Stores.Gutschriften` · `Konditionen.Gutschriften` · `Belege.Gutschrift` · `Umsätze.Verrechnete Gutschriften`.
+- **→ `Bestandsprüfungen`** über `Bestandsprüfung` (eine Prüfung je Gutschrift, seit 17.12.2026) — die Prüfung, deren Mehrbestand die Gutschrift ausgleicht. Make setzt sie beim Anlegen aus dem Prüfdatum im PDF („Korrektur gemäß geprüftem Bestand von …“), die Sales App zeigt sie als erste Stufe im Verlauf der Gutschrift.
+- Rückwege: `Vertriebler.Gutschriften` · `Stores.Gutschriften` · `Konditionen.Gutschriften` · `Belege.Gutschrift` · `Umsätze.Verrechnete Gutschriften` · das Rückfeld an `Bestandsprüfungen`.
 
 ## Tragende Felder
 
@@ -26,6 +27,7 @@ Eine Zeile = eine **Gutschrift an den Store** (JTL-Nummernkreis `RK-`). Beträge
 - **`Nettoverkaufswert`** (Rollup, €) — zum Endkunden-VK.
 - **`Storemarge`** (Formel, €) — `Nettoverkaufswert − Nettobetrag`. Rollt ohne Storniert zu `Stores.Gutschriften Storemarge (Jahr/Gesamt)`, das Jahr über `Datum`.
 - **`Verrechnet mit`** (Link → Umsätze) / **`Verrechnet am`** (Lookup ← `Umsätze.Datum`, das Rechnungsdatum) — die Verrechnung in JTL, seit 13.12.2026. Sagt nichts über Lexware: Verrechnet ist die Gutschrift erst mit `Status` = Verrechnet.
+- **`Bestandsprüfung`** (Link → Bestandsprüfungen, seit 17.12.2026) — genau eine Prüfung des Stores mit dem Datum aus dem PDF und Status ≠ Ungültig; keine oder mehrere → leer, Grund im `Hinweis` („Bestandsprüfung vom … nicht gefunden“ / „… mehrdeutig“ / „Prüfdatum fehlt auf der Gutschrift“). Nie geraten, nie nachgezogen (INSERT-only); Altbestand von Hand nachgetragen 17.12.2026 (RK-10004-1 → Prüfung vom 30.11., obwohl das PDF 06.12. nennt).
 - `Menge (Stück)` (Rollup, Kennzahlen der Sales App) · `Datum` (Lookup ← `Belege.Datum`) · `Provisionssatz` / `MwSt.` (Lookup ← Konditionen) · `Hinweis` (aus `[Resolve] Lexware Voucher`) · **`Lexware ID`** (Voucher-ID, `resource_id` für einen Neuanstoß).
 
 Anders als an `Umsätze` gibt es kein `Bezahlt`, `Offen`, `Fällig am`, `Menge (kg)`, `Deckungsbeitrag`, `Zahlungsverlauf`, `Modell`: Eine Gutschrift hat keine Fälligkeit.
@@ -61,12 +63,13 @@ Anders als an `Umsätze` gibt es kein `Bezahlt`, `Offen`, `Fällig am`, `Menge (
 | Storemarge | formula € | `fldLiob1fyDDfxfgj` |
 | Verrechnet mit | link → Umsätze (seit 2026-12-13) | `fld5u0P7pFy6PooUF` |
 | Verrechnet am | lookup (← Umsätze.Datum, seit 2026-12-13) | `fldyKIqOCXljBzLcL` |
+| Bestandsprüfung | link → Bestandsprüfungen (seit 2026-12-17) | `fldWUK38MI1PwTiqH` |
 
 *Neu ziehen: `list_tables_for_base` → Gutschriften; Formeln via `get_table_schema`.*
 
 ## 🟣 Make-Zugriff (Stand 2026-11-09)
 
-Make schreibt **7** Felder und liest **8**, alle in `[Process] Lexware Voucher (Refund · Store)` (8450345) und `[Notify] Telegram Channels` (6862968). Eines davon matcht Make über den Klartext-Namen — es trägt den 🟣-Marker in der Feldbeschreibung der Base und darf nicht umbenannt werden.
+Make schreibt **8** Felder und liest **8**, alle in `[Process] Lexware Voucher (Refund · Store)` (8450345) und `[Notify] Telegram Channels` (6862968). Eines davon matcht Make über den Klartext-Namen — es trägt den 🟣-Marker in der Feldbeschreibung der Base und darf nicht umbenannt werden.
 
 ### Namens-gekoppelt — trägt den 🟣-Marker am Feld
 
@@ -76,7 +79,7 @@ Make schreibt **7** Felder und liest **8**, alle in `[Process] Lexware Voucher (
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
 
-**Make schreibt:** `Status` · `Hinweis` · `Vertriebler` · `Store` · `Konditionen` · `Lexware ID`  
+**Make schreibt:** `Status` · `Hinweis` · `Vertriebler` · `Store` · `Konditionen` · `Lexware ID` · `Bestandsprüfung` (8450345 „Create credit note“, seit 17.12.2026)  
 **Make liest:** `Status` · `Gutschriftspositionen` (8450345 „Verdict“) · `Belege` (8450345 „Reload credit note (by number)“, für „Document exists?“ und „Read document (by ID)“, Nachtrag 2026-11-12) · `Vertriebler` · `Store` · `Nettobetrag` · `Provision` (6862968 „Map event“) · `Verrechnet mit` (8450345 Dedup-Suche, entscheidet über `task.jtl_refund`; 6633991 „Read credit notes (by number)“ zusammen mit `Store`, seit 13.12.2026). `Verrechnet mit` schreibt Make nur über das Rückfeld `Umsätze.Verrechnete Gutschriften`.
 
 Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über die Feld-ID, Umbenennen ist folgenlos. **Löschen oder Umtypisieren bricht Make dagegen sehr wohl.**
