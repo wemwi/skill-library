@@ -7,7 +7,7 @@ description: >-
   auch bei reinen Fragen. Trigger: Umsätze, Lieferungen, Bestandsprüfungen, Vertriebler,
   Provision, Gutschriften, Leistungsdatum, Belegeingang, Lexware-Sync.
 metadata:
-  version: "1.69.0"
+  version: "1.69.1"
 ---
 
 # selectedleafs · POS Operations
@@ -28,7 +28,7 @@ Ein Beleg wandert von der Post bis zum Saldo durch sechs Systeme. Jedes hat **ei
 
 | Layer | Rolle | schreibt |
 |---|---|---|
-| **JTL** | Warenwirtschaft (Quelle der Ausgangsrechnung) | — (Quelle) |
+| **JTL** | Warenwirtschaft (Quelle der Ausgangsrechnung); Lager, Druckvorlagen, Formeln: `selectedleafs-jtl` | — (Quelle) |
 | **Mail-Ingress** (Proton / JTL) | Belege kommen per Mail herein | — (Transport) |
 | **Lexware** | Buchhaltung, Belege, Zahlstatus; Vertriebler = **Kreditor/Lieferant** | Belege, Zahlungen |
 | **Shopify** | Store-/Produkt-Layer (`liftr_store`-Metaobjekt) | Store-/Produktstamm |
