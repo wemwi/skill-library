@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.81.0](https://github.com/wemwi/skill-library/compare/v6.80.0...v6.81.0) (2026-12-17)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Leftovers ersetzt unvollständige Prüfung desselben Stores (leftovers-2) ([#452](https://github.com/wemwi/skill-library/issues/452)) ([1e0639e](https://github.com/wemwi/skill-library/commit/1e0639e67dc6a3e2d481dc5ca7e3d9f868149774))
+
 ## [6.80.0](https://github.com/wemwi/skill-library/compare/v6.79.2...v6.80.0) (2026-12-16)
 
 
