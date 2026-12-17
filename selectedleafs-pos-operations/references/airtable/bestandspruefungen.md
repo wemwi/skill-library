@@ -33,7 +33,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 - **Dedup über `ID`** (Store-Nr + Prüfdatum): zwei Prüfungen desselben Stores am selben Tag kollidieren bewusst.
 - **`[Maintain] Inventory Check Reminder` (→ `inventory.due`) nutzt denselben Präfix als Sortier-Schlüssel:** jüngste Prüfung je Store per `FIND("BSP-{JTL}-", {ID}) = 1` + Sort `ID` **desc**, max 1 — weil das Datum im `ID` steckt, ist `ID` desc = Datum desc innerhalb des Stores (kein separates Datumsfeld nötig).
 - Nur **positive** Differenzen fließen in den `Nettoverkaufswert` (Schwund); Mehrbestand wird nicht als negativer Wert gezählt (siehe [[bestandspruefungspositionen]]).
-- **Teilgebucht / Ungültig mit `Offene Korrekturen` > 0** heißt: offene Zählzeilen warten auf die Korrektur (keine Vertriebler-Aufgabe, neu hochladen hilft nicht). Ungültig entsteht auch, wenn der SOLL-Abgleich alle Kratom-Zeilen anhält und nur Display/Vitrine gebucht sind.
+- **Teilgebucht / Ungültig mit `Offene Korrekturen` > 0** heißt: offene Zählzeilen warten auf die Korrektur (keine Vertriebler-Aufgabe, denselben Beleg neu hochladen hilft nicht). Ein neues Bestandsprotokoll desselben Stores ersetzt die Prüfung samt Korrekturen (seit 06.12.2026, `[Process] Upload Voucher (Leftovers)` → [[scenarios]]). Ungültig entsteht auch, wenn der SOLL-Abgleich alle Kratom-Zeilen anhält und nur Display/Vitrine gebucht sind.
 - Die View **„Korrektur (make.com)“** (Filter `Korrekturen buchen` ist an) ist Trigger-Scope eines Webhooks — nicht umfiltern oder umbenennen ([[operations]]).
 
 ## Feld-Block (Stand 2026-08-15 · `list_tables_for_base`)
@@ -64,7 +64,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 
 ## 🟣 Make-Zugriff (Stand 2026-08-21 · Live-Scan aller 17 Szenarien)
 
-Make schreibt **9** Felder und liest **11** (Nachtrag 2026-11-02: `Poster im Schaufenster`; Stand 06.11.2026: schreibt `Korrekturen buchen` und liest `Hinweis`, `Bestandsprüfungspositionen`, `Bestandsprüfungskorrekturen` in `[Process] Manual Action (Inventory Correction)` 8413130; der Notify-Hub liest `Unklar`; `Nachtrag` entfällt). 2 davon matcht Make über den Klartext-Namen — sie tragen den 🟣-Marker in der Feldbeschreibung der Base und dürfen nicht umbenannt werden.
+Make schreibt **9** Felder und liest **12** (seit 06.12.2026 auch `Offene Korrekturen` in 8495399; Nachtrag 2026-11-02: `Poster im Schaufenster`; Stand 06.11.2026: schreibt `Korrekturen buchen` und liest `Hinweis`, `Bestandsprüfungspositionen`, `Bestandsprüfungskorrekturen` in `[Process] Manual Action (Inventory Correction)` 8413130; der Notify-Hub liest `Unklar`; `Nachtrag` entfällt). 3 davon matcht Make über den Klartext-Namen (seit 06.12.2026 auch `Offene Korrekturen`) — sie tragen den 🟣-Marker in der Feldbeschreibung der Base und dürfen nicht umbenannt werden.
 
 ### Namens-gekoppelt — trägt den 🟣-Marker am Feld
 
@@ -74,6 +74,9 @@ Make schreibt **9** Felder und liest **11** (Nachtrag 2026-11-02: `Poster im Sch
 - **`Status`** — 🟣 `make.com (KEY · Options)` · singleSelect · `fldVx19XWUNiag4yJ`  
   {Status} != "Ungültig". Szenarien: 6633991; 8413130 vergleicht und schreibt die Optionsnamen (Teilgebucht · Abgeschlossen · Ungültig · In Bearbeitung) im Code „Parse corrections“ / „Close corrections“; 8495399 vergleicht „In Bearbeitung“ im Code „Pick leftovers“ und löscht nur solche Zeilen (seit 10.11.2026); 6633991 vergleicht „Abgeschlossen“ und „Teilgebucht“ im Code „Assign inventory check“ (seit 11.11.2026); 8511487 vergleicht dieselben im Code „Pick invoices to retry“ und stößt nur dann Rechnungen neu an (seit 11.11.2026).  
   ⚠ Feldname **und** Optionsnamen sind eingefroren — beides bricht den Match still.
+- **`Offene Korrekturen`** — 🟣 `make.com (KEY · Name)` · count · `fldz9mqyh2MZAaru9` (Marker seit 06.12.2026, live geprüft 17.12.2026)  
+  `{Offene Korrekturen} > 0` in „Find incomplete checks“ von 8495399 (filterByFormula). Szenarien: 8495399.  
+  ⚠ Umbenennen bricht laut: Leftovers scheitert, der Verteiler meldet es.
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
 
