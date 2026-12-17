@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.82.0](https://github.com/wemwi/skill-library/compare/v6.81.0...v6.82.0) (2026-12-17)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Gutschrift mit Bestandsprüfung verknüpft (1.69.0) ([#454](https://github.com/wemwi/skill-library/issues/454)) ([3e98490](https://github.com/wemwi/skill-library/commit/3e9849096515209a2e5c0203d6813259a83c867c))
+
 ## [6.81.0](https://github.com/wemwi/skill-library/compare/v6.80.0...v6.81.0) (2026-12-17)
 
 
