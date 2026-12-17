@@ -34,7 +34,7 @@ Drei Bausteine, situationsabhängig:
 | Fehler im Dispatcher selbst (seit 01.12.2026) | Suche scheitert: Störung, Lauf endet (`Stop`), kein Hinweis. Belegtyp stempeln scheitert: Hinweis „Mahnlauf nicht gestartet“ bzw. „Buchung abgebrochen (Stamp date + type)“, Störung, nächster Beleg. Hinweis des Kopf-Lesers nicht geschrieben: nur Störung, der Beleg bleibt in der Inbox. Nichts parkt | Suche: Hinweis eines wartenden Belegs setzen und wieder leeren; sonst wie oben über den Beleg |
 | Meldung ohne Beleg (leere Inbox) | Normalfall, z. B. mehrere Meldungen je Beleg: Filter „Has document“ beendet den Lauf still nach der Suche | keiner |
 
-- **Zurücksetzen** heißt immer dasselbe: Hinweis leeren und Belegtyp auf Unbekannt. Die View „Inbox (make.com)“ verlangt beides.
+- **Zurücksetzen** heißt immer dasselbe: Hinweis leeren und Belegtyp auf Unbekannt. Die View „Inbox (make.com)“ verlangt beides. Wer dabei den `Anhang` ersetzt, leert auch `Belege.Code` (sonst gilt der Code des alten Scans, → [[belege]]).
 - **Nie „erneut hochladen“:** Ein zweiter Beleg desselben Dokuments bucht daneben oder endet als Duplikat.
 - **Reste räumt der Neulauf weg.** Ein Abbruch mitten im Schreiben lässt Zeilen mit Status In Bearbeitung stehen, deren Positionen sofort im Bestand zählen (Rollups ohne Statusfilter). `[Process] Upload Voucher (Leftovers)` entfernt sie vor dem Worker. In Bearbeitung heißt damit: läuft gerade oder ist Rest. Eine solche Zeile ohne laufenden Lauf ist ein Befund.
 - **Der Hinweis am Beleg** nennt Stufe, Fehler und den Neuanstoß-Satz, derselbe Satz steht in der Zeile „Folge“ von `error.sync_aborted`.
