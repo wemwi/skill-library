@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.83.0](https://github.com/wemwi/skill-library/compare/v6.82.0...v6.83.0) (2026-12-17)
+
+
+### Features
+
+* **selectedleafs-jtl:** Skill JTL-Wawi aufnehmen, Verweis in pos-operations ([#456](https://github.com/wemwi/skill-library/issues/456)) ([d6aa03e](https://github.com/wemwi/skill-library/commit/d6aa03ef2311fd06ab5c5d4278ebc506c5b90612))
+
 ## [6.82.0](https://github.com/wemwi/skill-library/compare/v6.81.0...v6.82.0) (2026-12-17)
 
 
