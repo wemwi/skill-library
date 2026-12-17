@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.84.0](https://github.com/wemwi/skill-library/compare/v6.83.0...v6.84.0) (2026-12-17)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Kopfdaten aus QR-Code (Belege.Code, Header/Dispatch), 1.70.0 ([#458](https://github.com/wemwi/skill-library/issues/458)) ([71c087e](https://github.com/wemwi/skill-library/commit/71c087ebc8dfba515d92de52c145218ae31f660a))
+
 ## [6.83.0](https://github.com/wemwi/skill-library/compare/v6.82.0...v6.83.0) (2026-12-17)
 
 
