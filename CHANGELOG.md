@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.85.0](https://github.com/wemwi/skill-library/compare/v6.84.0...v6.85.0) (2026-12-18)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Verwaltungs-Blätter nachziehen, 1.71.0 ([#460](https://github.com/wemwi/skill-library/issues/460)) ([a974593](https://github.com/wemwi/skill-library/commit/a9745932d0c6109ec7d9c4fd339292235f78863b))
+
 ## [6.84.0](https://github.com/wemwi/skill-library/compare/v6.83.0...v6.84.0) (2026-12-17)
 
 
