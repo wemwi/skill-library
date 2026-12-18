@@ -2,7 +2,7 @@
 
 > Zeigt pro Anlass, **was in welchen Channel gepostet wird** — mit **ausgefüllten Beispielwerten** statt Token. Alle Familien auf **Runde 26 (Stand 2026-08-18)**; die Operations-Texte der Mitteilungs-Blätter (Kacheln, Schritte, Verlauf) **Stand 2026-12-15**, mit dem Code des Hubs („Map event“ und „Build text“, live gelesen 15.12.2026) und den Beispieldaten unten gerendert. Infozeilen sind in den Live-Templates durchgängig kursiv (Q1), die Betreffzeile fett; hier plain gerendert, Fettes im Text als `**…**`.
 >
-> Die **Wortlaut-Templates** (mit Token) sind die Text-SSoT in [[catalog]]; die **Mechanik** (Renderer, Token-Regeln, Channels) steht in [[notify]]. Hier steht keine Wahrheit, sondern die *Ansicht*. Katalog und Landkarte des Hubs sind seit 30.11.2026 angeglichen; die Statusangaben unten (`gebaut · … ausstehend`) stammen teils aus der Bauzeit und sind nicht alle nachgezogen, im Zweifel gilt das Live-Szenario.
+> Die **Wortlaut-Templates** (mit Token) sind die Text-SSoT in [[catalog]]; die **Mechanik** (Renderer, Token-Regeln, Channels) steht in [[notify]]. Hier steht keine Wahrheit, sondern die *Ansicht*. Katalog und Landkarte des Hubs sind seit 30.11.2026 angeglichen; seit 18.12.2026 nachgezogen auf die Verwaltungs-Blätter (make-library PR 29: `store.model_changed` entfällt, Texte von Stufe, Probezeit, Abrechnung wechseln, Jahresbonus, Gutschrift korrigieren, Produkt-Sync und Rückholung); die Statusangaben unten (`gebaut · … ausstehend`) stammen teils aus der Bauzeit und sind nicht alle nachgezogen, im Zweifel gilt das Live-Szenario.
 
 **Beispieldaten:** Vertriebler `Max Berger` · Store `Kiosk Nordstern` (JTL-Kundennummer `10132`) · Stadtteil `Linden` · `30449 Hannover` · `Limmerstraße 12` · Lieferung `UL-10042-1` · Rechnung `RG-10128-1` (12.08.2026, fällig 26.08.2026) · Nettoverkaufswert `248,50 €` · Gesamtkosten `96,00 €` · Kostenanteil `28,80 €` · `60 Einheiten` · Bestandsdifferenz `12 Einheiten` / `41,00 €` · Nettoumsatz `312,40 €` · Provision `46,86 €` · Ertrag `78,10 €` · offener Saldo `134,20 €` · Auszahlung `150,00 €`.
 
@@ -42,14 +42,14 @@ Google Maps öffnen → https://maps.google.com/…
 ```
 **Begleitend** → 👉 `task.jtl_missing` · 🛑 `error.store_failed` (kein Stadtteil) · 🛑 `error.sync_aborted` (Verlauf `store`)
 
-### 🏅 `store.tier_reached` — Partnerstufe erreicht · `live 18.11.2026` · NEU
+### 🏅 `store.tier_reached` — Stufe aufgestiegen · `live 18.11.2026` · Titel 18.12.2026
 **Operations** — 📥 Vorgänge · 586
 ```
-🏅 Partnerstufe erreicht
+🏅 Stufe aufgestiegen
 Kiosk Nordstern · Silber
 
 Stufe: Silber (vorher Bronze)
-Jahresbonus: 400,00 € (einlösbar 2027)
+Jahresbonus: 400,00 € (einlösbar ab 2027)
 ```
 **Vertriebler** (Stores.Betreut von)
 ```
@@ -61,16 +61,16 @@ Jahresbonus: **400,00 €**
 **Begleitend** → 👉 `task.partner_tier` (zweite Meldung)
 *Emitter: `[Maintain] Partner Tier Check`.*
 
-### 🏅 `store.tier_adjusted` — Partnerstufe angepasst · `live 18.11.2026` · NEU
+### 🏅 `store.tier_adjusted` — Stufe abgestiegen · `live 18.11.2026` · Titel 18.12.2026
 **Operations** — 📥 Vorgänge · 586
 ```
-🏅 Partnerstufe angepasst
+🏅 Stufe abgestiegen
 Kiosk Nordstern · Bronze
 
 Stufe: Bronze (vorher Gold)
-Jahresbonus: 150,00 € (einlösbar 2027)
+Jahresbonus: 150,00 € (einlösbar ab 2027)
 ```
-**Vertriebler** (Stores.Betreut von): Kopf wie Operations, darunter „Vorher: Gold“ und „Jahresbonus: **150,00 €**“. Bei „Keine Stufe“ ohne Bonuszeile.
+**Vertriebler** (Stores.Betreut von): Kopf „🏅 Partnerstufe angepasst“, darunter „Vorher: Gold“ und „Jahresbonus: **150,00 €**“. Bei „Keine Stufe“ ohne Bonuszeile.
 **Begleitend** → 👉 `task.partner_tier` (zweite Meldung)
 *Emitter: `[Maintain] Partner Tier Check`, am 01.01. oder nach einem Storno.*
 
@@ -79,8 +79,6 @@ Jahresbonus: 150,00 € (einlösbar 2027)
 ```
 ✅ Probezeit bestanden
 Kiosk Nordstern · Linden-Nord
-
-Erste Lieferung: 17.09.2026
 ```
 **Vertriebler** (Stores.Betreut von)
 ```
@@ -90,19 +88,6 @@ Kiosk Nordstern · Linden-Nord
 Der Store ist jetzt **aktiver Partner**.
 ```
 *Emitter: `[Maintain] Store Probation Check`.*
-
-### 🔁 `store.model_changed` — Modell umgestellt · `live` · NEU
-**Operations** — 📥 Vorgänge · 586
-```
-🔁 Modell umgestellt
-Kiosk Nordstern · Eigenbestand
-
-Abrechnung: Eigenbestand (vorher Kommission)
-Eigenbestand seit: 19.10.2026 (Lieferschein AF-10163-1-001)
-```
-**Vertriebler** — — · **City** — —
-**Begleitend** → 👉 `task.jtl_lock_stock` (zweite Meldung, seit 18.11.2026)
-*Emitter: `[Process] JTL Voucher (Delivery)`, nur beim ersten Lieferschein eines Kommission-Stores; kommt zusammen mit `delivery.note_booked`.*
 
 ### 🤝 `salesperson.created` — Neuer Vertriebler · `live`
 **Operations** — 📥 Vorgänge · 586
@@ -194,7 +179,7 @@ Geliefert am 12.08.2026
 ```
 **Vertriebler** — wie `delivery.booked` („📦 Lieferung erfasst")
 **City** — wie `delivery.booked` (über `[Sync] Airtable to Shopify`, restock)
-**Begleitend** → beim ersten Lieferschein 🔁 `store.model_changed` · **kein** 👉 `task.jtl_stock` (JTL liefert aus dem eigenen Lager)
+**Begleitend** → beim ersten Lieferschein eines Kommission-Stores 👉 `task.jtl_lock_stock` · **kein** 👉 `task.jtl_stock` (JTL liefert aus dem eigenen Lager)
 
 ### 🪧 `delivery.equipment` — Inventar-Lieferung · `live`
 *Reine Ausstattung (Display, Vitrine). `{Inventar}` kommt als ctx vom Liefer-Worker, eine Zeile je Artikel.*
@@ -623,17 +608,17 @@ Fällig am 26.08.2026
 ```
 *Eigener Aufruf aus `[Process] Lexware Voucher (Invoice · Store)`, wenn JTL auf der Rechnung eine Gutschrift verrechnet.*
 
-### 👉 `task.jtl_lock_stock` · `live 18.11.2026` · NEU
+### 👉 `task.jtl_lock_stock` · `live 18.11.2026` · eigene Meldung seit 18.12.2026
 ```
 👉 Abrechnung wechseln (JTL)
 Kiosk Nordstern
 
-Abrechnung: Eigenbestand (vorher Kommission)
+Modell: Eigenbestand (vorher Kommission)
 Eigenbestand seit: 19.10.2026 (Lieferschein AF-10163-1-001)
 • Kunde aktualisieren: Kunden › 10132 › Kundengruppe; Kunden › 10132 › Eigenbestand seit
 • Lager aktualisieren: Lager › Kiosk Nordstern › Auslieferung sperren
 ```
-*Zweite Meldung zu `store.model_changed` (Wechsel auf Eigenbestand).*
+*Eigene Meldung von `[Process] JTL Voucher (Delivery)` beim Wechsel auf Eigenbestand, kommt zusammen mit `delivery.note_booked`; `store.model_changed` entfällt seit 18.12.2026.*
 
 ### 👉 `task.jtl_inventory_count` · `live 18.11.2026` · NEU
 ```
@@ -670,7 +655,8 @@ Erste Lieferung am 20.05.2026
 Kiosk Nordstern · AF-10180-1-001
 
 Jahresbonus: 250,00 € (Restguthaben, brutto)
-• Rechnung erstellen: Kunden › 10132 › Auftrag
+• Auftrag erstellen: Kunden › 10132 › Auftrag
+• Rechnung erstellen: Kunden › 10132 › Rechnung
 
 Geliefert am 03.02.2027
 ```
@@ -718,8 +704,8 @@ Betrag: −14,76 € (inkl. −2,36 € MwSt.)
 • Gutschrift stornieren: Verkauf › RK-10003-1
 • Gutschrift erstellen: Kunden › 10132 › Gutschrift
 
-Abschnitt · Zu viel gutgeschrieben
-Indo Fusion 25g: 10001-002 (3 Stück gutgeschrieben · 1 offen)
+Abschnitt · Abweichende Positionen
+Indo Fusion 25g: 10001-002 (3 in Gutschrift · 1 offen)
 
 ✓ Bestandsprüfung angelegt: in Airtable; Bestandsprüfungen › BSP-10132-2026-08-12 (12.08.2026)
 ✓ Gutschrift erstellt: in JTL; Verkauf › RK-10003-1 (20.08.2026)
@@ -758,7 +744,7 @@ Neu: 2 Produkte (5 Varianten · 5 Preise)
 Geändert: 1 Produkte (0 Varianten · 3 Preise)
 
 • Produkte gelesen: in Shopify; Produkte
-• Produkte aktualisiert: in Airtable; Produkte, Varianten, Preise
+• Produkte übernommen: in Airtable; Produkte · Varianten · Preise
 ```
 **Begleitend** → 🛑 `error.sync_aborted`
 
@@ -882,13 +868,13 @@ Kiosk Nordstern · Auflösung
 ```
 
 ### 🛑 `error.return_failed` · `live 15.12.2026`
-*Gate-Blockade in `[Process] Upload Voucher (Return)`: unklare Positionen, nichts gebucht. Verlauf `rueckholung_gate`.*
+*Gate-Blockade in `[Process] Upload Voucher (Return)`: unklare Positionen, nichts gebucht. Verlauf `rueckholung_gate`. Fehlt einer Position die Grammatur, steht statt des Gewichts „(9 Positionen)“.*
 ```
 🛑 Rückholung nicht angelegt
 BLG-00077 · Buchungsprüfung
 
 Rückholung: 12.08.2026 (RETURN-10132-2026-08-12)
-Volumen: 186 Stück (9 Positionen)
+Volumen: 186 Stück (entspricht 4,65 kg)
 
 Abschnitt · Unklare Positionen
 Pos. 3: 10070-003 (12 Stück · Art.-Nr. unbekannt · Vorschlag 10007-003)

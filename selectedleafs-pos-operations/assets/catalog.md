@@ -1,6 +1,6 @@
 # Nachrichtenkatalog
 
-> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`; nachgezogen auf `lastEdit` 2026-12-15T17:15 nach PR 19 und 17, live gelesen 15.12.2026): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die sechs entfallenen Störungen (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, `error.payment_unmatched`, `error.refund_blocked`) sind seit 15.12.2026 abends auch aus der Landkarte gelöscht (50 Schlüssel).
+> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`; nachgezogen auf `lastEdit` 2026-12-15T17:15 nach PR 19 und 17, live gelesen 15.12.2026): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die sechs entfallenen Störungen (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, `error.payment_unmatched`, `error.refund_blocked`) sind seit 15.12.2026 abends auch aus der Landkarte gelöscht (50 Schlüssel). **Seit 18.12.2026 (Verwaltungs-Blätter W34–W72, make-library PR 29):** `store.model_changed` entfällt (49 Schlüssel), der Wechsel auf Eigenbestand steht nur noch in `task.jtl_lock_stock`; Texte von `store.tier_*`, `store.probation_passed`, `task.jtl_lock_stock`, `task.bonus_redeem`, `task.jtl_refund_fix`, `sync.products` und `error.return_failed` nachgezogen.
 > **Quelle des Wortlauts ist die Landkarte live.** Neue oder geänderte Texte gehen per Import-JSON in „Map event“ und im selben Zug hierher. Weichen beide ab, gewinnt die Landkarte, und diese Datei wird nachgezogen.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
@@ -41,14 +41,14 @@ Stadtteil: {Stadtteil} ({Stadt})
 ```
 
 ### `store.tier_reached` · NEU 18.11.2026
-*`[Maintain] Partner Tier Check`, Stores.Stufe gestiegen und schon gesetzt. id = Store, Vertriebler aus `Stores.Betreut von`, `tokens`: Stufe, Vorher, Bonus (geld, brutto: Bonus der neuen Stufe, keine Differenz), seit 15.12.2026 Folgejahr (Jahr, ab dem der Bonus einlösbar ist; ohne Folgejahr fällt die Klammer weg). Aufgabe: `task.partner_tier`.*
+*`[Maintain] Partner Tier Check`, Stores.Stufe gestiegen und schon gesetzt. id = Store, Vertriebler aus `Stores.Betreut von`, `tokens`: Stufe, Vorher, Bonus (geld, brutto: Bonus der neuen Stufe, keine Differenz), seit 15.12.2026 Folgejahr (Jahr, ab dem der Bonus einlösbar ist; ohne Folgejahr fällt die Klammer weg). Aufgabe: `task.partner_tier`. Titel für Operations seit 18.12.2026 „Stufe aufgestiegen“, „einlösbar ab“.*
 **Operations**
 ```
-🏅 Partnerstufe erreicht
+🏅 Stufe aufgestiegen
 <i>{Store} · {Stufe}</i>
 
 Stufe: {Stufe} (vorher {Vorher})
-{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar {Folgejahr})
+{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar ab {Folgejahr})
 ```
 **Vertriebler**
 ```
@@ -59,14 +59,14 @@ Stufe: {Stufe} (vorher {Vorher})
 ```
 
 ### `store.tier_adjusted` · NEU 18.11.2026
-*Wie `store.tier_reached`, Stores.Stufe gesunken (01.01. oder Storno). Bonus leer bei „Keine Stufe“, dann entfällt die Zeile. „angepasst“ statt „gesunken“: neutral, auch für den Vertriebler.*
+*Wie `store.tier_reached`, Stores.Stufe gesunken (01.01. oder Storno). Bonus leer bei „Keine Stufe“, dann entfällt die Zeile. Für den Vertriebler „angepasst“ statt „gesunken“ (neutral); Operations seit 18.12.2026 „Stufe abgestiegen“.*
 **Operations**
 ```
-🏅 Partnerstufe angepasst
+🏅 Stufe abgestiegen
 <i>{Store} · {Stufe}</i>
 
 Stufe: {Stufe} (vorher {Vorher})
-{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar {Folgejahr})
+{gesetzt Bonus}Jahresbonus: {Bonus} (einlösbar ab {Folgejahr})
 ```
 **Vertriebler**
 ```
@@ -78,13 +78,11 @@ Vorher: {Vorher}
 ```
 
 ### `store.probation_passed` · NEU 19.11.2026
-*`[Maintain] Store Probation Check`, Stores.Status von Probezeit auf Aktiv gesetzt (2. bezahlte Rechnung). id = Store, Vertriebler aus `Stores.Betreut von`, Felder `Bezahlte Rechnungen` und `Erste Warenlieferung` aus Stores.*
+*`[Maintain] Store Probation Check`, Stores.Status von Probezeit auf Aktiv gesetzt (2. bezahlte Rechnung). id = Store, Vertriebler aus `Stores.Betreut von`, Felder `Bezahlte Rechnungen` und `Erste Warenlieferung` aus Stores. Seit 18.12.2026 ohne Zeile „Erste Lieferung“: Nettoumsatz und Volumen seit der ersten Lieferung zeigt die App als Kacheln.*
 **Operations**
 ```
 ✅ Probezeit bestanden
 <i>{Store} · {Stadtteil}</i>
-
-Erste Lieferung: {Erste Warenlieferung}
 ```
 **Vertriebler**
 ```
@@ -93,18 +91,6 @@ Erste Lieferung: {Erste Warenlieferung}
 
 Der Store ist jetzt <b>aktiver Partner</b>.
 ```
-
-### `store.model_changed` · NEU 05.11.2026
-*Hängt am Store (`id` = Store); `{Modell}`, `{Vorher}`, `{Lieferschein}` und seit 15.12.2026 `{Datum}` (Datum des Lieferscheins) kommen als ctx von `[Process] JTL Voucher (Delivery)` (erster Lieferschein eines Kommission-Stores; bis zum Ausbau des Lieferschein-Teils trägt auch `[Process] Upload Voucher (Delivery)` den Aufruf).*
-**Operations**
-```
-🔁 Modell umgestellt
-<i>{Store} · {Modell}</i>
-
-Abrechnung: {Modell} (vorher {Vorher})
-Eigenbestand seit: {Datum} (Lieferschein {Lieferschein})
-```
-*Begleitend (seit 18.11.2026): `task.jtl_lock_stock` als zweite Meldung (`task_key`).*
 
 ### `salesperson.created`
 **Operations**
@@ -649,14 +635,14 @@ Schritte · Barzahlung
 <i>Fällig am {⚙ Fällig am}</i>
 ```
 
-### `task.jtl_lock_stock` · NEU 18.11.2026
-*Zweite Meldung zu `store.model_changed` (`task_key`), hängt am Store.*
+### `task.jtl_lock_stock` · NEU 18.11.2026 · eigene Meldung seit 18.12.2026
+*`[Process] JTL Voucher (Delivery)`, erster Lieferschein eines Kommission-Stores (Wechsel auf Eigenbestand). Seit 18.12.2026 eigene Meldung (`key`), `store.model_changed` entfällt. Hängt am Store, ctx: Modell, Vorher, Lieferschein, Datum.*
 **Operations**
 ```
 👉 Abrechnung wechseln (JTL)
 <i>{Store}</i>
 
-Abrechnung: {Modell} (vorher {Vorher})
+Modell: {Modell} (vorher {Vorher})
 Eigenbestand seit: {Datum} (Lieferschein {Lieferschein})
 • Kunde aktualisieren: Kunden › {Kundennummer} › Kundengruppe; Kunden › {Kundennummer} › Eigenbestand seit
 • Lager aktualisieren: Lager › {Store} › Auslieferung sperren
@@ -712,7 +698,8 @@ Erst {Bezahlte Rechnungen} von 2 Rechnungen bezahlt. Bitte stimm mit Joscha ab, 
 <i>{Store} · {ID}</i>
 
 Jahresbonus: {Guthaben} (Restguthaben, brutto)
-• Rechnung erstellen: Kunden › {Kundennummer} › Auftrag
+• Auftrag erstellen: Kunden › {Kundennummer} › Auftrag
+• Rechnung erstellen: Kunden › {Kundennummer} › Rechnung
 
 <i>Geliefert am {Datum}</i>
 ```
@@ -769,7 +756,7 @@ Betrag: {Betrag} (inkl. {MwSt} MwSt.)
 • Gutschrift stornieren: Verkauf › {ID}
 • Gutschrift erstellen: Kunden › {Kundennummer} › Gutschrift
 
-{gesetzt Positionen}Abschnitt · Zu viel gutgeschrieben
+{gesetzt Positionen}Abschnitt · Abweichende Positionen
 {Positionen}
 ```
 
@@ -786,7 +773,7 @@ Neu: {a} Produkte ({c} Varianten · {f} Preise)
 Geändert: {b} Produkte ({d} Varianten · {e} Preise)
 
 • Produkte gelesen: in Shopify; Produkte
-• Produkte aktualisiert: in Airtable; Produkte, Varianten, Preise
+• Produkte übernommen: in Airtable; Produkte · Varianten · Preise
 ```
 
 ### `sync.stores` · Runde 26: R24-Streichung zurückgenommen
@@ -842,13 +829,14 @@ Geändert: {Geändert} Sorten ({Neu} neu · {Entfernt} entfernt)
 ```
 
 ### `error.return_failed` · NEU 05.11.2026 · Wortlaut 15.12.2026
-*Hängt an `Belege` (`{ID}` = BLG-Nummer), Verlauf fest `rueckholung_gate`. Nur noch unklare Positionen (Gate von `[Process] Upload Voucher (Return)`); Resolver, Store, Vertriebler und Kondition melden `error.sync_aborted`. `tokens`: Rückholdatum, Rückholnummer, Stück, Anzahl, Prüfnummer, Positionen (eine Zeile je unklare Position: Menge, Gelesenes, Grund, Vorschlag).*
+*Hängt an `Belege` (`{ID}` = BLG-Nummer), Verlauf fest `rueckholung_gate`. Nur noch unklare Positionen (Gate von `[Process] Upload Voucher (Return)`); Resolver, Store, Vertriebler und Kondition melden `error.sync_aborted`. `tokens`: Rückholdatum, Rückholnummer, Stück, Anzahl, seit 18.12.2026 Gewicht (kg, Σ Menge × Grammatur der zugeordneten Positionen, leer, wenn einer die Grammatur fehlt), Prüfnummer, Positionen (eine Zeile je unklare Position: Menge, Gelesenes, Grund, Vorschlag).*
 ```
 🛑 Rückholung nicht angelegt
 <i>{ID} · Buchungsprüfung</i>
 
 Rückholung: {Rückholdatum} ({Rückholnummer})
-Volumen: {Stück} Stück ({Anzahl} Positionen)
+{gesetzt Gewicht}Volumen: {Stück} Stück (entspricht {Gewicht} kg)
+{leer Gewicht}Volumen: {Stück} Stück ({Anzahl} Positionen)
 
 Abschnitt · Unklare Positionen
 {Positionen}
