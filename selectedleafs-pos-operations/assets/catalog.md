@@ -601,11 +601,12 @@ Erstkontakt: {Vertriebler} (angelegt am {Heute})
 👉 Zahlung setzen (JTL)
 <i>{Store} · {ID}</i>
 
+Zahlbetrag: {Zahlbetrag}
 • Zahlung setzen: Verkauf › {ID}
 
 <i>Bezahlt am {Zahldatum}</i>
 ```
-*Wortlaut an die Landkarte angeglichen 30.11.2026: `{Zahldatum}` statt `{Datum}`, kommt im ctx von `invoice.paid` (`task_key`, → [[notify]]).*
+*Wortlaut an die Landkarte angeglichen 30.11.2026: `{Zahldatum}` statt `{Datum}`, kommt im ctx von `invoice.paid` (`task_key`, → [[notify]]). Seit 21.12.2026 auch bei Teilzahlung (Sender `[Process] Lexware Payment (Invoice · Store)`) und mit `{Zahlbetrag}` (Geld, Betrag dieser Zahlung): Die App zeigt ihn als zweite Kachel „Zahlbetrag“ statt des Rechnungsbetrags.*
 
 ### `task.jtl_refund` · NEU 08.11.2026
 **Operations**

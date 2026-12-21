@@ -572,11 +572,12 @@ Kiosk Nordstern · RETURN-10132-2026-08-12
 Zurückgeholt am 12.08.2026
 ```
 
-### 👉 `task.jtl_payment` · `gebaut · Reimport 6633991 ausstehend` · NEU
+### 👉 `task.jtl_payment` · `live 21.12.2026`
 ```
 👉 Zahlung setzen (JTL)
 Kiosk Nordstern · RG-10128-1
 
+Zahlbetrag: 202,30 €
 • Zahlung setzen: Verkauf › RG-10128-1
 
 Bezahlt am 24.08.2026
