@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.86.0](https://github.com/wemwi/skill-library/compare/v6.85.0...v6.86.0) (2026-12-21)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** JTL-Aufgabe bei Teilzahlung und Zahlbetrag, 1.72.0 ([#462](https://github.com/wemwi/skill-library/issues/462)) ([8734b74](https://github.com/wemwi/skill-library/commit/8734b7405ed131d5b9ccff10f88e0517dfea05bb))
+
 ## [6.85.0](https://github.com/wemwi/skill-library/compare/v6.84.0...v6.85.0) (2026-12-18)
 
 
