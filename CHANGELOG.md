@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.86.1](https://github.com/wemwi/skill-library/compare/v6.86.0...v6.86.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Upload-Kette ohne Mahnungs-Route und Lieferschein-Zweig ([#464](https://github.com/wemwi/skill-library/issues/464)) ([ca19f1f](https://github.com/wemwi/skill-library/commit/ca19f1fb6400cc3f128cd90cc73ecfd1260b6d8c))
+
 ## [6.86.0](https://github.com/wemwi/skill-library/compare/v6.85.0...v6.86.0) (2026-12-21)
 
 
