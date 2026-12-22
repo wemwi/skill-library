@@ -13,7 +13,7 @@ Ein PDF je Belegtyp, benannt nach dem Belegtyp. Maßstab ist die Options-Liste v
 | `bestandsprotokoll.pdf` | Bestandsprotokoll (alter JTL-Druck) | `[Process] Upload Voucher (Inventory)` |
 | `bestandsprotokoll-frei.pdf` | Bestandsprotokoll (freies Formular, BLG-00182) | `[Process] Upload Voucher (Inventory)` |
 | `ausgangsrechnung.pdf` | Ausgangsrechnung | `[Process] Lexware Voucher (Invoice · Store)` |
-| `lieferschein.pdf` | Lieferschein (BLG-00181) | `[Process] Upload Voucher (Delivery)` |
+| `lieferschein.pdf` | Lieferschein (BLG-00181) | `[Process] JTL Voucher (Delivery)` |
 | `gutschrift.pdf` | Gutschrift (RK-10002-1, BLG-00198) | `[Process] Lexware Voucher (Refund · Store)` |
 | fehlt noch | Eingangsrechnung: bisher keine echte in `Belege` oder von einem Vertriebler in Lexware (Stand 09.11.2026) | `[Process] Lexware Voucher (Invoice · Salesperson)` |
 | `zahlungserinnerung.pdf` | Zahlungserinnerung | `[Process] Payment Reminder (Store)` |
