@@ -64,7 +64,7 @@ Die Registrierungs-Liste steht im Modul „Compare target and actual“ (nirgend
 Views sind **load-bearing**, nicht Kosmetik:
 
 - Die **Belege-Views** „Inbox (make.com)“ und „Inbox JTL (make.com)“ treiben die Gateway-Trigger von `[Dispatch] Upload Voucher` und `[Dispatch] JTL Voucher`.
-- Die View **„Wartet auf Kundennummer“** auf `Belege` (Filter: `Hinweis` = „Wartet auf Kundennummer“, nach Alter sortiert; seit 07.11.2026) ist der **Wächter** für geparkte Sales-App-Belege eines Stores ohne `Stores.ID`. Freigabe macht die Airtable-Automation **„Belege freigeben, wenn Kundennummer da“** (Stores, Auslöser `ID` nicht leer, Skript leert den Hinweis, ältester zuerst). Ein Beleg, der hier länger als 3 Tage steht, gehört in die Make-Überwachung (Meldung ab 3 Tagen): JTL-Kunde fehlt noch oder der Store wurde abgebrochen.
+- **Geparkte Belege (`Hinweis` = „Wartet auf Kundennummer“) haben keinen Wächter.** Die geplante Airtable-Automation „Belege freigeben, wenn Kundennummer da“ und die View „Wartet auf Kundennummer“ gibt es in der Base nicht (live gelesen 26.12.2026: keine Automation, drei Views an `Belege`). Nach dem Eintragen von `Stores.ID` den Hinweis an den Belegen dieses Stores von Hand leeren, ältester zuerst → [[belege]].
 - Die View **„Inbox (make.com)“** auf `Stores` (Filter: `Hinweis` leer und (`Shopify GID` leer oder `Lexware ID` leer); seit 15.12.2026, vorher `Shopify GID` leer und `Hinweis` leer; live gelesen 15.12.2026) treibt `[Create] Store`: Ein Store ohne Lexware ID kommt auch nach dem GID-Stempel wieder an.
 - Die View **„Inbox (make.com)“** auf `Städte` (Filter: `Shopify GID` leer und `Hinweis` leer; seit 27.11.2026) treibt `[Create] City`.
 - Die View **„Korrektur (make.com)“** auf `Bestandsprüfungen` (Filter: `Korrekturen buchen` ist an) treibt `[Process] Manual Action (Inventory Correction)`; dessen Modul „Load checks to correct“ liest sie zusätzlich per View-ID.
@@ -73,7 +73,7 @@ Views sind **load-bearing**, nicht Kosmetik:
 
 ## Freeze-Invarianten sind disziplin-getragen
 
-Die drei Invarianten (append-only Versionen · INSERT-only Ereignisse · Make-/Formel-Felder unantastbar) sind **nicht strukturell erzwungen** — sie halten durch die Wächter-Views und **einen Bearbeiter**. Definierte INSERT-only-Brüche: siehe `SKILL.md`, Invariante 2. Dort steht auch die einzige Lösch-Ausnahme: `[Process] Upload Voucher (Leftovers)` löscht unfertige Zeilen eines Belegs vor dessen Neulauf. Von Hand werden Ereigniszeilen weiter nicht gelöscht. Wer nur die Zeile löscht, lässt Positionen ohne Eltern zurück, die weiter zählen.
+Die drei Invarianten (append-only Versionen · INSERT-only Ereignisse · Make-/Formel-Felder unantastbar) sind **nicht strukturell erzwungen** — sie halten durch die Wächter-Views und **einen Bearbeiter**. Definierte INSERT-only-Brüche: siehe `SKILL.md`, Invariante 2. Dort stehen auch die Lösch-Ausnahmen: die beiden `(Leftovers)`-Szenarien vor einem Neulauf und die Sales App bei „Beleg löschen“ und „Neu zuordnen“. Von Hand werden Ereigniszeilen weiter nicht gelöscht. Wer nur die Zeile löscht, lässt Positionen ohne Eltern zurück, die weiter zählen.
 
 ## Harte Regeln
 

@@ -68,6 +68,8 @@ Gilt für den offiziellen Figma-Connector (`use_figma`, `get_metadata`, `get_scr
 - **`use_figma` ist transaktional:** Ein Fehler rollt alle Schreibvorgänge des Aufrufs zurück.
 - **Eine Seite je Aufruf:** `figma.setCurrentPageAsync()` je Seite in einem eigenen Aufruf; mehrere Seiten in einem Aufruf führen zu nicht gefundenen Knoten. `page.loadAsync()` lädt Seiten nur teilweise.
 - **`get_metadata` auf einer Komponente** liefert keine Kinder; Unterrahmen direkt abfragen oder `get_design_context` nutzen (vorher figma-design-to-code laden).
+- **Ausgeblendete Unterebenen** fehlen in Exemplaren bei `children`, `findAll` und `query`, solange `figma.skipInvisibleInstanceChildren` nicht im selben Aufruf auf `false` steht (z. B. „Header“ in Screen). Vor jedem Zählen, Umbinden oder Abgleich setzen, sonst wirkt eine Prüfung sauber, die sie nie gesehen hat.
+- **`get_screenshot` liefert höchstens die Originalgröße** des Rahmens. Für mehr Auflösung `node.screenshot({ scale: 2 })`.
 - **Screenshots:** Die Download-Links von `get_screenshot` sind im Workspace gesperrt (Proxy). `get_screenshot` mit Base64-Antwort nutzen oder `node.screenshot()` als Datei ablegen; bei sehr großen Rahmen einzeln.
 - **Automatische Ebenennamen:** Textebenen mit „Auto rename“ übernehmen beim Ändern der Füllung ihren Inhalt als Namen. Skripte merken den Namen vorher und setzen ihn zurück.
 

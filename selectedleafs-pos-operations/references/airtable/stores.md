@@ -16,7 +16,7 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 
 ## Tragende Felder
 
-- **`ID`** (Text) — **JTL-Kundennummer**; trägt den Bestands-Schlüssel (`Bestände.ID = "BST-" & ID & "-" & SKU`). Inhalt nicht umwidmen. Über die Sales App angelegte Stores haben sie zunächst nicht (App: „Kundennummer folgt“, Beleg wird geparkt, → [[belege]]). **Wird `ID` gesetzt (nicht leer), feuert die Airtable-Automation „Belege freigeben, wenn Kundennummer da“** (Auslöser „Datensatz erfüllt Bedingung“, seit 07.11.2026): Sie leert `Hinweis` = „Wartet auf Kundennummer“ an den verknüpften Belegen (Rückfeld `Belege`). Erst die richtige Nummer eintragen — schon ein vorläufiger Wert gibt die Belege frei.
+- **`ID`** (Text) — **JTL-Kundennummer**; trägt den Bestands-Schlüssel (`Bestände.ID = "BST-" & ID & "-" & SKU`). Inhalt nicht umwidmen. Über die Sales App angelegte Stores haben sie zunächst nicht (App: „Kundennummer folgt“, Beleg wird geparkt, → [[belege]]). **Danach den Beleg von Hand freigeben** (Hinweis „Wartet auf Kundennummer“ leeren): Die dafür geplante Airtable-Automation gibt es nicht (live gelesen 26.12.2026, → [[belege]]). Erst die richtige Nummer eintragen, dann freigeben.
 - **`Name`** (Text) — **Restock-Match läuft zeichengenau** hierüber. Umbenennen bricht still.
 - **`Akquise durch`** (Link) — wird **ausschließlich** über den personalisierten Formularlink gesetzt (`prefill` + `hide`, Wert = Record-ID des Vertrieblers). `[Create] Store` prüft es als Pflichtfeld; `[Notify] Telegram Channels` navigiert darüber. **Feld-ID nicht ändern, „Neue Datensätze erlauben" nicht einschalten** (sonst still ein zweiter Vertriebler).
 - **`Shopify GID`** (Metaobjekt-GID, voll inkl. Präfix) · **`Google Place ID`** (baut den Maps-Link der City-Posts; leer ⇒ Namenssuche).
@@ -30,6 +30,7 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 - `Telegram ID` (Lookup ← Stadt) · `Lexware ID` · `Sortiment`/`Paketdienste` (Mehrfachauswahl) · Adress-/Social-Felder.
 - **Stammdaten aus der Sales App (seit 16.12.2026):** Vertriebler und Admin ändern `Bild`, `Sortiment`, `Paketdienste`, `Telefon`, `WhatsApp`, `Instagram`, `Facebook`, `TikTok`, `Webseite`; der Worker schreibt je Speichern genau ein Feld (Social als volle URL, leer = null bzw. []). `Name` und Adresse ändert nur selectedleafs von Hand. Nach Shopify bringt sie `[Sync] Store to Shopify` (Webhook „Stores changed“, unten); bei `Telefon`/`Webseite` gewinnt die Hand, `[Sync] Google Places to Shopify` füllt nur leere Shopify-Felder (→ [[scenarios]]).
 - **Unterlagen (seit 16.12.2026, „Store verifizieren“):** `Personalausweis` und `Gewerbeschein` (Anhänge, freiwillig) reicht der Vertriebler in der App nach, `Unterlagen geprüft am` (Datum) setzt die Verwaltung mit „Geprüft“. **Verifiziert = Datum gesetzt.** „Geprüft“ löscht zugleich den Ausweis, „Ablehnen“ leert beide Anhänge. Nur der Worker schreibt, kein Make.
+- **`Rabatt`** (Prozent, 🟢 `App (KEY · Name)`, seit 22.12.2026) — Partnerrabatt, den die App für die Bruttorechnung nimmt, **solange der Store noch keine Rechnung hat**; danach gilt der Rabatt der letzten Rechnung. Pflegt Joscha, die App liest nur, Make nutzt es nicht.
 - **`Fällig gemeldet am`** (Datum) — **B2-Idempotenz-Marker** von `[Maintain] Inventory Check Reminder` (→ `inventory.due`): der Emitter setzt ihn `= heute`, wenn er den Store als überfällig meldet, und meldet erst wieder, wenn der Marker älter als das wöchentliche Re-Nag-Fenster ist. Nur diese Klingel schreibt hier.
 
 ## Fallstricke
@@ -86,6 +87,11 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 | Personalausweis | multipleAttachments (Nachtrag 2026-12-16) | `fldqEG5qkPKNCqQYa` |
 | Gewerbeschein | multipleAttachments (Nachtrag 2026-12-16) | `flddf1nvEkQQwafsq` |
 | Unterlagen geprüft am | date D/M/YYYY (Nachtrag 2026-12-16) | `fld2PECdAFV8FjSp7` |
+| Rabatt | percent (Nachtrag 2026-12-26) | `fldCty4OEGpwHNHFf` |
+| Betreut von | link → Vertriebler (Nachtrag 2026-12-26) | `fldIDBa2roQeXA4xv` |
+| Erstellt am | createdTime (Nachtrag 2026-12-26) | `fldbmQIG6zMlHQcH4` |
+| SEPA-Mandat | multipleAttachments (Nachtrag 2026-12-26) | `fldelSwT6HdCxj5W8` |
+| Partnervereinbarung | multipleAttachments (Nachtrag 2026-12-26) | `fldQlb22RUwMKthPb` |
 
 *Neu ziehen: `list_tables_for_base` → Stores; Formeln via `get_table_schema`.*
 

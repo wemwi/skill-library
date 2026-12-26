@@ -25,7 +25,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 - **`Poster im Schaufenster`** (Checkbox) — Zeile „Poster“ im freien Bestandsprotokoll (Zahl oder Haken = ja). Der Prüflauf setzt es aus der Lesung von `[Resolve] Inventory Protocol`; kein Artikel, keine Position.
 - **`Bestandsprüfungskorrekturen`** (Link, Rückfeld) — offene Zählzeilen dieser Prüfung als Datensätze → [[bestandspruefungskorrekturen]]. Ersetzt seit 06.11.2026 das Textfeld `Nachtrag` (nach der Übernahme gelöscht).
 - **`Offene Korrekturen`** (Anzahl mit Filter Status Offen oder Abgelehnt) · **`Unklar`** (Formel: „4 Zeilen unklar“ / „1 Zeile unklar“ / leer) — speist die Zeile „⚠️ {Unklar}“ in `inventory.checked` und `inventory.corrected`.
-- **`Korrekturen buchen`** (Checkbox, bis 06.11.2026 `Nachtrag buchen`, gleiches Feld) — Joscha setzt sie (in Airtable oder seit 28.11.2026 im Admin-Bereich der Sales App), `[Process] Manual Action (Inventory Correction)` bucht und nimmt sie zurück. Erneut setzen = erneut versuchen (gebuchte Sorten werden abgelehnt, Gebucht/Verworfen nicht angefasst).
+- **`Korrekturen buchen`** (Checkbox, bis 06.11.2026 `Nachtrag buchen`, gleiches Feld) — „Prüfung abschließen“ in der Sales App (Vertriebler der Prüfung oder Verwaltung) oder die Hand in Airtable setzt sie, `[Process] Manual Action (Inventory Correction)` bucht alles oder nichts und nimmt sie zurück. Erneut setzen = erneut versuchen (schon gebuchte Zeilen mit gleichen Zahlen werden nur auf Gebucht gesetzt).
 - `Datum` (Lookup ← Beleg, EU) · `Store ID` (Lookup ← Stores.ID) · `Positionen` (Count) · `Hinweis`.
 
 ## Fallstricke
@@ -33,7 +33,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 - **Dedup über `ID`** (Store-Nr + Prüfdatum): zwei Prüfungen desselben Stores am selben Tag kollidieren bewusst.
 - **`[Maintain] Inventory Check Reminder` (→ `inventory.due`) nutzt denselben Präfix als Sortier-Schlüssel:** jüngste Prüfung je Store per `FIND("BSP-{JTL}-", {ID}) = 1` + Sort `ID` **desc**, max 1 — weil das Datum im `ID` steckt, ist `ID` desc = Datum desc innerhalb des Stores (kein separates Datumsfeld nötig).
 - Nur **positive** Differenzen fließen in den `Nettoverkaufswert` (Schwund); Mehrbestand wird nicht als negativer Wert gezählt (siehe [[bestandspruefungspositionen]]).
-- **Teilgebucht / Ungültig mit `Offene Korrekturen` > 0** heißt: offene Zählzeilen warten auf die Korrektur (keine Vertriebler-Aufgabe, denselben Beleg neu hochladen hilft nicht). Ein neues Bestandsprotokoll desselben Stores ersetzt die Prüfung samt Korrekturen (seit 06.12.2026, `[Process] Upload Voucher (Leftovers)` → [[scenarios]]). Ungültig entsteht auch, wenn der SOLL-Abgleich alle Kratom-Zeilen anhält und nur Display/Vitrine gebucht sind.
+- **Teilgebucht / Ungültig mit `Offene Korrekturen` > 0** heißt: offene Zählzeilen warten auf die Klärung (in der Sales App, durch den Vertriebler der Prüfung oder die Verwaltung; denselben Beleg neu hochladen hilft nicht). Ein neues Bestandsprotokoll desselben Stores ersetzt die Prüfung samt Korrekturen (seit 06.12.2026, `[Process] Upload Voucher (Leftovers)` → [[scenarios]]). Ungültig entsteht auch, wenn alle Kratom-Zeilen unklar sind und nur Display/Vitrine gebucht sind.
 - Die View **„Korrektur (make.com)“** (Filter `Korrekturen buchen` ist an) ist Trigger-Scope eines Webhooks — nicht umfiltern oder umbenennen ([[operations]]).
 
 ## Feld-Block (Stand 2026-08-15 · `list_tables_for_base`)
@@ -59,6 +59,7 @@ Eine Zeile = eine **Bestandsprüfung** (Soll/Ist-Abgleich) in einem Store, beleg
 | Bestandsprüfungskorrekturen | link → Bestandsprüfungskorrekturen (Nachtrag 2026-11-06) | `fldVAmUqGJ6LAP0T5` |
 | Offene Korrekturen | count, Filter Status Offen/Abgelehnt (Nachtrag 2026-11-06) | `fldz9mqyh2MZAaru9` |
 | Unklar | formula (Nachtrag 2026-11-06) | `fldkjFKD1tV19yrUH` |
+| Gutschriften | link → Gutschriften (Nachtrag 2026-12-26) | `fldnoVhLzcceLcMRu` |
 
 *Neu ziehen: `list_tables_for_base` → Bestandsprüfungen; Formeln via `get_table_schema`.*
 
@@ -75,7 +76,7 @@ Make schreibt **9** Felder und liest **12** (seit 06.12.2026 auch `Offene Korrek
   {Status} != "Ungültig". Szenarien: 6633991; 8413130 vergleicht und schreibt die Optionsnamen (Teilgebucht · Abgeschlossen · Ungültig · In Bearbeitung) im Code „Parse corrections“ / „Close corrections“; 8495399 vergleicht „In Bearbeitung“ im Code „Pick leftovers“ und löscht nur solche Zeilen (seit 10.11.2026); 6633991 vergleicht „Abgeschlossen“ und „Teilgebucht“ im Code „Assign inventory check“ (seit 11.11.2026); 8511487 vergleicht dieselben im Code „Pick invoices to retry“ und stößt nur dann Rechnungen neu an (seit 11.11.2026).  
   ⚠ Feldname **und** Optionsnamen sind eingefroren — beides bricht den Match still.
 - **`Offene Korrekturen`** — 🟣 `make.com (KEY · Name)` · count · `fldz9mqyh2MZAaru9` (Marker seit 06.12.2026, live geprüft 17.12.2026)  
-  `{Offene Korrekturen} > 0` in „Find incomplete checks“ von 8495399 (filterByFormula). Szenarien: 8495399.  
+  `{Offene Korrekturen} > 0` in „Find incomplete checks“ von 8495399 (filterByFormula). Szenarien: 8495399; 8540377 liest es über die Feld-ID (Teilgebucht mit offenen Zeilen zählt nicht für die Rechnung).  
   ⚠ Umbenennen bricht laut: Leftovers scheitert, der Verteiler meldet es.
 
 ### fld-ID-fest — ohne Marker, umbenennungssicher
@@ -87,12 +88,13 @@ Diese Felder tragen bewusst **keinen** Feld-Marker: Make adressiert sie über di
 
 *Ohne jeden Make-Zugriff: 1 von 17 Feldern.*
 
-## 🟢 App-Zugriff (Stand 2026-11-30 · Marker live gelesen)
+## 🟢 App-Zugriff (Stand 2026-12-26 · Code v0.1.365, Marker live gelesen)
 
 - **`Korrekturen buchen`** — 🟢 `App (KEY · Name)` · checkbox · `fldztnClGsTLhYU7t` (Marker seit 28.11.2026)
 - **`Status`** — 🟣 `make.com (KEY · Options)` und 🟢 `App (KEY · Options)` · singleSelect · `fldVx19XWUNiag4yJ` (die App vergleicht die Optionsnamen)
 
-**App schreibt** (Admin-Bereich, seit 28.11.2026): `Korrekturen buchen` = an, frisch gelesen und nur, wenn der Haken noch nicht steht, die Prüfung auf Teilgebucht, Abgeschlossen oder Ungültig steht und es etwas zu buchen gibt (ein IST eingetragen oder eine Zeile verworfen). Das löst `[Dispatch] Manual Action` aus wie ein Haken von Hand; zurück nimmt ihn nur Make.  
-**App liest:** `ID`, `Datum`, `Status`, `Store`, `Vertriebler`, `Beleg`, `Bestandsprüfungspositionen`, `Hinweis`, `Bestandsprüfungskorrekturen`, `Unklar`.
+**App schreibt** („Prüfung abschließen“, Vertriebler der Prüfung und Verwaltung): `Korrekturen buchen` = an, frisch gelesen und nur, wenn der Haken noch nicht steht, die Prüfung auf Teilgebucht, Abgeschlossen oder Ungültig steht, mindestens eine Zeile änderbar ist (Offen, Abgelehnt oder leer) und **jede** davon ein `IST` hat. Das löst `[Dispatch] Manual Action` aus wie ein Haken von Hand; zurück nimmt ihn nur Make.  
+**App löscht** eine Prüfung mit Status Ungültig ohne Positionen zusammen mit ihrem Problem-Beleg oder beim Neu-Zuordnen (→ [[belege]]). Ihre `Bestandsprüfungskorrekturen` löscht sie nicht mit; ohne Prüfung zählen sie nirgends.  
+**App liest:** `ID`, `Datum`, `Status`, `Store`, `Vertriebler`, `Beleg`, `Bestandsprüfungspositionen`, `Hinweis`, `Bestandsprüfungskorrekturen`, `Offene Korrekturen`, `Unklar`, `Nettoverkaufswert`.
 
 Löschen oder Umtypisieren bricht die App.
