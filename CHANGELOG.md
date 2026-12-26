@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.87.0](https://github.com/wemwi/skill-library/compare/v6.86.1...v6.87.0) (2026-12-26)
+
+
+### Features
+
+* **selectedleafs-pos-operations:** Klärung, App-Zugriffe und Rabatt nachziehen, 1.73.0 ([#466](https://github.com/wemwi/skill-library/issues/466)) ([cddbb13](https://github.com/wemwi/skill-library/commit/cddbb133cd3dc7547056c5e2d09080749dc44ef9))
+
 ## [6.86.1](https://github.com/wemwi/skill-library/compare/v6.86.0...v6.86.1) (2026-12-22)
 
 
