@@ -1,6 +1,6 @@
 # Nachrichtenkatalog
 
-> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`; nachgezogen auf `lastEdit` 2026-12-15T17:15 nach PR 19 und 17, live gelesen 15.12.2026): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die sechs entfallenen Störungen (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, `error.payment_unmatched`, `error.refund_blocked`) sind seit 15.12.2026 abends auch aus der Landkarte gelöscht (50 Schlüssel). **Seit 18.12.2026 (Verwaltungs-Blätter W34–W72, make-library PR 29):** `store.model_changed` entfällt (49 Schlüssel), der Wechsel auf Eigenbestand steht nur noch in `task.jtl_lock_stock`; Texte von `store.tier_*`, `store.probation_passed`, `task.jtl_lock_stock`, `task.bonus_redeem`, `task.jtl_refund_fix`, `sync.products` und `error.return_failed` nachgezogen.
+> **Stand 2026-12-15** · angeglichen an die Landkarte live (`[Notify] Telegram Channels` 6862968, Modul 2 „Map event“, Code-Konstanten `MAP` und `VERLAUF`, `lastEdit` 2026-12-15T14:42 nach dem Import der Mitteilungs-Blätter, Repo `wemwi/make-library` PR 16, `src/hub.js`; nachgezogen auf `lastEdit` 2026-12-15T17:15 nach PR 19 und 17, live gelesen 15.12.2026): Jeder Schlüssel der Landkarte mit Sender steht hier mit demselben Wortlaut. Grundlage: Spec Mitteilungs-Blätter 7.2 (Projekt „selectedleafs.com · Technik“, `claude/spec-mitteilungs-blaetter.md`, freigegeben 15.12.2026), davor Runde 26 (2026-08-18). **Q1: Infozeile (Zeile 2) durchgängig kursiv `<i>…</i>`.** Die sechs entfallenen Störungen (`error.reminder_unmatched`, `error.lexware_orphan`, `error.store_partial`, `error.salesperson_failed`, `error.payment_unmatched`, `error.refund_blocked`) sind seit 15.12.2026 abends auch aus der Landkarte gelöscht (50 Schlüssel). **Seit 18.12.2026 (Verwaltungs-Blätter W34–W72, make-library PR 29):** `store.model_changed` entfällt (49 Schlüssel), der Wechsel auf Eigenbestand steht nur noch in `task.jtl_lock_stock`; Texte von `store.tier_*`, `store.probation_passed`, `task.jtl_lock_stock`, `task.bonus_redeem`, `task.jtl_refund_fix`, `sync.products` und `error.return_failed` nachgezogen. **Live gelesen 26.12.2026:** `salesperson.onboarded` (make-library PR 47), `inventory.critical` (Schwelle 1 Woche), Titel von `payout.settled` und `error.return_failed` (PR 48) nachgezogen.
 > **Quelle des Wortlauts ist die Landkarte live.** Neue oder geänderte Texte gehen per Import-JSON in „Map event“ und im selben Zug hierher. Weichen beide ab, gewinnt die Landkarte, und diese Datei wird nachgezogen.
 > Mechanik (Renderer, Token, Channels, Empfänger-Logik) steht in [[notify]] — hier nur die Wortlaute.
 
@@ -100,26 +100,25 @@ Der Store ist jetzt <b>aktiver Partner</b>.
 ```
 
 ### `salesperson.onboarded`
-*Nur Vertriebler, nur in der Sales App (kein Operations-Text). Wortlaut an die Landkarte angeglichen 30.11.2026: Begrüßung in der App statt im Telegram-Chat, Rechnung und neue Stores über „+“ in der App, kein Formularlink mehr.*
+*Nur Vertriebler, nur in der Sales App (kein Operations-Text). Seit 21.12.2026 Wortlaut wie das Blatt „Willkommen“ der App (make-library PR 47); das Blatt zeigt eigene Kacheln und Zeilen, der Make-Text trägt Titel und Push.*
 **Vertriebler**
 ```
-👋 Willkommen bei selectedleafs, {Vorname}
-<i>Hier siehst du ab sofort alles zu deinen Stores.</i>
+👋 Willkommen, {Vorname}
+<i>Konditionen und Aufgaben im Überblick.</i>
 
 Deine Konditionen
-• {Provision} % Provision auf jeden bezahlten Store-Umsatz
-• fairer {Kostenanteil} %-Kostensplit, abgezogen bei Lieferung
+• Provision: {Provision} % auf bezahlten Umsatz
+• Kostensplit: {Kostenanteil} %, bei Lieferung abgezogen
 
 Deine Auszahlung
-• jederzeit ab min. {Schwelle} offenem Saldo
-• Rechnung in der App über „+“ einreichen oder per Mail an invoice@selectedleafs.com
+• Ab {Schwelle} offenem Saldo
+• Rechnung in der App einreichen
 
-Deine einzige Pflicht
-• mindestens eine Bestandsprüfung alle {Intervall} Tage
+Deine Aufgaben
+• Storeakquise: mindestens 1 neuer Store pro Monat
+• Bestandsprüfungen: alle {Intervall} Tage für Kommissionsware
 
-Neue Stores legst du in der App über „+“ an.
-
-Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
+Bei Fragen melde dich bei Joscha.
 ```
 
 ### `delivery.booked`
@@ -304,14 +303,14 @@ Zuletzt geprüft: {Datum} (von {Prüfer})
 ```
 
 ### `inventory.critical` · im Katalog nachgetragen 30.11.2026
-*`[Maintain] Critical Stock Check`, täglich: Die Sales App nennt Stores, deren engste Sorte neu unter 2 Wochen reicht. id = Store, Empfänger `Stores.Betreut von`, nur Vertriebler-Text (kein Operations-Text). `tokens`: Sorte, Reichweite („unter 1 Woche“ oder „ca. 1 Woche“, wie in der App), Weitere (leer = keine weitere Sorte unter 2 Wochen). Wortlaut aus der Landkarte, live 30.11.2026.*
+*`[Maintain] Critical Stock Check`, täglich: Die Sales App nennt Stores, deren engste Sorte neu unter 1 Woche reicht (seit 20.12.2026, vorher 2 Wochen). id = Store, Empfänger `Stores.Betreut von`, nur Vertriebler-Text (kein Operations-Text). `tokens`: Sorte, Reichweite („unter 1 Woche“ oder „ca. 1 Woche“, wie in der App), Weitere (leer = keine weitere Sorte unter 2 Wochen). Wortlaut aus der Landkarte, live 30.11.2026.*
 **Vertriebler**
 ```
 ⚠️ Bestand kritisch
 <i>{Store} · {Stadtteil}</i>
 
 Engster Bestand: {Sorte}, reicht noch {Reichweite}.
-{gesetzt Weitere}Dazu {Weitere} weitere unter 2 Wochen.
+{gesetzt Weitere}Dazu {Weitere} weitere unter 1 Woche.
 
 👉 Zeit zum Auffüllen
 <a href="{Maps-URL}">Routenplanung öffnen</a>
@@ -505,7 +504,7 @@ Auszahlung erfolgt in Kürze.
 ### `payout.settled` · `saldo: settled`
 **Operations**
 ```
-💶 Auszahlung abgeschlossen
+💶 Provision ausgezahlt
 <i>{Vertriebler} · {Rechnungsnummer}</i>
 
 Provisionsrechnung: {Rechnungsnummer} (vom {Datum})
@@ -832,7 +831,7 @@ Geändert: {Geändert} Sorten ({Neu} neu · {Entfernt} entfernt)
 ### `error.return_failed` · NEU 05.11.2026 · Wortlaut 15.12.2026
 *Hängt an `Belege` (`{ID}` = BLG-Nummer), Verlauf fest `rueckholung_gate`. Nur noch unklare Positionen (Gate von `[Process] Upload Voucher (Return)`); Resolver, Store, Vertriebler und Kondition melden `error.sync_aborted`. `tokens`: Rückholdatum, Rückholnummer, Stück, Anzahl, seit 18.12.2026 Gewicht (kg, Σ Menge × Grammatur der zugeordneten Positionen, leer, wenn einer die Grammatur fehlt), Prüfnummer, Positionen (eine Zeile je unklare Position: Menge, Gelesenes, Grund, Vorschlag).*
 ```
-🛑 Rückholung nicht angelegt
+🛑 Rückholung fehlt
 <i>{ID} · Buchungsprüfung</i>
 
 Rückholung: {Rückholdatum} ({Rückholnummer})

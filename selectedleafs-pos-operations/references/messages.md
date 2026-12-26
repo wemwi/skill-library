@@ -101,23 +101,22 @@ Max Berger · Hannover
 ### 👋 `salesperson.onboarded` — Onboarding · `gebaut · eingesetzt · Produktivlauf ausstehend`
 **Vertriebler**
 ```
-👋 Willkommen bei selectedleafs, Max
-Hier siehst du ab sofort alles zu deinen Stores.
+👋 Willkommen, Max
+Konditionen und Aufgaben im Überblick.
 
 Deine Konditionen
-• 15 % Provision auf jeden bezahlten Store-Umsatz
-• fairer 30 %-Kostensplit, abgezogen bei Lieferung
+• Provision: 15 % auf bezahlten Umsatz
+• Kostensplit: 30 %, bei Lieferung abgezogen
 
 Deine Auszahlung
-• jederzeit ab min. 250 € offenem Saldo
-• Rechnung in der App über „+“ einreichen oder per Mail an invoice@selectedleafs.com
+• Ab 250 € offenem Saldo
+• Rechnung in der App einreichen
 
-Deine einzige Pflicht
-• mindestens eine Bestandsprüfung alle 30 Tage
+Deine Aufgaben
+• Storeakquise: mindestens 1 neuer Store pro Monat
+• Bestandsprüfungen: alle 30 Tage für Kommissionsware
 
-Neue Stores legst du in der App über „+“ an.
-
-Schön, dass du dabei bist. Bei Fragen melde dich direkt bei Joscha.
+Bei Fragen melde dich bei Joscha.
 ```
 
 ### 📦 `delivery.booked` — Lieferung · `live`
@@ -314,7 +313,7 @@ Letzte Prüfung: 12.08.2026
 **City** — —
 
 ### ⚠️ `inventory.critical` — Bestand kritisch · `live`
-*Auslöser `[Maintain] Critical Stock Check` (tägl. 08:00): Die Sales App nennt Stores, deren engste Sorte neu unter 2 Wochen reicht. Nur Vertriebler, kein Operations-Text. Vertrag siehe [[scenarios]].*
+*Auslöser `[Maintain] Critical Stock Check` (tägl. 08:00): Die Sales App nennt Stores, deren engste Sorte neu unter 1 Woche reicht. Nur Vertriebler, kein Operations-Text. Vertrag siehe [[scenarios]].*
 **Operations** — —
 **Vertriebler**
 ```
@@ -322,7 +321,7 @@ Letzte Prüfung: 12.08.2026
 Kiosk Nordstern · Linden
 
 Engster Bestand: Indo Fusion 25 g, reicht noch unter 1 Woche.
-Dazu 2 weitere unter 2 Wochen.
+Dazu 2 weitere unter 1 Woche.
 
 👉 Zeit zum Auffüllen
 Routenplanung öffnen → https://maps.google.com/…
@@ -477,10 +476,10 @@ Betrag: 150,00 €
 Auszahlung erfolgt in Kürze.
 ```
 
-### 💶 `payout.settled` — Auszahlung abgeschlossen · `live`
+### 💶 `payout.settled` — Provision ausgezahlt · `live`
 **Operations** — 📥 Vorgänge · 586
 ```
-💶 Auszahlung abgeschlossen
+💶 Provision ausgezahlt
 Max Berger · RG-10128-1
 
 Provisionsrechnung: RG-10128-1 (vom 12.08.2026)
@@ -871,7 +870,7 @@ Kiosk Nordstern · Auflösung
 ### 🛑 `error.return_failed` · `live 15.12.2026`
 *Gate-Blockade in `[Process] Upload Voucher (Return)`: unklare Positionen, nichts gebucht. Verlauf `rueckholung_gate`. Fehlt einer Position die Grammatur, steht statt des Gewichts „(9 Positionen)“.*
 ```
-🛑 Rückholung nicht angelegt
+🛑 Rückholung fehlt
 BLG-00077 · Buchungsprüfung
 
 Rückholung: 12.08.2026 (RETURN-10132-2026-08-12)
