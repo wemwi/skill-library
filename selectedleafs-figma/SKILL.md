@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # selectedleafs-figma

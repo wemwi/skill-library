@@ -264,7 +264,7 @@ Geprüft am 12.08.2026
 **City** — —
 **Begleitend** → 👉 `task.jtl_inventory_date`
 
-### 📋 `inventory.corrected` — Bestand nachgetragen · `gebaut · Import ausstehend`
+### 📋 `inventory.corrected` — Bestand nachgetragen · `live`
 *Auslöser `[Process] Manual Action (Inventory Correction)` nach Buchung oder Statuswechsel (06.11.2026).*
 **Operations** — 📥 Vorgänge · 586
 ```

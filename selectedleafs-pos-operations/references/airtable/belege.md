@@ -36,12 +36,12 @@ Die **Drehscheibe für jedes eingehende PDF.** Jeder Beleg trägt seinen Typ, da
 - **`Zuordnung bestätigt`** (Checkbox, 🟢 `App (KEY · Name)`) — der Vertriebler hat den Store in der App bestätigt oder neu zugeordnet. Schreibt nur der Worker (Weg „zuordnen“), liest nur `[Dispatch] Upload Voucher`.
 - `Hinweis` (Freitext) · `Belegnummer` (autoNumber) · `Upload durch` (→ Vertriebler) / `Upload zu` (→ Stores) — Herkunft eines Uploads aus der Sales App, keine Fach-Links.
 - **`Code`** (langer Text, Marker 🟢 `App (KEY · Name)` und 🟣 `make.com (KEY · Name)`: die App schreibt, Make liest; seit 17.12.2026): je PDF-Seite eine Zeile, der SLP1-Code roh wie gelesen, in Seitenreihenfolge. Der Worker schreibt ihn beim Anlegen nur, wenn **jede** Seite einen Code trägt, sonst bleibt das Feld leer (PDF-Uploads, alte App-Stände). `[Dispatch] Upload Voucher` überspringt bei gefülltem Feld die Seitenlage, `[Resolve] Voucher Header` nimmt Kopfdaten aus dem Code statt aus der KI (→ [[scenarios]]).
-- **`Hinweis` = „Wartet auf Kundennummer“** (seit 07.11.2026, Spec `claude/spec-beleg-ohne-kundennummer.md`): fester Wert, den die **Sales App** beim Anlegen setzt, wenn der gewählte Store (`Upload zu`) keine `Stores.ID` hat. Der Beleg ist damit **geparkt** — außerhalb der View „Inbox (make.com)“ (Filter u. a. `Hinweis` leer). Sobald `Stores.ID` gesetzt ist, leert die Airtable-Automation **„Belege freigeben, wenn Kundennummer da“** (Tabelle Stores) diesen Hinweis an den verknüpften Belegen, ältester zuerst; der Beleg rutscht per Feldänderung in die Inbox und läuft wie gewohnt durch `[Dispatch] Upload Voucher`. Hängen gebliebene zeigt die View **„Wartet auf Kundennummer“** (Wächter, → [[operations]]). In der App gilt dieser Hinweis nicht als Problem („In Bearbeitung“, löschbar).
+- **`Hinweis` = „Wartet auf Kundennummer“** (seit 07.11.2026, Spec `claude/spec-beleg-ohne-kundennummer.md`): fester Wert, den die **Sales App** beim Anlegen setzt, wenn der gewählte Store (`Upload zu`) keine `Stores.ID` hat. Der Beleg ist damit **geparkt** — außerhalb der View „Inbox (make.com)“ (Filter u. a. `Hinweis` leer). Sobald `Stores.ID` gesetzt ist, den Hinweis von Hand leeren, ältester Beleg zuerst; der Beleg rutscht per Feldänderung in die Inbox und läuft wie gewohnt durch `[Dispatch] Upload Voucher`. Die in der Spec geplante Automation „Belege freigeben, wenn Kundennummer da“ und die View „Wartet auf Kundennummer“ gibt es in der Base nicht (live gelesen 26.12.2026). In der App gilt dieser Hinweis nicht als Problem („In Bearbeitung“, löschbar).
 
 ## Fallstricke
 
 - **`Datum` ist das Leistungsdatum** — ein falsches Belegdatum wählt die falsche Konditionen-/Preis-Version.
-- **„Wartet auf Kundennummer“ ist zeichengenau gekoppelt:** Sales App (Konstante `BELEG_HINWEIS.wartetAufKundennummer`), Skript der Automation „Belege freigeben, wenn Kundennummer da“ und Filter der View „Wartet auf Kundennummer“. Wortlaut nur an allen drei Stellen zugleich ändern. Einen geparkten Beleg nicht von Hand freigeben, solange `Stores.ID` leer ist — Make findet sonst keinen Store.
+- **„Wartet auf Kundennummer“ ist zeichengenau gekoppelt:** Die Sales App vergleicht den Wert wörtlich (Konstante `BELEG_HINWEIS.wartetAufKundennummer`). Einen geparkten Beleg nicht von Hand freigeben, solange `Stores.ID` leer ist — Make findet sonst keinen Store.
 - **Anhang von Hand ersetzt → `Code` leeren** (z. B. zusammengeführtes PDF beim Neuanstoß). Sonst gilt der Code des alten Scans: Seitenlage wird übersprungen und der Kopf aus dem alten Code gelesen.
 - Der Belegtyp bestimmt den Fach-Link beim Anlegen — einer je Beleg, nur das **Rückholprotokoll** trägt zwei (Lieferung + Bestandsprüfung).
 - **Protokoll-Belege bekommen später den `Umsatz`.** Bestands- und Rückholprotokoll sind die **Vergabeliste** der Rechnungszuordnung: `[Process] Lexware Voucher (Invoice · Store)` hängt die Rechnung an den Protokoll-Beleg der passenden Prüfung; ein Beleg mit `Umsatz` gilt als vergeben (→ [[scenarios]], „Bestandsprüfung zuordnen"). Ein Rückholprotokoll ohne Differenz bleibt ohne Umsatz — es gibt nichts abzurechnen.
@@ -64,6 +64,9 @@ Die **Drehscheibe für jedes eingehende PDF.** Jeder Beleg trägt seinen Typ, da
 | Upload zu | link → Stores | `fldPuVFi2iKbf9aeh` |
 | Gutschrift | link → Gutschriften (Nachtrag 2026-11-09) | `fldVonEfpTqDOQbM5` |
 | Code | multilineText (Nachtrag 2026-12-17) | `fldNOU8mv21uIBNPv` |
+| Zuordnung bestätigt | checkbox (Nachtrag 2026-12-26) | `fldSSg5dfKRujzXHP` |
+| Kundennummer laut Beleg | singleLineText (Nachtrag 2026-12-26) | `fldmCAxxnKvPTpBnb` |
+| Zuordnung | multilineText, 🟣 und 🟢 `KEY · Name` (Nachtrag 2026-12-26) | `fldQvIWLNmQ6Cqfzj` |
 
 *Neu ziehen: `list_tables_for_base` → Belege; Formeln via `get_table_schema`.*
 
@@ -100,3 +103,11 @@ Der Airtable-Webhook lauscht per `watchDataInFieldIds` auf: `Anhang`.
 Feld-IDs, kein Namensbezug — Umbenennen unkritisch. Wird eines gelöscht, fällt der Trigger für dieses Feld still aus.
 
 *Ohne jeden Make-Zugriff: 2 von 10 Feldern (Scan 21.08.; `Upload durch` / `Upload zu` sind jünger und nicht gescannt).*
+
+## 🟢 App-Zugriff: Löschen und Zuordnen (Stand 2026-12-26 · Code v0.1.365)
+
+„Beleg löschen“ löscht den Beleg, „Neu zuordnen“ behält ihn (setzt `Upload zu` und `Zuordnung bestätigt`, `Belegtyp` = Unbekannt, leert den Hinweis bzw. parkt den Beleg bei einem Store ohne Kundennummer; Make läuft neu). Beide löschen zuvor die am Beleg hängende Lieferung (Status Fehlerhaft) oder Bestandsprüfung (Ungültig). Erlaubt für den Vertriebler des Uploads und die Verwaltung, frisch geprüft, nur wenn alles gilt:
+
+- kein Link auf `Umsatz` oder `Auszahlung`,
+- der Fach-Datensatz ist Fehlerhaft oder Ungültig, ohne Positionen und ohne anderen Beleg,
+- der Beleg ist ein Problem und höchstens 30 Tage alt, oder er wartet auf die Kundennummer.
