@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.87.1](https://github.com/wemwi/skill-library/compare/v6.87.0...v6.87.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Meldetexte an den Live-Hub angleichen, 1.73.1 ([#468](https://github.com/wemwi/skill-library/issues/468)) ([0e48f40](https://github.com/wemwi/skill-library/commit/0e48f40b4da3cce8e41c018a104fb43e34420aa7))
+
 ## [6.87.0](https://github.com/wemwi/skill-library/compare/v6.86.1...v6.87.0) (2026-12-26)
 
 
