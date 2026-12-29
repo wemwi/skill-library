@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # selectedleafs-figma
@@ -55,7 +55,7 @@ Drei Ebenen:
 - **Layout** (7 Modi): Desktop, Mobile, DIN A2, DIN A3, DIN A4, DIN A5, `DIN A6 · DIN Lang`. Print skaliert von A4 aus mit √2 je A-Stufe (Regeln in `references/standards.md` §2).
 - **Color Scheme** nach der Fläche: `White` (Standard, hell), `Forest` (dunkel; ein „Dark Mode“ ist ein Frame auf Forest), `Cream` (Creme-Flächen in Print).
 - Jeder oberste Rahmen setzt seine Modi explizit, auch der Rahmen einer Components-Seite (`White`).
-- **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in ihrer Farbfamilie der Palette; je Modus wechselt nur die Stufe. Ausgenommen sind `background`, `card`, `card-sunken`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`.
+- **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in ihrer Farbfamilie der Palette; je Modus wechselt nur die Stufe. Ausgenommen sind `background`, `card`, `card-subtle`, `card-sunken`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`.
 - Status und Highlights (`color/global/*`) sind modusfrei. Farbige Flächen binden Fläche und `-text` und setzen keinen eigenen Modus.
 - Keine Varianten für die Fläche; die Fläche kommt über den Modus. Bausteine mit fester Fläche setzen ihren Modus selbst. Modi an Exemplaren gezielt setzen, nie pauschal löschen.
 

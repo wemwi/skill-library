@@ -28,7 +28,7 @@ Regeln:
 5. **Verläufe:** Figma-Variablen halten keine Verläufe. Grundrolle = Startfarbe bzw. Vollfarbe; `-end` (und bei Gold `-start`) nur dort anlegen, wo ein Baustein den Verlauf zeigt.
 6. **Palette verborgen:** `hiddenFromPublishing` für alle Palette-Variablen außer `font-family/*` (die Text Styles aller Dateien binden sie). Farb-Scopes leer; Schriften behalten den Scope FONT_FAMILY.
 7. **Palette-Namen nach Helligkeit:** `color/<farbton>/<stufe>`, Stufe = L* (CIELAB) des Werts, auf 5 gerundet; 0 = Schwarz, 100 = Weiß, wie die Töne in Material 3. Landen zwei Werte eines Farbtons auf derselben Stufe, gilt der ganzzahlige L*-Wert (z. B. `leaf/57`). Alpha-Stufen hängen die Deckkraft an: `neutral/5-a10` = Ton 5 mit 10 %, 7,5 % als `-a7-5`. Die Markenrolle steht im Code-Namen und in der Beschreibung, nicht im Namen. Rollen und Kontext behalten Wortnamen.
-8. **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in derselben Farbfamilie der Palette (zweites Glied des Palette-Namens); je Modus darf nur die Stufe wechseln. Ausgenommen sind die Flächen- und Neutralrollen `background`, `card`, `card-sunken`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`. Vorbild: Material 3 (Rolle = gleiche Tonpalette, je Modus andere Stufe) und Apple HIG (Farben als Paar hell/dunkel, keine Umkehrung).
+8. **Modus-Regel:** Eine farbige Rolle bleibt in allen Modi in derselben Farbfamilie der Palette (zweites Glied des Palette-Namens); je Modus darf nur die Stufe wechseln. Ausgenommen sind die Flächen- und Neutralrollen `background`, `card`, `card-subtle`, `card-sunken`, `grey`, `text`, `icon`, `border`, `disabled`, `disabled-text`. Vorbild: Material 3 (Rolle = gleiche Tonpalette, je Modus andere Stufe) und Apple HIG (Farben als Paar hell/dunkel, keine Umkehrung).
 9. **Beschreibungen** in Figma auf Englisch, ohne `&quot;`.
 
 ---
@@ -54,6 +54,7 @@ Sammlung `Palette`, ein Modus, verborgen bis auf `font-family/*`. L* zur Kontrol
 | `font-family/heading` | Lora | – | `var(--font-family--heading)` | Überschriften; nur Text Styles binden |
 | `font-family/body` | DM Sans | – | `var(--font-family--regular)` | Fließtext; nur Text Styles binden |
 | `color/forest/25` | #1A3C33 | 22,6 | `var(--brand--primary)` | Forest, Markenfarbe primär |
+| `color/forest/26` | #1C453B | 26,2 | – | Forest zwischen Blatt und Karte, für große ruhige Flächen (`card-subtle`) |
 | `color/forest/30` | #1E4D42 | 29,4 | `var(--brand--secondary)` | Forest hell, Karten auf Forest |
 | `color/gold/75` | #D4AD5A | 72,6 | – | Gold hell, Verlaufsstart Bestseller/Rating |
 | `color/gold/65` | #B8923A | 62,6 | `var(--brand--primary-accent)` | Gold, Markenakzent |
@@ -102,6 +103,7 @@ Werte: **White / Forest** (Cream in Klammern; nicht genannte Rollen haben in Cre
 |---|---|---|---|---|
 | `color/scheme/background` | neutral/100 / forest/25 (cream/90) | Rahmen-, Formfüllung | `var(--color-scheme--background)` | Grundfläche des Bereichs |
 | `color/scheme/card` | neutral/95 / forest/30 (neutral/100) | Rahmen-, Formfüllung | `var(--color-scheme--card)` | Karten, Eingabefelder, Kacheln |
+| `color/scheme/card-subtle` | neutral/95 / forest/26 (neutral/100) | Rahmen-, Formfüllung | `var(--color-scheme--card-subtle)` (geplante Theme-Rolle) | ruhige Karte nur für große Flächen in Blättern, z. B. Produktbühne; Kacheln und normale Karten bleiben `card` |
 | `color/scheme/card-sunken` | neutral/90 / forest/25 | Rahmen-, Formfüllung | `var(--color-scheme--card-sunken)` (geplante Theme-Rolle) | vertiefte Fläche hinter Karten oder Leisten, eine Stufe dunkler als `card`, z. B. Statuslasche hinter der Tab Bar |
 | `color/scheme/grey` | neutral/5-a7-5 / neutral/100-a7-5 | Rahmen-, Formfüllung | `var(--color-scheme--grey)` | zurückhaltende Fläche (Theme: text 7,5 %) |
 | `color/scheme/text` | neutral/5 / neutral/100 (neutral/5) | Text, Form, Kontur | `var(--color-scheme--text)` | Inhalt: Text, Icons |
