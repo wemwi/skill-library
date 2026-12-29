@@ -7,7 +7,7 @@ description: >-
   Dateien gebaut, geändert, geprüft oder veröffentlicht wird. Trigger: Tokens, Text
   Styles, Library, Font Awesome. Druckvorlagen: figma-onlineprinters.
 metadata:
-  version: "1.5.2"
+  version: "1.6.0"
 ---
 
 # selectedleafs-figma
@@ -66,6 +66,7 @@ Drei Ebenen:
 - Text Styles ohne `font/`-Prefix (`heading/h1`, `body/regular`).
 - Seiten: Meta-Slots in CAPS (`INDEX`, `_SANDBOX`), Content-Pages `01 · Title Case`.
 - Inhalte in Figma auf Englisch, Prozess-Dokumente auf Deutsch.
+- Zwischen Zahl und Einheitenzeichen (€, %, g, kg, m, km, MB) steht das schmale geschützte Leerzeichen U+202F, im Code `\u202f`, nie das normale und nie U+2009 (in DM Sans so breit wie das normale). Gilt für alle Texte in Screens und Vorgaben der Bausteine. Vor Wörtern („3 Stores“, „5 Min.“) bleibt das normale. Vor der Meldung nach verbliebenen normalen Leerzeichen suchen.
 
 ## Changelog
 
