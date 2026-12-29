@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.89.0](https://github.com/wemwi/skill-library/compare/v6.88.0...v6.89.0) (2026-12-29)
+
+
+### Features
+
+* **selectedleafs-figma:** Rolle card-subtle und Palettenstufe forest/26 (1.7.0) ([#472](https://github.com/wemwi/skill-library/issues/472)) ([aa072d3](https://github.com/wemwi/skill-library/commit/aa072d32cc7a20075f4ce8c3141cd7e65eaad9c9))
+
 ## [6.88.0](https://github.com/wemwi/skill-library/compare/v6.87.1...v6.88.0) (2026-12-29)
 
 
