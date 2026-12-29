@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.88.0](https://github.com/wemwi/skill-library/compare/v6.87.1...v6.88.0) (2026-12-29)
+
+
+### Features
+
+* **selectedleafs-figma:** schmales Leerzeichen vor Einheiten (1.6.0) ([#470](https://github.com/wemwi/skill-library/issues/470)) ([5dd2a27](https://github.com/wemwi/skill-library/commit/5dd2a27c62c9498f9841f0073ddaec0068d1fc7d))
+
 ## [6.87.1](https://github.com/wemwi/skill-library/compare/v6.87.0...v6.87.1) (2026-12-26)
 
 
