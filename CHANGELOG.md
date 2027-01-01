@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.91.0](https://github.com/wemwi/skill-library/compare/v6.90.2...v6.91.0) (2027-01-01)
+
+
+### Features
+
+* **global-make-conventions:** MUST-Regel zu Filtern im If-else-Zweig mit Merge (1.18.0) ([#474](https://github.com/wemwi/skill-library/issues/474)) ([bab91e4](https://github.com/wemwi/skill-library/commit/bab91e495523cd779e11464ddfc03c123bed67d3))
+
 ## [6.90.2](https://github.com/wemwi/skill-library/compare/v6.90.1...v6.90.2) (2027-01-01)
 
 
