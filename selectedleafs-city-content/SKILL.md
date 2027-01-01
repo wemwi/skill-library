@@ -7,7 +7,7 @@ description: >-
   FAQ, Info-Box, Content-Audit). Trigger: City Page, Kratom kaufen in [Stadt], Stadtteil,
   lokaler SEO-Text, Store Finder Content.
 metadata:
-  version: "1.0.0"
+  version: "3.0.1"
 ---
 
 # City Content — Lokale Landing Pages
@@ -20,7 +20,7 @@ Content-Strategie und Produktionsanleitung für stadtspezifische Landing Pages.
 - Compliance-Regeln → `legal.md` (PK)
 - Sortenprofil-Daten → `sortiment.md` (PK)
 - Indexierte Collections → `seo.md` (PK)
-- Store-Daten → Shopify MCP: `listMetaobjects(type: "liftr_store")`
+- Store-Daten → Shopify-Konnektor: `graphql_query` auf die Metaobjects `liftr_store` (§6)
 
 ---
 
@@ -224,11 +224,18 @@ Semantisches Signal für Google — sparsam einsetzen, maximal 5 pro Text.
 
 ## 6. Daten-Checkliste: Store-Metaobject
 
-Vor dem Schreiben diese Daten per MCP abrufen:
+Vor dem Schreiben diese Daten über den Shopify-Konnektor mit `graphql_query` abrufen:
 
+```graphql
+query ($first: Int!, $after: String) {
+  metaobjects(type: "liftr_store", first: $first, after: $after) {
+    nodes { handle fields { key value reference { ... on Metaobject { fields { key value } } } } }
+    pageInfo { hasNextPage endCursor }
+  }
+}
 ```
-shopify-selectedleafs:listMetaobjects(type: "liftr_store")
-```
+
+Alle Seiten lesen (`hasNextPage`, `endCursor` als `after`).
 
 Relevante Felder pro Store:
 
@@ -397,6 +404,7 @@ Für Städte ohne live Partner-Stores (Hamburg, Berlin, Köln, Frankfurt, Münch
 
 | Datum | Änderung |
 |-------|----------|
+| 2027-01-01 | v3.0.1: Store-Daten über `graphql_query` des Shopify-Konnektors statt `listMetaobjects` (§6) |
 | 2026-06-01 | v3: **Beratungsverbot** als harte Compliance-Regel (Partner beraten NICHT — keine "Beratung"/"Empfehlung"/"Einschätzung"; Offline-Vorteil = Self-Service). §1/§2/§6/§7 von Beratungs-Framing bereinigt (Info-Box-Item 2 „Persönliche Beratung" → „Sorten vor Ort sehen & mitnehmen"). **Theme-Blöcke neu als Lese-Auflockerung** zwischen die Absätze gestreut statt Info-Box am Ende (§2/§7) — Begründung: optischer Rhythmus, flüssige Lesbarkeit. **Link-Verteilung** nach Ziel-Collection + First-Link-Priority, Lage-Absätze dürfen 0 Links tragen (§5). **Fett-Verteilung**: ≤5-Priorität (Räuchermischung + Rating + verteilte Store-Namen), Fett ≠ Rhythmus (§5). Neue Tonalitäts-Regel „Lesefluss" (§8). Checkliste erweitert. |
 | 2026-03-28 | v2: Heading-Struktur (H2 keyword-frei, H3 mit Taglines statt H4), Sortiments-Regeln (keine Vollsortiment-Claims), SEO-Section (Keyword-Platzierung, `<strong>`-Tags, "Kratom kaufen" als Ankertext), Info-Box Item 4 aktualisiert, Skalierbarkeits-Regeln, Anti-AI-Stilregeln, erweiterte Qualitäts-Checkliste |
 | 2026-03-10 | v1: Skill angelegt |
