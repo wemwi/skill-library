@@ -15,9 +15,9 @@ Die verkaufte Einheit (SKU-Ebene). Trägt SKU, Variant-GID und den **wöchentlic
 
 ## Tragende Felder
 
-- **`ID`** (Text) — **SKU / Artikelnummer.** Match-Schlüssel des Produkt-Syncs **und** Teil des Bestands-Schlüssels (`BST-<Store>-<SKU>`). **Sync schreibt sie nur beim Anlegen, nie beim Update.** Wert ändern verschiebt still den Bestandsschlüssel aller verknüpften Zeilen.
+- **`ID`** (Text) — **SKU / Artikelnummer.** Teil des Bestands-Schlüssels (`BST-<Store>-<SKU>`). **Sync schreibt sie nur beim Anlegen, nie beim Update.** Wert ändern verschiebt still den Bestandsschlüssel aller verknüpften Zeilen.
 - **`EK (netto)`** (€) — **Spiegel** des aktuellen `inventoryItem.unitCost`, **wöchentlich überschrieben.** **Kein Stempel** — die Kostenwahrheit liegt eingefroren auf `Lieferpositionen.EK (netto)`. **Nie** in eine Kosten-/Saldoformel ziehen.
-- **`Shopify GID`** (Text) — **volle Variant-GID** inkl. `gid://shopify/ProductVariant/…`.
+- **`Shopify GID`** (Text) — **volle Variant-GID** inkl. `gid://shopify/ProductVariant/…`. Match-Schlüssel des Produkt-Syncs, auch für die Preise.
 - `Name` (Formel) — `Produktname & " " & Variante`. `Variante` (Text) · `Typ`/`Shopify Tags` (Lookups).
 
 ## Fallstricke
