@@ -64,7 +64,7 @@ Die Registrierungs-Liste steht im Modul „Compare target and actual“ (nirgend
 Views sind **load-bearing**, nicht Kosmetik:
 
 - Die **Belege-Views** „Inbox (make.com)“ und „Inbox JTL (make.com)“ treiben die Gateway-Trigger von `[Dispatch] Upload Voucher` und `[Dispatch] JTL Voucher`.
-- **Geparkte Belege (`Hinweis` = „Wartet auf Kundennummer“) haben keinen Wächter.** Die geplante Airtable-Automation „Belege freigeben, wenn Kundennummer da“ und die View „Wartet auf Kundennummer“ gibt es in der Base nicht (live gelesen 26.12.2026: keine Automation, drei Views an `Belege`). Nach dem Eintragen von `Stores.ID` den Hinweis an den Belegen dieses Stores von Hand leeren, ältester zuerst → [[belege]].
+- **Geparkte Belege (`Hinweis` = „Wartet auf Kundennummer“) laufen von selbst weiter** (seit 01.01.2027): Sobald `Stores.ID` gesetzt ist, leert die Sales App den Hinweis, beim Öffnen der App und täglich um 8 Uhr. Solange `Stores.ID` leer ist, bleibt der Beleg geparkt → [[belege]].
 - Die View **„Inbox (make.com)“** auf `Stores` (Filter: `Hinweis` leer und (`Shopify GID` leer oder `Lexware ID` leer); seit 15.12.2026, vorher `Shopify GID` leer und `Hinweis` leer; live gelesen 15.12.2026) treibt `[Create] Store`: Ein Store ohne Lexware ID kommt auch nach dem GID-Stempel wieder an.
 - Die View **„Inbox (make.com)“** auf `Städte` (Filter: `Shopify GID` leer und `Hinweis` leer; seit 27.11.2026) treibt `[Create] City`.
 - Die View **„Korrektur (make.com)“** auf `Bestandsprüfungen` (Filter: `Korrekturen buchen` ist an) treibt `[Process] Manual Action (Inventory Correction)`; dessen Modul „Load checks to correct“ liest sie zusätzlich per View-ID.
