@@ -16,7 +16,7 @@ Der Partner-Kiosk (POS). Trägt Identität, Standort, Steuer-/Shopify-Anker und 
 
 ## Tragende Felder
 
-- **`ID`** (Text) — **JTL-Kundennummer**; trägt den Bestands-Schlüssel (`Bestände.ID = "BST-" & ID & "-" & SKU`). Inhalt nicht umwidmen. Über die Sales App angelegte Stores haben sie zunächst nicht (App: „Kundennummer folgt“, Beleg wird geparkt, → [[belege]]). **Danach den Beleg von Hand freigeben** (Hinweis „Wartet auf Kundennummer“ leeren): Die dafür geplante Airtable-Automation gibt es nicht (live gelesen 26.12.2026, → [[belege]]). Erst die richtige Nummer eintragen, dann freigeben.
+- **`ID`** (Text) — **JTL-Kundennummer**; trägt den Bestands-Schlüssel (`Bestände.ID = "BST-" & ID & "-" & SKU`). Inhalt nicht umwidmen. Über die Sales App angelegte Stores haben sie zunächst nicht (App: „Kundennummer folgt“, Beleg wird geparkt, → [[belege]]). Ist die Nummer eingetragen, leitet die Sales App die geparkten Belege selbst weiter (seit 01.01.2027, → [[belege]]). Deshalb gleich die richtige Nummer eintragen.
 - **`Name`** (Text) — **Restock-Match läuft zeichengenau** hierüber. Umbenennen bricht still.
 - **`Akquise durch`** (Link) — wird **ausschließlich** über den personalisierten Formularlink gesetzt (`prefill` + `hide`, Wert = Record-ID des Vertrieblers). `[Create] Store` prüft es als Pflichtfeld; `[Notify] Telegram Channels` navigiert darüber. **Feld-ID nicht ändern, „Neue Datensätze erlauben" nicht einschalten** (sonst still ein zweiter Vertriebler).
 - **`Shopify GID`** (Metaobjekt-GID, voll inkl. Präfix) · **`Google Place ID`** (baut den Maps-Link der City-Posts; leer ⇒ Namenssuche).
