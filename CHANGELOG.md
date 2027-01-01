@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.90.2](https://github.com/wemwi/skill-library/compare/v6.90.1...v6.90.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Preisabgleich über Shopify-GID (1.73.3) ([#482](https://github.com/wemwi/skill-library/issues/482)) ([549067c](https://github.com/wemwi/skill-library/commit/549067c8d5fe805260b2e797d732b97c62e4410c))
+
 ## [6.90.1](https://github.com/wemwi/skill-library/compare/v6.90.0...v6.90.1) (2027-01-01)
 
 
