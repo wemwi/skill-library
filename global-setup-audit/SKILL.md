@@ -7,7 +7,7 @@ description: >-
   und bei Fragen, ob etwas noch zeitgemäß ist, stört, sich überschneidet oder ob sich
   ein neuer Skill oder Konnektor lohnt. Umsetzung: global-workflow.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # Setup-Audit — das Claude-Setup prüfen
@@ -22,10 +22,10 @@ Ohne Referenzstand prüft Claude gegen das eigene Trainingswissen, und das ist s
 
 1. **Letzten Bericht holen** (§6). Gibt es keinen, ist es der Erstlauf.
 2. **Umgebung heute erfassen:**
-   - **Skills:** Name, Version, Zeilen, Länge der Beschreibung, per Skript aus `/mnt/skills/*/` — nicht jede Datei lesen.
+   - **Skills:** Name, Version, Zeilen, Länge der Beschreibung, per Skript aus dem Sync-Ordner `~/.claude/skills/synced/<id>/` — nicht jede Datei lesen.
    - **Skill-Liste der Session:** Welche Skills erscheinen dort ohne Beschreibung? Die Beschreibung in der Datei ist nicht automatisch die, die Claude sieht. Wird die Liste zu lang, fallen Beschreibungen weg, und der Trigger greift nicht mehr.
    - **Konnektoren/MCP-Server:** verfügbare Server, Zahl der Tools, Hinweise in den Server-Instructions (z. B. „deprecated").
-   - **Backup-Abgleich:** `wemwi/skill-library` klonen (öffentlich, `git clone --depth 1`) und `python3 scripts/backup_check.py --mount /mnt/skills/plugins --repo <klon>` laufen lassen. Die Tabelle kommt unverändert in den Bericht (§5).
+   - **Backup-Abgleich:** `wemwi/skill-library` klonen (öffentlich, `git clone --depth 1`) und `python3 scripts/backup_check.py --repo <klon>` laufen lassen; den Sync-Ordner findet das Skript über dessen `manifest.json`. Die Tabelle kommt unverändert in den Bericht (§5).
    - **Repo-Check:** Actions-Läufe und geschätzte Minuten je Repo, Abweichungen von den CI-Sparregeln, Branch-Hygiene. Die Tabelle kommt unverändert in den Bericht (§5). Zwei Wege, gleiche Ausgabe:
      - **Weg 1 – gh** (Sitzung hat gh-Zugriff auf die Repos): `python3 scripts/repo_check.py <repo> …`.
      - **Weg 2 – GitHub-MCP-Server** (geplante Läufe, kein gh-Zugriff): Repos per `search_repositories` (`user:wemwi`) holen, je Repo `get_repo_audit_data` (`owner`, `repo`), die Ergebnisse als JSON-Liste in eine Datei schreiben, dann `python3 scripts/repo_check.py --from-json <datei>`. Der Server sammelt nur; bewertet wird allein im Skript.
@@ -39,7 +39,7 @@ Nicht in jedem Lauf alle Skills komplett lesen, das ist zu teuer. Tief geprüft 
 
 - alle `global-*`-Skills und `selectedleafs-pos-operations` (wirken übergreifend),
 - jeder Skill, den eine Änderung aus §1.3 berührt (neues Tool, abgekündigter Server, neue Produktfunktion),
-- eine **rotierende Familie**: LIFTR → Make → selectedleafs → Anthropic-Standard-Skills. Der Bericht hält fest, welche dran war; der nächste Lauf nimmt die nächste. Große Familien an Subagenten verteilen.
+- eine **rotierende Familie**: Make → selectedleafs → Anthropic-Standard-Skills. Der Bericht hält fest, welche dran war; der nächste Lauf nimmt die nächste. Große Familien an Subagenten verteilen.
 
 Alle übrigen Skills laufen nur über das Inventar (Version, Größe, Beschreibung sichtbar).
 
@@ -105,7 +105,7 @@ Claude kann Anweisungen und Dateien anderer Projekte nicht lesen. Der Bericht en
 Nicht nur prüfen, was da ist, sondern suchen, was fehlt. Ausgangspunkt ist immer ein **Anlass**, nie der Katalog.
 
 **1. Anlässe sammeln** (vor jeder Suche):
-- Reibungen seit dem letzten Lauf: `recent_chats` (Titel der letzten ~20 Chats) und gezielt `conversation_search` nach wiederkehrenden Handgriffen, Umwegen, „geht nicht".
+- Reibungen seit dem letzten Lauf: `recent_chats` (Titel der letzten ~20 Chats) und gezielt `conversation_search` nach wiederkehrenden Handgriffen, Umwegen, „geht nicht" — falls verfügbar, sonst die Threads des Projekts (`list_threads`, `read_thread`).
 - Offene Punkte in den Memory-Bereichen und Befunde dieses Laufs (z. B. fehlender Konnektor, Skill mit Lücke).
 - Arbeitsfelder aus Profil und Memory: Make, Airtable, Shopify, Lexware, Figma, Webflow, GitHub/Cloudflare, Telegram/Mail.
 
