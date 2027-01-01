@@ -35,8 +35,8 @@ oder lässt den Build den falschen Service treffen.
 > und KV bewusst pro `env`-Block; der Repo-/Paket-`name` bleibt der gemeinsame Basisname.
 > Mechanik in `deploy.md`.
 
-**Vor dem Setzen des Namens verifizieren, nicht raten:** über den Cloudflare-MCP
-`workers_list` die existierenden Worker abrufen. Existiert der Ziel-Worker bereits,
+**Vor dem Setzen des Namens verifizieren, nicht raten:** über den Cloudflare-Konnektor
+per `execute` die existierenden Worker abrufen (`GET /accounts/{account_id}/workers/scripts`). Existiert der Ziel-Worker bereits,
 exakt dessen Namen übernehmen.
 
 Platzhalter: `<service>` = der angebundene Dienst (Produktname inkl. Anbieter,

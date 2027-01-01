@@ -7,7 +7,7 @@ description: >-
   Trigger: neuer Connector, /authorize, OAUTH_KV, wrangler.jsonc, "Session terminated",
   "Authorization failed", Error 1101.
 metadata:
-  version: "1.11.1"
+  version: "1.11.2"
 ---
 
 # global-mcp-framework
@@ -66,11 +66,13 @@ verifizieren vor Push, Connector-Test immer in einem neuen Thread. Primärquelle
 Code ist immer das `server-template/` der Foundation; die Dateien in `assets/` sind
 nur kommentierte Spiegel davon. Bei Abweichung gilt das `server-template/`.
 
-0. **Name verifizieren** — Über den Cloudflare-MCP `workers_list` aufrufen. Existiert
+0. **Name verifizieren** — Über den Cloudflare-Konnektor per `execute` die Worker auflisten
+   (`GET /accounts/{account_id}/workers/scripts`). Existiert
    der Worker schon, exakt diesen Namen übernehmen; sonst den geplanten Namen
    festlegen. `name` in `wrangler.jsonc` = `name` in `package.json` = Repo = Cloudflare-
    Service. **Nie raten.** Details: `references/conventions.md`.
-1. **KV** — KV-Namespace anlegen (per Cloudflare-MCP `kv_namespace_create` oder im
+1. **KV** — KV-Namespace anlegen (per `execute`: `POST /accounts/{account_id}/storage/kv/namespaces`
+   mit `title`, oder im
    Dashboard, Konvention `MCP_OAUTH_<SERVICE>`) und in `wrangler.jsonc` mit **Binding
    `OAUTH_KV`** verdrahten. Details: `references/storage.md`.
 2. **Repo + Wiring** — `server-template/` der Foundation kopieren. `src/index.ts`
@@ -108,8 +110,7 @@ nur kommentierte Spiegel davon. Bei Abweichung gilt das `server-template/`.
 - **Provider nicht nachbauen.** `/token`, `/register` und beide `.well-known`-Routen
   liefert `@cloudflare/workers-oauth-provider` selbst. Selbst gebaut wird nur die
   `/authorize`-Login-Seite.
-- **Namen nie erfinden.** Vor dem Setzen von `name` `workers_list` (Cloudflare-MCP)
-  fahren und den echten Service-Namen übernehmen. `name` muss in `wrangler.jsonc`,
+- **Namen nie erfinden.** Vor dem Setzen von `name` die Worker auflisten (Schritt 0) und den echten Service-Namen übernehmen. `name` muss in `wrangler.jsonc`,
   `package.json`, Repo und Cloudflare-Service identisch sein. Ausnahme (mehrere Worker
   aus einem Repo via Environments): `name` und KV divergieren pro `env`-Block, der
   Repo-`name` bleibt die gemeinsame Basis — siehe `references/deploy.md`.
