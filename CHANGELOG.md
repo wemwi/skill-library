@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.90.1](https://github.com/wemwi/skill-library/compare/v6.90.0...v6.90.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** geparkte Belege laufen von selbst weiter (1.73.2) ([#480](https://github.com/wemwi/skill-library/issues/480)) ([d45c14d](https://github.com/wemwi/skill-library/commit/d45c14d9f2c814a51cf2c9d29cfc55d5c5688efa))
+
 ## [6.90.0](https://github.com/wemwi/skill-library/compare/v6.89.0...v6.90.0) (2027-01-01)
 
 
