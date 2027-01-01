@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.90.0](https://github.com/wemwi/skill-library/compare/v6.89.0...v6.90.0) (2027-01-01)
+
+
+### Features
+
+* **global-workflow:** Sparregel zurück, Modellwahl nach Präferenz (3.6.0) ([#475](https://github.com/wemwi/skill-library/issues/475)) ([23de4eb](https://github.com/wemwi/skill-library/commit/23de4eb217362726307483bafeb0008573aafe0f))
+
+
+### Bug Fixes
+
+* **global-setup-audit:** Sync-Ordner selbst finden, Rotation ohne LIFTR (1.4.2) ([#476](https://github.com/wemwi/skill-library/issues/476)) ([c4f90bb](https://github.com/wemwi/skill-library/commit/c4f90bb1f35692533e34fd296df0872e417fa4af))
+
 ## [6.89.0](https://github.com/wemwi/skill-library/compare/v6.88.0...v6.89.0) (2026-12-29)
 
 
