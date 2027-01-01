@@ -13,9 +13,12 @@ eigenes Upstream und gehören nicht ins Backup. Fehlt extern.json, zählt nur
 metadata.author.
 
 Aufruf:
-  python3 backup_check.py --mount /mnt/skills/plugins --repo <klon von skill-library>
+  python3 backup_check.py --repo <klon von skill-library> [--mount <ordner>]
 
-Stdlib-only. Ausgabe: Markdown-Tabelle, Exit-Code immer 0.
+Ohne --mount sucht das Skript den Sync-Ordner über ~/.claude/skills/synced/*/manifest.json.
+
+Stdlib-only. Ausgabe: Markdown-Tabelle, Exit-Code 0; Abbruch mit Meldung,
+wenn kein eindeutiger Ordner mit Skills gefunden wird.
 """
 from __future__ import annotations
 
@@ -71,12 +74,21 @@ def extern_upstream(name: str, entries: list[tuple[str, str]]) -> str:
     return ""
 
 
+def find_mount() -> Path:
+    hits = sorted((Path.home() / ".claude/skills/synced").glob("*/manifest.json"))
+    if len(hits) != 1:
+        raise SystemExit(f"{len(hits)} Sync-Ordner gefunden, erwartet 1: --mount angeben")
+    return hits[0].parent
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mount", default="/mnt/skills/plugins")
+    ap.add_argument("--mount", help="Standard: Sync-Ordner, gesucht über manifest.json")
     ap.add_argument("--repo", required=True)
     a = ap.parse_args()
-    mount, repo = Path(a.mount), Path(a.repo)
+    mount, repo = Path(a.mount) if a.mount else find_mount(), Path(a.repo)
+    if not skills(mount):
+        raise SystemExit(f"Keine Skills in {mount}")
 
     own = None
     manifest = mount / "manifest.json"
