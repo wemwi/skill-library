@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.91.1](https://github.com/wemwi/skill-library/compare/v6.91.0...v6.91.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **selectedleafs-pos-operations:** Personalausweis bleibt nach „Geprüft“ gespeichert (1.73.4) ([#485](https://github.com/wemwi/skill-library/issues/485)) ([592ff32](https://github.com/wemwi/skill-library/commit/592ff32716e9ae5617d02d4572e5be85f14454aa))
+
 ## [6.91.0](https://github.com/wemwi/skill-library/compare/v6.90.2...v6.91.0) (2027-01-01)
 
 
